@@ -1,0 +1,21 @@
+/*----------------------
+  手機版 less 在這邊
+-----------------------*/
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+input,select,textarea{
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+input{
+  @apply ~"rounded-none";
+}
+
+@font-face {
+  font-family: 'MStiffHeiHK';
+  src: url('../static/MStiffHeiHK.woff2') format('woff2'), /* Super modern browsers */
+       url('../static/MStiffHeiHK.woff') format('woff'), /* Modern browsers */
+}

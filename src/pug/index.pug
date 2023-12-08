@@ -1,0 +1,113 @@
+extends ./includes/_tpl.pug
+block yield
+
+  .wrapper
+    
+    .section.kv#kv
+      .bubble.bubble--1
+      .bubble.bubble--2
+      .bubble.bubble--3
+      .bubble.bubble--4
+      .kv__bg
+        img(src=require("../images/kv-bg.png"))
+      .kv__flag
+        img(src=require("../images/IMG_4815 1.png"))
+      .kv__scroll
+        .icon
+          img(src=require("../images/arrow.svg"))
+        span 往下了解更多
+
+    .section.kv-sub#kv2
+      .kv-sub__container
+        .kv-sub__glow
+        .kv-sub__content-wrap
+          .kv-sub__content
+            h2.kv-sub__title 堅持發聲<br>本身就是意義
+            .kv-sub__text
+              p 香港的大型基建發展的步伐從未放慢。然而，無止境地摘去鮮花，種出大廈，真的能為香港帶來宜居生活嗎？
+                |<br><br>從興建機場三跑、歷年銳意向郊野公園開刀建屋，至今天政府在面臨經濟下行、連年財赤，仍然堅持推行造價最少 5,800 億、橫跨 20 年的香港史上最大型、最昂貴填海工程「明日大嶼」，是我們以至下一代需要的未來嗎？
+                |<br><br>自政府 2018 年研究在郊野公園建屋以及公佈明日大嶼計劃至今，民間反對聲音一直堅定。綠色和平亦謹守崗位，把握每個關鍵時刻，為環境發聲。
+      
+    .section.intro#intro
+      .bubble.bubble--5
+      .bubble.bubble--6
+      .intro__glow
+      .intro__inner
+        .intro__content
+          p.intro__para.intro__para--1
+            span.icon
+              img(src=require("../images/arrow-up.svg"))
+            span.text(class="text-right") 聯同<strong>30多</strong>個團體與民間專家，<br>             
+              |<span class="inline-block">發表<strong>16份</strong>調查及報告&nbsp;</span>
+          p.intro__para.intro__para--2
+            span.icon
+              img(src=require("../images/arrow-up.svg"))
+            span.text(class="inline-block text-right") <span class="inline-block">獲得超過<strong>1,025篇</strong></span><br class="inline xl:hidden"><span class="inline-block">本地及國際媒體報導</span>
+          p.intro__para.intro__para--3
+            span.icon
+              img(src=require("../images/arrow-up.svg"))
+            span.text
+              span(class="whitespace-nowrap") 逾<strong>20萬位市民</strong>聯署表達疑慮
+              small 香港近年經歷翻天覆地的變化，慶幸有你同行、發聲，堅定要求撤回明日大嶼，以至多位政界人物高調表達憂慮，質疑同步推行明日大嶼與北部都會區的可行性。
+
+        p.intro__bottom 留下來的人，擔心沒有同伴，擔心只有自己在堅持。<br>但香港人，真的會置香港前途不顧嗎？
+
+      .numbers
+        .numbers__glow
+        p.numbers__block.numbers__block--upper
+          img.numbers__circles(src=require("../images/number-circles.svg"))
+          span.supper 綠色和平2023年的民意調查顯示
+          span.main
+            small.up(class="relative top-[.8em] mr-3 align-top") 只有
+            span.num 6%
+            small(class="relative bottom-[.2em] ml-3 align-bottom") 受訪者
+          span.bottom 認同<strong>北部都會區</strong>及<strong>明日大嶼</strong>需要同時推行 
+        
+        p.numbers__block.numbers__block--bottom
+          span.numbers__bar
+            img.numbers__bar-border(src=require("../images/bar-border.svg"))
+            img.numbers__bar-body(src=require("../images/bar-body.svg"))
+          span.main
+            small.up(class="relative top-[.8em] mr-3 align-top") 同時有
+            span.num 55%
+            small(class="relative top-[1.5em] ml-3 align-top") 人
+          span.bottom 擔心兩個大型發展項目同時推行會分薄資源，<br>反而導致全部計劃落空
+
+      p.intro__bottom.intro__bottom--gradient 民間歷年積累而成的疑慮有根有據，<br>不但反映社會實況，更與專家的研究結果吻合
+
+      .intro__sub
+        .intro__sub-block
+          img.intro__sub-photo(src=require("../images/intro-photo.png"))
+          .intro__sub-content
+            p.intro__sub-desc 民間專家：<br>中大經濟系前副教授關焯照，發佈<span class="inline-block">《明日大嶼對香港的公共財政危機》</span>：<br>香港公共財政已出現結構性財赤，若政府強推明日大嶼，即使發債融資應付支出，
+            p.intro__sub-strong 恐5年內<small>耗盡財政儲備</small>
+      img.intro__ani(src=require("../images/intro-ani.png"))
+
+    .section.warn
+      .warn__head
+        h2.warn__main-title
+          span 民間專家心聲
+          strong 全方位警示人工島危機
+        p.warn__intro 明日大嶼首輪公眾諮詢在 2023 年舉行，再次回到社會的目光。綠色和平邀請跨界別的民間專家一起發表報告，就生態、氣候、公共財政、工程、規劃角度提出質疑，以理據揭穿明日大嶼幻象。
+      .warn__container
+        .warn__anchor.warn__anchor--1
+        .warn__block.warn__block--1
+          .warn__photo.warn__photo--1
+            img(src=require("../images/warn-photo-01.png"))
+          .warn__content
+            p.warn__name
+              strong.name 李立峯
+              span.title 中大新聞與傳播學院教授
+            .warn__bubble
+              p.warn__title 民意清晰反對明日大嶼
+              p.warn__desc 明日大嶼經多年反覆討論，市民喺消化各方資訊後，持續甚至更明顯反對人工島填海計劃。 
+
+        .warn__anchor.warn__anchor--2
+        .warn__block.warn__block--2 2
+        .warn__anchor.warn__anchor--3
+        .warn__block.warn__block--3 3
+      
+      .warn__mountain
+    
+    .section.island
+      .island__wave
