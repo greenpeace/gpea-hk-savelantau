@@ -27,6 +27,13 @@
   text-fill-color: transparent;
 }
 
+.rounded-title{
+  @apply ~"flex w-auto min-h-[60px] mt-8 mx-auto px-8 rounded-[2em] items-center bg-lightBG text-[32px] leading-[1.5em] text-theme-heavier font-bold text-center";
+  
+}
+
+
+
 .bubble{
   @apply ~"absolute bg-white rounded-[50%] z-20";
 
@@ -72,7 +79,13 @@
     width: (505*@reVW);
     height: (505*@reVW);
   }
+  &--7{
+    bottom: (-80*@reVW);
+    left: (-91*@reVW);
+    width: (265*@reVW);
+    height: (265*@reVW);
 
+  }
 }
 
 .icon{
