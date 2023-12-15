@@ -95,3 +95,31 @@
   }
 }
 
+
+
+.popup{
+  @apply ~"fixed z-[99] top-0 left-0 flex items-center justify-center w-full h-full";
+  &__cover{
+    @apply ~"absolute top-0 left-0 block w-full h-full bg-black opacity-70";    
+  }
+  &__body{
+    @apply ~"relative z-10 block w-4/5 h-[90%]";
+  }
+  &__container{
+    @apply ~"block w-full h-full";
+    iframe{
+      @apply ~"block w-full h-full";
+    }
+  }
+  &__close{
+    @apply ~"absolute right-0 top-0 block w-10 h-10 translate-x-[100%] hover:translate-y-[2px]";
+    &:before,
+    &:after{
+      content: "";
+      @apply ~"absolute left-0 top-1/2 block w-10 h-1 bg-theme -rotate-45";
+    }
+    &:after{
+      @apply ~"rotate-45";
+    }
+  }
+}

@@ -42,21 +42,26 @@ function reinitScene() {
 
   });
 
-  // controller.createElement({
-  //   el: document.querySelector('.bubble--5'),
-  //   props: {
-  //     translateY: [$('.intro').height()+'px', '0px'],
-  //     startScroll: $('#intro').offset().top - $(window).height() ,
-  //     endScroll: $('#intro').offset().top 
-  //   },
+  controller.createElement({
+    el: document.querySelector('.bubble--5'),
+    props: {
+      speed: -20
+    },
 
-  // })
+  })
+  controller.createElement({
+    el: document.querySelector('.bubble--6'),
+    props: {
+      speed: -20
+    },
+
+  })
 
   controller.createElement({
     el: document.querySelector('.intro__content'),
     props: {
-      translateY: [20, 0],
-      opacity: [0, 1],
+      translateY: [20, 0, 'easeIn'],
+      opacity: [0, 1, 'easeIn'],
       startScroll: $('#intro').offset().top - ($(window).height()),
       endScroll: $('#intro').offset().top - ($(window).height() * 0.3)
       // targetElement: $('#kv2')[0]
@@ -64,6 +69,24 @@ function reinitScene() {
 
   });
 
+  controller.createElement({
+    el: $('.numbers__block--upper')[0],
+    props: {
+      translateY: [0, 10],
+      opacity: [1, 0, 'easeOut'],
+      startScroll: $('.numbers__block--upper').offset().top - $(window).height()*0.2,
+      endScroll: $('.numbers__block--bottom').offset().top
+    }
+  });
+  controller.createElement({
+    el: $('.numbers__block--bottom')[0],
+    props: {
+      translateY: [0, 10],
+      opacity: [1, 0, 'easeOut'],
+      startScroll: $('.numbers__block--bottom').offset().top - $(window).height()*0.2,
+      endScroll: $('.numbers__block--bottom').offset().top + $('.numbers__block--bottom').height()
+    }
+  });
 
   // control experts entrance in warn section
   // overlap and fade in/out
@@ -180,7 +203,6 @@ function reinitScene() {
 
 
 
-
   controller.createElement({
     el: $('.warn__mountain')[0],
     props: {
@@ -191,6 +213,11 @@ function reinitScene() {
 
     }
   })
+
+
+  // control area entrance overlap and fade in/out
+  
+  // stick map on viewport
 
   controller.createElement({
     el: $('.area__inner')[0],
@@ -328,7 +355,37 @@ function reinitScene() {
     }
   })
 
+  controller.createElement({
+    el: document.querySelector('.bubble--7'),
+    props: {
+      speed: -20
+    },
 
+  })
+
+  $('.problem__block').each(function(index, item){
+    controller.createElement({
+      el: item,
+      props: {
+        translateY: [50, 0, 'easeOut'],
+        opacity: [0, 1, 'easeIn'],
+        startScroll: $(item).offset().top - $(window).height(),
+        endScroll: $(item).offset().top - $(window).height()*0.2
+      }
+    });
+  });
+
+  $('.plan__block').each(function(index, item){
+    controller.createElement({
+      el: item,
+      props: {
+        translateY: [50, 0, 'easeOut'],
+        opacity: [0, 1, 'easeIn'],
+        startScroll: $(item).offset().top - $(window).height(),
+        endScroll: $(item).offset().top - $(window).height()*0.2
+      }
+    });
+  });
 
   controller.createElement({
     el: $('.sign__border .stroke')[0],
@@ -342,6 +399,24 @@ function reinitScene() {
         })
       }
     }
+  })
+
+
+  // open/close report pdf popup
+  $('.report__link').on('click', function(e){
+    e.preventDefault();
+    const pdfUrl = $(this).attr('href');
+    const pdfName = $(this).attr('title');
+    $('.popup iframe').attr('src', pdfUrl);
+    $('.popup iframe').attr('title', `《${pdfName}》 Greenpeace 綠色和平 ｜香港辦公室`);
+    $('.popup').fadeIn();
+  });
+
+  $('.popup__cover, .popup__close').on('click', function(e){
+    e.preventDefault();
+    $('.popup').fadeOut(function(){
+      $('.popup iframe').attr('src', '')
+    })
   })
 
 }

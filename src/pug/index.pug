@@ -319,16 +319,46 @@ block yield
                   label.form__checkbox-label(for="Opt") 我願意收到綠色和平發送的通訊，讓我能掌握環保工作的最新脈動！綠色和平尊重並保障您的個人資料，您隨時可取消訂閱，請參考私隱政策。
                 a.form__button#SubmitButton(href="#")
                   img(src=require("../images/submit-btn.png") alt="立即聯署")
+        
+        - 
+          var pdfAry = [
+            "https://e.issuu.com/embed.html?d=_3457e70f4d0b51&pageLayout=singlePage&u=greenpeace_eastasia",
+            "https://e.issuu.com/embed.html?d=_--_2021_&pageLayout=singlePage&u=greenpeace_eastasia",
+            "https://e.issuu.com/embed.html?d=_2d2a6327b292c7&pageLayout=singlePage&u=greenpeace_eastasia",
+            "https://e.issuu.com/embed.html?d=_2cf6fa0d075f4e&pageLayout=singlePage&u=greenpeace_eastasia",
+            "https://e.issuu.com/embed.html?d=_2018-2021_&pageLayout=singlePage&u=greenpeace_eastasia",
+            "https://e.issuu.com/embed.html?d=final_2023&pageLayout=singlePage&u=greenpeace_eastasia",
+            "https://e.issuu.com/embed.html?d=lantau_public_finance_impact_chi&pageLayout=singlePage&u=greenpeace_eastasia",
+            "https://e.issuu.com/embed.html?d=_2021&pageLayout=singlePage&u=greenpeace_eastasia"
             
+          ];
+          var pdfNameAry = [
+            "明日大嶼對香港的公共財政危機",
+            "此亂棕起",
+            "逢島必輸",
+            "問題島途",
+            "始棕要還",
+            "明日大嶼民意調查2023",
+            "明日大嶼對香港財政的影響分析",
+            "失棕罪"
+          ]
         .report
           .report__container
             h2.report__title 報告一覽
             ul.report__list
               -for(var i=0; i<8; i++)
                 li.report__item
-                  a.report__link(href="")
-                    img.report__cover(src=require("../images/cover-0" + (i+1) + ".png") alt="報告封面") 
+                  a.report__link(href=(pdfAry[i]) title=(`《${pdfNameAry[i]}》`))
+                    img.report__cover(src=require("../images/cover-0" + (i+1) + ".png") alt=(`《${pdfNameAry[i]}》 報告封面`)) 
               
 
+
+
+  .popup(style="display:none;")
+    .popup__cover
+    .popup__body
+      a.popup__close(href="#")
+      .popup__container
+        iframe(src="https://e.issuu.com/embed.html?d=final_2023&pageLayout=singlePage&u=greenpeace_eastasia" allowfullscreen="allowfullscreen" title="《明日大嶼民意調查2023》 Greenpeace 綠色和平 ｜香港辦公室")
 
 
