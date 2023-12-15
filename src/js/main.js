@@ -424,14 +424,19 @@ function reinitScene() {
 
 $(window).on("resize", function () {
   reinitScene()
-  console.log('resize')
 });
 
+$(document).ready(function(){
+  $(window).trigger("resize");
 
+  $('.fixed-sider__btn').on('click', function(e){
+    e.preventDefault();
+    const goto = $($(this).attr('href')).offset().top - 80;
+    $('html, body').animate({scrollTop:goto}, 500)
+  });
+});
 
 $(window).on('load', function () {
   console.log('load');
-  
-  $(window).scrollTop(10);
   $(window).trigger("resize");
 });

@@ -612,13 +612,16 @@ body{
     @apply ~"max-w-[1440px] mx-auto px-[2.5%]";
   }
   &__block{
-    @apply ~"flex justify-center";
+    @apply ~"flex justify-center items-center";
     & + &{
       margin-top: (200*@reVW);
     }
     &--reverse{
       @apply ~"flex-row-reverse";
     }
+    .atXL({
+      @apply ~"items-start";
+    });
   }
 
   &__photo{
@@ -643,7 +646,7 @@ body{
     }
   }
   &__title{
-    @apply ~"text-white text-[50px] leading-[55px] tracking-[0.5px]";
+    @apply ~"text-white text-[36px] leading-[40px] tracking-[0.5px]";
     .MStiffHei;
     strong{
       @apply ~"text-theme-light";
@@ -659,17 +662,31 @@ body{
       @apply ~"mr-12 text-right";
     }
     &--lg{
-      @apply ~"text-[60px] leading-[70px]";
+      @apply ~"text-[44px] leading-[1.16em]";
     }
     &--justify{
       @apply ~"tracking-[5px] text-theme-heavy";
       strong{
-        @apply ~"block mt-2 text-[60px] tracking-[10px] text-theme-heavy";
+        @apply ~"block mt-2 text-[46px] tracking-[5px] text-theme-heavy";
       }
     }
+    .atXL({
+      @apply ~"text-[50px] leading-[55px]";
+      &--lg{
+        @apply ~"text-[60px] leading-[70px]";
+      }
+      &--justify{
+        strong{
+          @apply ~"text-[60px] tracking-[10px]";
+        }
+      }
+    });
   }
   &__sub-title{
-    @apply ~"-ml-10 my-2 text-[28px] leading-[40px] text-theme-light font-bold";
+    @apply ~"-ml-10 my-2 text-[22px] leading-[32px] text-theme-light font-bold";
+    .atXL({
+      @apply ~"text-[28px] leading-[40px]";
+    });
   }
   &__caption{
     @apply ~"relative pl-8 mt-10 max-w-[540px]";
