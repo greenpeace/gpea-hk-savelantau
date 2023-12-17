@@ -1,84 +1,83 @@
-
-.MStiffHei{
+.MStiffHei {
   font-family: 'MStiffHeiHK';
 }
 
-.gradient-text{
-  background: linear-gradient(90deg, #F86028 0%, #FBA74A 58.52%);
+.gradient-text {
+  background: linear-gradient(90deg, #f86028 0%, #fba74a 58.52%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   text-fill-color: transparent;
-  
 }
-.gradient-text-vertical{
-  background: linear-gradient(180deg, #FBA74A 0%, #F86028 100%);
+.gradient-text-vertical {
+  background: linear-gradient(180deg, #fba74a 0%, #f86028 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   text-fill-color: transparent;
-
 }
-.gradient-text-light{
-  background: linear-gradient(89.92deg, #FFFFFF 1.13%, #FBA74A 85.27%);
+.gradient-text-light {
+  background: linear-gradient(89.92deg, #ffffff 1.13%, #fba74a 85.27%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   text-fill-color: transparent;
 }
 
-.bubble{
+.bubble {
   @apply ~"absolute bg-white rounded-[50%] z-20";
 
-  background: linear-gradient(180deg, rgba(217, 217, 217, 0.3) -41.67%, rgba(217, 217, 217, 0.4) 27.23%, rgba(217, 217, 217, 0) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(217, 217, 217, 0.3) -41.67%,
+    rgba(217, 217, 217, 0.4) 27.23%,
+    rgba(217, 217, 217, 0) 100%
+  );
   backdrop-filter: blur(7.5px);
-  &--1{
-    top: (451*@reVW);
-    right: (-142*@reVW);
-    width: (443*@reVW);
-    height: (443*@reVW);
+  &--1 {
+    top: (451 * @reVW);
+    right: (-142 * @reVW);
+    width: (443 * @reVW);
+    height: (443 * @reVW);
   }
-  &--2{
-    top: (-96*@reVW);
-    left: (368*@reVW);
-    width: (215*@reVW);
-    height: (215*@reVW);
+  &--2 {
+    top: (-96 * @reVW);
+    left: (368 * @reVW);
+    width: (215 * @reVW);
+    height: (215 * @reVW);
   }
 
-  &--3{
+  &--3 {
     // top: (603*@reVW);
     bottom: 0;
-    left: (-106*@reVW);
-    width: (348*@reVW);
-    height: (348*@reVW);
+    left: (-106 * @reVW);
+    width: (348 * @reVW);
+    height: (348 * @reVW);
   }
-  &--4{
-    top: (310*@reVW);
-    left: (778*@reVW);
-    width: (215*@reVW);
-    height: (215*@reVW);
-  }
-
-
-  &--5{
-    top: (137*@reVW);
-    left: (-64*@reVW);
-    width: (451*@reVW);
-    height: (451*@reVW);
-  }
-  &--6{
-    top: (800*@reVW);
-    right: (-105*@reVW);
-    width: (505*@reVW);
-    height: (505*@reVW);
+  &--4 {
+    top: (310 * @reVW);
+    left: (778 * @reVW);
+    width: (215 * @reVW);
+    height: (215 * @reVW);
   }
 
+  &--5 {
+    top: (137 * @reVW);
+    left: (-64 * @reVW);
+    width: (451 * @reVW);
+    height: (451 * @reVW);
+  }
+  &--6 {
+    top: (800 * @reVW);
+    right: (-105 * @reVW);
+    width: (505 * @reVW);
+    height: (505 * @reVW);
+  }
 }
 
-.icon{
+.icon {
   @apply ~"inline-block w-[1em] h-[1em] mr-1 align-middle";
-  img{
+  img {
     @apply ~"block w-auto h-4/5";
   }
 }
-
