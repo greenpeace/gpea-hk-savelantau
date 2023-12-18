@@ -140,5 +140,13 @@
     &:after {
       @apply ~"rotate-45";
     }
+    &--mob {
+      @apply~ "w-7 h-7";
+      &:before,
+      &:after {
+        content: '';
+        @apply ~"w-7 h-1";
+      }
+    }
   }
 }

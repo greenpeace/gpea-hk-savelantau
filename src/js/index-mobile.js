@@ -9,7 +9,8 @@ $(document).ready(function () {
   /* #region #future */
   // 置中顯示
   const futurePos = (winHeight - $('#future').height()) / 2;
-  $('#future').css({ paddingTop: `${futurePos}px` });
+  const futurePt = parseInt($('#future').css('padding-top'));
+  $('#future').css({ top: `${futurePos - futurePt}px` });
   // 切3等份
   const futureBlankTop = $('#futureBlank').offset().top;
   const futureBlankSpace = $('#futureBlank').height() / 3;
@@ -20,7 +21,7 @@ $(document).ready(function () {
   /* #region #numbers */
   // 置中顯示
   const numbersPos = (winHeight - $('#numbers').height()) / 2;
-  $('#numbers').css({ paddingTop: `${numbersPos}px` });
+  $('#numbers').css({ top: `${numbersPos}px` });
   // 切4等份(每等份包含位移與顯示)
   const numbersBlankTop = $('#numbersBlank').offset().top;
   const numbersBlankSpace = $('#numbersBlank').height() / 4;
@@ -36,7 +37,8 @@ $(document).ready(function () {
   /* #region #expert */
   // 置中顯示
   const expertPos = (winHeight - $('#expert').height()) / 2;
-  $('#expert').css({ paddingTop: `${expertPos}px` });
+  const expertPt = parseInt($('#expertInner').css('padding-top'));
+  $('#expertInner').css({ top: `${expertPos - expertPt}px` });
   // 切4等份(每等份包含位移與顯示)
   const expertBlankTop = $('#expertBlank').offset().top;
   const expertBlankSpace = $('#expertBlank').height() / 5;
@@ -349,6 +351,36 @@ $(document).ready(function () {
       });
     }
     /* #endregion */
+  });
+  /* #endregion */
+
+  /* #region popup */
+  $('.report__link').on('click', function (e) {
+    e.preventDefault();
+    const pdfUrl = $(this).attr('href');
+    const pdfName = $(this).attr('title');
+    $('.popup iframe').attr('src', pdfUrl);
+    $('.popup iframe').attr(
+      'title',
+      `《${pdfName}》 Greenpeace 綠色和平 ｜香港辦公室`
+    );
+    $('.popup').fadeIn();
+  });
+  $('.popup__cover, .popup__close').on('click', function (e) {
+    e.preventDefault();
+    $('.popup').fadeOut(function () {
+      $('.popup iframe').attr('src', '');
+    });
+  });
+  /* #endregion */
+
+  /* #region kvCTA */
+  const kvCTAHeight = $('#kvCTA').height();
+  $('#kvCTA').css({ top: `calc(100dvh - ${kvCTAHeight + 32}px)` });
+  $('.kv-sub__cta-btn').on('click', function (e) {
+    e.preventDefault();
+    const goto = $($(this).attr('href')).offset().top;
+    $('html, body').animate({ scrollTop: goto }, 500);
   });
   /* #endregion */
 });
