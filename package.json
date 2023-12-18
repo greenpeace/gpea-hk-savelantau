@@ -12,6 +12,7 @@
   "devDependencies": {
     "@babel/core": "^7.16.7",
     "@babel/preset-env": "^7.16.7",
+    "@squoosh/lib": "^0.5.3",
     "@tailwindcss/aspect-ratio": "^0.4.0",
     "@tailwindcss/forms": "^0.4.0",
     "@webdiscus/pug-loader": "^1.5.1",
@@ -26,6 +27,7 @@
     "filemanager-webpack-plugin": "^6.1.7",
     "html-loader": "^3.0.1",
     "html-webpack-plugin": "^5.5.0",
+    "imagemin-optipng": "^8.0.0",
     "less": "^4.1.2",
     "less-loader": "^10.2.0",
     "mini-css-extract-plugin": "^2.4.5",
@@ -44,6 +46,10 @@
     "webpack-dev-server": "^4.7.2"
   },
   "dependencies": {
+    "image-minimizer-webpack-plugin": "^3.8.3",
+    "imagemin": "^8.0.1",
+    "imagemin-jpegtran": "^7.0.0",
+    "imagemin-pngquant": "^9.0.2",
     "jquery": "^3.7.1",
     "parallax-controller": "^1.7.1",
     "path-browserify": "^1.0.1",
