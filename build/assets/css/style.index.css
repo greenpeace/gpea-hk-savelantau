@@ -421,6 +421,9 @@ Ensure the default browser behavior of the `hidden` attribute.
 .flex {
   display: flex;
 }
+.transform {
+  transform: var(--tw-transform);
+}
 .resize {
   resize: both;
 }
@@ -473,21 +476,21 @@ body {
   font-family: 'MStiffHeiHK';
 }
 .gradient-text {
-  background: linear-gradient(90deg, #F86028 0%, #FBA74A 58.52%);
+  background: linear-gradient(90deg, #f86028 0%, #fba74a 58.52%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   text-fill-color: transparent;
 }
 .gradient-text-vertical {
-  background: linear-gradient(180deg, #FBA74A 0%, #F86028 100%);
+  background: linear-gradient(180deg, #fba74a 0%, #f86028 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   text-fill-color: transparent;
 }
 .gradient-text-light {
-  background: linear-gradient(89.92deg, #FFFFFF 1.13%, #FBA74A 85.27%);
+  background: linear-gradient(89.92deg, #ffffff 1.13%, #fba74a 85.27%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -677,7 +680,7 @@ body {
 }
 .popup__close:before,
 .popup__close:after {
-  content: "";
+  content: '';
   position: absolute;
   left: 0px;
   top: 50%;
@@ -692,6 +695,16 @@ body {
 .popup__close:after {
   --tw-rotate: 45deg;
   transform: var(--tw-transform);
+}
+.popup__close--mob {
+  height: 1.75rem;
+  width: 1.75rem;
+}
+.popup__close--mob:before,
+.popup__close--mob:after {
+  content: '';
+  height: 0.25rem;
+  width: 1.75rem;
 }
 .wrapper {
   position: relative;
@@ -854,7 +867,7 @@ body {
   font-size: 45px;
   line-height: 75px;
   font-family: 'MStiffHeiHK';
-  background: linear-gradient(90deg, #F86028 0%, #FBA74A 58.52%);
+  background: linear-gradient(90deg, #f86028 0%, #fba74a 58.52%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -868,7 +881,7 @@ body {
 }
 .intro__para strong {
   font-size: 1.66666667em;
-  background: linear-gradient(89.92deg, #FFFFFF 1.13%, #FBA74A 85.27%);
+  background: linear-gradient(89.92deg, #ffffff 1.13%, #fba74a 85.27%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -923,7 +936,7 @@ body {
 }
 .intro__bottom--gradient {
   margin-top: 9rem;
-  background: linear-gradient(180deg, #FBA74A 0%, #F86028 100%);
+  background: linear-gradient(180deg, #fba74a 0%, #f86028 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -1145,7 +1158,7 @@ body {
   position: relative;
   margin-top: -10%;
   padding-top: 220px;
-  background-image: url(../../assets/images/warn-dots.png?c6e717b254b9a408061c);
+  background-image: url(../../assets/images/warn-dots.png?1a28c8b1855beae975b8);
   background-size: 95.55555556%;
   background-repeat: no-repeat;
   background-position: left top;
