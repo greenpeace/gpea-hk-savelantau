@@ -404,6 +404,7 @@ body {
 }
 .MStiffHei {
   font-family: 'MStiffHeiHK';
+  font-weight: normal;
 }
 .gradient-text {
   background: linear-gradient(90deg, #f86028 0%, #fba74a 58.52%);
@@ -875,6 +876,7 @@ body {
   --tw-text-opacity: 1;
   color: rgb(241 199 97 / var(--tw-text-opacity));
   font-family: 'MStiffHeiHK';
+  font-weight: normal;
 }
 @media (min-width: 640px) {
   .kv-sub__title {
@@ -968,6 +970,7 @@ body {
   font-size: 18px;
   line-height: 30px;
   font-family: 'MStiffHeiHK';
+  font-weight: normal;
   background: linear-gradient(90deg, #f86028 0%, #fba74a 58.52%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -1036,6 +1039,7 @@ body {
 }
 .intro__but {
   font-family: 'MStiffHeiHK';
+  font-weight: normal;
   position: -webkit-sticky;
   position: sticky;
   width: 100%;
@@ -1101,6 +1105,7 @@ body {
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity));
   font-family: 'MStiffHeiHK';
+  font-weight: normal;
 }
 .intro__bottom--gradient {
   margin-top: 9rem;
@@ -1265,6 +1270,7 @@ body {
 }
 .intro .numbers__context--bigger {
   font-family: 'MStiffHeiHK';
+  font-weight: normal;
   position: relative;
   z-index: 20;
   font-size: 25px;
@@ -1460,6 +1466,7 @@ body {
 }
 .crisis__title {
   font-family: 'MStiffHeiHK';
+  font-weight: normal;
   font-size: 35px;
   line-height: 1.5;
   letter-spacing: 10px;
@@ -1693,8 +1700,8 @@ body {
   --tw-bg-opacity: 1;
   background-color: rgb(30 30 30 / var(--tw-bg-opacity));
   top: -12vw;
-  -webkit-mask: url(../../assets/images/island-shape-no-gradient-m.svg?910e9428d1616c84a922) no-repeat center top;
-  mask: url(../../assets/images/island-shape-no-gradient-m.svg?910e9428d1616c84a922) no-repeat center top;
+  -webkit-mask: url(../../assets/images/island-shape-no-gradient-m.svg?672e3d7aea3e193e2593) no-repeat center top;
+  mask: url(../../assets/images/island-shape-no-gradient-m.svg?672e3d7aea3e193e2593) no-repeat center top;
   -webkit-mask-size: 100%;
   mask-size: 100%;
 }
@@ -1761,6 +1768,7 @@ body {
 }
 .island__title {
   font-family: 'MStiffHeiHK';
+  font-weight: normal;
   font-size: 25px;
   line-height: 1.2;
   --tw-text-opacity: 1;
@@ -1777,6 +1785,7 @@ body {
 }
 .island__subtitle {
   font-family: 'MStiffHeiHK';
+  font-weight: normal;
   margin-bottom: 0.25rem;
   font-size: 17px;
   --tw-text-opacity: 1;
@@ -1847,6 +1856,7 @@ body {
 }
 .island__card .card__title {
   font-family: 'MStiffHeiHK';
+  font-weight: normal;
   margin-bottom: 2rem;
   text-align: center;
   font-size: 30px;
@@ -1965,6 +1975,7 @@ body {
 }
 .island .mistake__title {
   font-family: 'MStiffHeiHK';
+  font-weight: normal;
   font-size: 27px;
   letter-spacing: 4px;
   --tw-text-opacity: 1;
@@ -2204,6 +2215,7 @@ body {
 }
 .brown-land__title {
   font-family: 'MStiffHeiHK';
+  font-weight: normal;
   padding-top: 2rem;
   font-size: 30px;
   line-height: 35px;
@@ -2441,7 +2453,7 @@ body {
   cursor: pointer;
 }
 .brown-land__petition .petition__form .form__checkbox .checkbox:checked {
-  background-image: url(../../assets/images/check-icon-m.svg?46b592dbe6f3a5a32a87);
+  background-image: url(../../assets/images/check-icon-m.svg?6e8af629eb699a634a4b);
   background-position: center;
   background-repeat: no-repeat;
 }

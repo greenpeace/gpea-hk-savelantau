@@ -474,6 +474,7 @@ body {
 }
 .MStiffHei {
   font-family: 'MStiffHeiHK';
+  font-weight: normal;
 }
 .gradient-text {
   background: linear-gradient(90deg, #f86028 0%, #fba74a 58.52%);
@@ -817,6 +818,7 @@ body {
   --tw-text-opacity: 1;
   color: rgb(241 199 97 / var(--tw-text-opacity));
   font-family: 'MStiffHeiHK';
+  font-weight: normal;
 }
 .kv-sub__title:after {
   content: "";
@@ -867,6 +869,7 @@ body {
   font-size: 45px;
   line-height: 75px;
   font-family: 'MStiffHeiHK';
+  font-weight: normal;
   background: linear-gradient(90deg, #f86028 0%, #fba74a 58.52%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -933,6 +936,7 @@ body {
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity));
   font-family: 'MStiffHeiHK';
+  font-weight: normal;
 }
 .intro__bottom--gradient {
   margin-top: 9rem;
@@ -992,10 +996,8 @@ body {
 }
 .intro__ani {
   position: relative;
-  left: -6%;
   margin-left: auto;
   margin-right: auto;
-  margin-top: -10%;
   display: block;
   width: 80%;
   min-width: 980px;
@@ -1158,7 +1160,7 @@ body {
   position: relative;
   margin-top: -10%;
   padding-top: 220px;
-  background-image: url(../../assets/images/warn-dots.png?1a28c8b1855beae975b8);
+  background-image: url(../../assets/images/warn-dots.png?c6e717b254b9a408061c);
   background-size: 95.55555556%;
   background-repeat: no-repeat;
   background-position: left top;
@@ -1185,6 +1187,7 @@ body {
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity));
   font-family: 'MStiffHeiHK';
+  font-weight: normal;
 }
 .warn__main-title strong:before,
 .warn__main-title strong:after {
@@ -1389,6 +1392,7 @@ body {
 }
 .island__main-title .main {
   font-family: 'MStiffHeiHK';
+  font-weight: normal;
 }
 .island__sub-title {
   margin-left: auto;
@@ -1620,6 +1624,7 @@ body {
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity));
   font-family: 'MStiffHeiHK';
+  font-weight: normal;
 }
 .problem__title strong {
   --tw-text-opacity: 1;
@@ -1723,6 +1728,7 @@ body {
   font-size: 30px;
   line-height: 1.3em;
   font-family: 'MStiffHeiHK';
+  font-weight: normal;
 }
 .problem__desc--lg {
   font-size: 25px;
@@ -1750,6 +1756,7 @@ body {
   color: rgb(255 255 255 / var(--tw-text-opacity));
   text-shadow: 0px 0px 20px #000;
   font-family: 'MStiffHeiHK';
+  font-weight: normal;
 }
 .plan__sub-title {
   margin-left: auto;
@@ -1844,6 +1851,7 @@ body {
   color: rgb(255 255 255 / var(--tw-text-opacity));
   top: 11.11111111vw;
   font-family: 'MStiffHeiHK';
+  font-weight: normal;
 }
 .sign {
   position: relative;
