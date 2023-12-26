@@ -10,16 +10,19 @@ html
     script.
       function redirectBasedOnDevice() {
         // 確認是否run dev
-        const isDev=window.location.href.includes('localhost');
+        const isDev=!window.location.href.includes('greenpeace');
         // 正則表達式確定是否為手機或平板
         const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        const nowMobile = window.location.href.includes('mobile');
         // 桌機＆手機版的網址
-        const desktopURL = isDev ? "http://localhost:3000/" : "https://api.greenpeace.org.hk/2023/test/feature-page/";
-        const mobileURL = isDev ? "http://localhost:3000/index-mobile.html" : "https://api.greenpeace.org.hk/2023/test/feature-page/index-mobile.html";
+        const desktopURL = isDev ? "./" : "https://api.greenpeace.org.hk/2023/test/feature-page/";
+        const mobileURL = isDev ? "./index-mobile.html" : "https://api.greenpeace.org.hk/2023/test/feature-page/index-mobile.html";
         // redirect
-        const version=isMobile ? mobileURL : desktopURL;
-        if(window.location.href!=version){
-          window.location.href = version;
+        if(isMobile && !nowMobile){
+          window.location.href = mobileURL;
+        }
+        if(!isMobile && nowMobile){
+          window.location.href = desktopURL;
         }
       }
       window.onload = redirectBasedOnDevice;
