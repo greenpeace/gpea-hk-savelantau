@@ -10876,20 +10876,19 @@ var __webpack_exports__ = {};
 /* harmony import */ var expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0__);
 __webpack_require__(397);
 
-
 expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()(document).ready(function () {
   // 螢幕高度/寬度
   const winHeight = expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()(window).height();
   const winWidth = expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()(window).width();
+
   /* #region #future */
   // 置中顯示
-
   const futurePos = (winHeight - expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#future').height()) / 2;
   const futurePt = parseInt(expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#future').css('padding-top'));
   expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#future').css({
     top: `${futurePos - futurePt}px`
-  }); // 切3等份
-
+  });
+  // 切3等份
   const futureBlankTop = expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#futureBlank').offset().top;
   const futureBlankSpace = expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#futureBlank').height() / 3;
   const futureBlankFirst = futureBlankTop + futureBlankSpace;
@@ -10898,12 +10897,11 @@ expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()(doc
 
   /* #region #numbers */
   // 置中顯示
-
   const numbersPos = (winHeight - expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#numbers').height()) / 2;
   expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#numbers').css({
     top: `${numbersPos}px`
-  }); // 切4等份(每等份包含位移與顯示)
-
+  });
+  // 切4等份(每等份包含位移與顯示)
   const numbersBlankTop = expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#numbersBlank').offset().top;
   const numbersBlankSpace = expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#numbersBlank').height() / 4;
   const numbersBlankSpaceHalf = expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#numbersBlank').height() / 8;
@@ -10917,13 +10915,12 @@ expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()(doc
 
   /* #region #expert */
   // 置中顯示
-
   const expertPos = (winHeight - expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#expert').height()) / 2;
   const expertPt = parseInt(expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#expertInner').css('padding-top'));
   expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#expertInner').css({
     top: `${expertPos - expertPt}px`
-  }); // 切4等份(每等份包含位移與顯示)
-
+  });
+  // 切4等份(每等份包含位移與顯示)
   const expertBlankTop = expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#expertBlank').offset().top;
   const expertBlankSpace = expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#expertBlank').height() / 5;
   const expertBlankSpaceHalf = expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#expertBlank').height() / 10;
@@ -10939,7 +10936,6 @@ expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()(doc
 
   /* #region #mistake */
   // 切4等份(每等份包含位移與顯示)
-
   const mistakeBlankTop = expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#mistakeBlank').offset().top;
   const mistakeBlankSpace = expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#mistakeBlank').height() / 4;
   const mistakeBlankSpaceHalf = expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#mistakeBlank').height() / 8;
@@ -10948,19 +10944,18 @@ expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()(doc
   const mistakeBlankThird = mistakeBlankSecond + mistakeBlankSpace;
   const mistakeBlankTAnd1 = mistakeBlankTop + mistakeBlankSpaceHalf;
   const mistakeBlank1And2 = mistakeBlankFirst + mistakeBlankSpaceHalf;
-  const mistakeBlank2And3 = mistakeBlankSecond + mistakeBlankSpaceHalf; // pin偏移值(用最大的)
-
+  const mistakeBlank2And3 = mistakeBlankSecond + mistakeBlankSpaceHalf;
+  // pin偏移值(用最大的)
   const pinTrans = winWidth - expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#pinBlue').offset().left;
   /* #endregion */
 
   /* #region #policy */
   // 置中顯示
-
   const policyPos = (winHeight - expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#policy').height()) / 2;
   expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#policy').css({
     top: `${policyPos}px`
-  }); // 切4等份(每等份包含位移與顯示)
-
+  });
+  // 切4等份(每等份包含位移與顯示)
   const policyBlankTop = expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#policyBlank').offset().top;
   const policyBlankSpace = expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#policyBlank').height() / 3;
   const policyBlankSpaceHalf = expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#policyBlank').height() / 6;
@@ -10971,12 +10966,11 @@ expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()(doc
   /* #endregion */
 
   /* #region scroll event */
-
   expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()(window).on('scroll', function () {
     // scrollbar位置
     const winScrollTop = expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()(window).scrollTop();
-    /* #region #future */
 
+    /* #region #future */
     if (winScrollTop < futureBlankTop) {
       expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#futureFirst').css({
         opacity: '0'
@@ -11011,8 +11005,6 @@ expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()(doc
     /* #endregion */
 
     /* #region #numbers */
-
-
     if (winScrollTop < numbersBlankTop) {
       expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#numbers').css({
         transform: 'translateX(0)'
@@ -11109,8 +11101,6 @@ expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()(doc
     /* #endregion */
 
     /* #region #expert */
-
-
     if (winScrollTop < expertBlankTop) {
       expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#expert').css({
         transform: 'translateX(0)'
@@ -11231,8 +11221,6 @@ expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()(doc
     /* #endregion */
 
     /* #region #mistake */
-
-
     if (winScrollTop < mistakeBlankTop) {
       expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#mistake').css({
         transform: 'translateX(0)'
@@ -11242,8 +11230,8 @@ expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()(doc
       });
       expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#mistakeSecond,#mistakeThird,#mistakeForth').css({
         opacity: '0'
-      }); // pin
-
+      });
+      // pin
       expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#pinGreen,#pinBlue,#pinPurple').css({
         transform: `translate(${pinTrans}px,-${pinTrans}px)`
       });
@@ -11256,8 +11244,8 @@ expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()(doc
       });
       expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#mistakeFirst,#mistakeSecond,#mistakeThird').css({
         opacity: '0'
-      }); // pin
-
+      });
+      // pin
       expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#pinGreen,#pinBlue,#pinPurple').css({
         transform: `translate(0px,0px)`
       });
@@ -11275,8 +11263,8 @@ expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()(doc
       });
       expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#mistakeFirst,#mistakeSecond').css({
         opacity: '0'
-      }); // pin
-
+      });
+      // pin
       expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#pinGreen,#pinBlue').css({
         transform: `translate(0px,0px)`
       });
@@ -11292,8 +11280,8 @@ expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()(doc
       });
       expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#mistakeFirst,#mistakeSecond,#mistakeForth').css({
         opacity: '0'
-      }); // pin
-
+      });
+      // pin
       expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#pinGreen,#pinBlue').css({
         transform: `translate(0px,0px)`
       });
@@ -11314,8 +11302,8 @@ expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()(doc
       });
       expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#mistakeFirst,#mistakeForth').css({
         opacity: '0'
-      }); // pin
-
+      });
+      // pin
       expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#pinGreen').css({
         transform: `translate(0px,0px)`
       });
@@ -11334,8 +11322,8 @@ expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()(doc
       });
       expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#mistakeFirst,#mistakeThird,#mistakeForth').css({
         opacity: '0'
-      }); // pin
-
+      });
+      // pin
       expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#pinGreen').css({
         transform: `translate(0px,0px)`
       });
@@ -11356,8 +11344,8 @@ expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()(doc
       });
       expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#mistakeThird,#mistakeForth').css({
         opacity: '0'
-      }); // pin
-
+      });
+      // pin
       expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#pinGreen').css({
         transform: `translate(${pinTrans * pinRatio}px,-${pinTrans * pinRatio}px)`
       });
@@ -11373,8 +11361,8 @@ expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()(doc
       });
       expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#mistakeSecond,#mistakeThird,#mistakeForth').css({
         opacity: '0'
-      }); // pin
-
+      });
+      // pin
       expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#pinGreen,#pinBlue,#pinPurple').css({
         transform: `translate(${pinTrans}px,-${pinTrans}px)`
       });
@@ -11382,8 +11370,6 @@ expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()(doc
     /* #endregion */
 
     /* #region #policy */
-
-
     if (winScrollTop < policyBlankTop) {
       expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#policy').css({
         transform: 'translateX(0)'
@@ -11454,12 +11440,10 @@ expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()(doc
       });
     }
     /* #endregion */
-
   });
   /* #endregion */
 
   /* #region popup */
-
   expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('.report__link').on('click', function (e) {
     e.preventDefault();
     const pdfUrl = expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).attr('href');
@@ -11477,7 +11461,6 @@ expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()(doc
   /* #endregion */
 
   /* #region kvCTA */
-
   const kvCTAHeight = expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#kvCTA').height();
   expose_loader_exposes_$_jQuery_jquery__WEBPACK_IMPORTED_MODULE_0___default()('#kvCTA').css({
     top: `calc(100dvh - ${kvCTAHeight + 32}px)`

@@ -12369,13 +12369,13 @@ var jquery_exposed_default = /*#__PURE__*/__webpack_require__.n(jquery_exposed);
 let controller = ParallaxController.init({
   scrollAxis: 'vertical'
 });
-
 function reinitScene() {
   controller.destroy();
   controller = ParallaxController.init({
     scrollAxis: 'vertical'
-  }); // control bubbles in kv section
+  });
 
+  // control bubbles in kv section
   document.querySelectorAll('.kv .bubble').forEach((el, key) => {
     controller.createElement({
       el: el,
@@ -12385,8 +12385,9 @@ function reinitScene() {
         targetElement: document.querySelector('#kv2')
       }
     });
-  }); // control kv-sub objects entrance
+  });
 
+  // control kv-sub objects entrance
   controller.createElement({
     el: document.querySelector('.kv-sub__content'),
     props: {
@@ -12415,8 +12416,8 @@ function reinitScene() {
       translateY: [20, 0, 'easeIn'],
       opacity: [0, 1, 'easeIn'],
       startScroll: jquery_exposed_default()('#intro').offset().top - jquery_exposed_default()(window).height(),
-      endScroll: jquery_exposed_default()('#intro').offset().top - jquery_exposed_default()(window).height() * 0.3 // targetElement: $('#kv2')[0]
-
+      endScroll: jquery_exposed_default()('#intro').offset().top - jquery_exposed_default()(window).height() * 0.3
+      // targetElement: $('#kv2')[0]
     }
   });
   controller.createElement({
@@ -12436,14 +12437,15 @@ function reinitScene() {
       startScroll: jquery_exposed_default()('.numbers__block--bottom').offset().top - jquery_exposed_default()(window).height() * 0.2,
       endScroll: jquery_exposed_default()('.numbers__block--bottom').offset().top + jquery_exposed_default()('.numbers__block--bottom').height()
     }
-  }); // control experts entrance in warn section
-  // overlap and fade in/out
-  // sricky title head on viewport top
+  });
 
+  // control experts entrance in warn section
+  // overlap and fade in/out
+
+  // sricky title head on viewport top
   let warnTopH = () => {
     return jquery_exposed_default()('.warn__head').outerHeight();
   };
-
   controller.createElement({
     el: jquery_exposed_default()('.warn__head')[0],
     props: {
@@ -12542,7 +12544,10 @@ function reinitScene() {
       startScroll: jquery_exposed_default()('.island').offset().top - jquery_exposed_default()(window).height() + jquery_exposed_default()(window).width() * 0.2,
       endScroll: jquery_exposed_default()('.island').offset().top - jquery_exposed_default()(window).height() + jquery_exposed_default()(window).width() * 0.2 + warnTopH()
     }
-  }); // control area entrance overlap and fade in/out
+  });
+
+  // control area entrance overlap and fade in/out
+
   // stick map on viewport
 
   controller.createElement({
@@ -12552,7 +12557,9 @@ function reinitScene() {
       startScroll: jquery_exposed_default()('.area').offset().top,
       endScroll: jquery_exposed_default()('.area').offset().top + jquery_exposed_default()(window).height() * 3
     }
-  }); // controller.createElement({
+  });
+
+  // controller.createElement({
   //   el: $('.area__container--1')[0],
   //   props: {
   //     opacity: [1,0],
@@ -12560,6 +12567,7 @@ function reinitScene() {
   //     endScroll: $('.area').offset().top + $(window).height()*2
   //   }
   // })
+
   // controller.createElement({
   //   el: $('.area__container--1')[0],
   //   props: {
@@ -12568,7 +12576,6 @@ function reinitScene() {
   //     endScroll: $('.area').offset().top + $(window).height()
   //   }
   // })
-
   controller.createElement({
     el: jquery_exposed_default()('.area__pin--1')[0],
     props: {
@@ -12596,7 +12603,9 @@ function reinitScene() {
       startScroll: jquery_exposed_default()('.area').offset().top,
       endScroll: jquery_exposed_default()('.area').offset().top + jquery_exposed_default()(window).height()
     }
-  }); // controller.createElement({
+  });
+
+  // controller.createElement({
   //   el: $('.area__container--2')[0],
   //   props: {
   //     opacity: [1,0],
@@ -12604,6 +12613,7 @@ function reinitScene() {
   //     endScroll: $('.area').offset().top + $(window).height()*3
   //   }
   // })
+
   // controller.createElement({
   //   el: $('.area__container--2')[0],
   //   props: {
@@ -12612,7 +12622,6 @@ function reinitScene() {
   //     endScroll: $('.area').offset().top + $(window).height()*2
   //   }
   // })
-
   controller.createElement({
     el: jquery_exposed_default()('.area__pin--2')[0],
     props: {
@@ -12640,7 +12649,9 @@ function reinitScene() {
       startScroll: jquery_exposed_default()('.area').offset().top + jquery_exposed_default()(window).height(),
       endScroll: jquery_exposed_default()('.area').offset().top + jquery_exposed_default()(window).height() * 2
     }
-  }); // controller.createElement({
+  });
+
+  // controller.createElement({
   //   el: $('.area__container--3')[0],
   //   props: {
   //     opacity: [0,1],
@@ -12648,7 +12659,6 @@ function reinitScene() {
   //     endScroll: $('.area').offset().top + $(window).height()*3
   //   }
   // })
-
   controller.createElement({
     el: jquery_exposed_default()('.area__pin--3')[0],
     props: {
@@ -12708,8 +12718,9 @@ function reinitScene() {
         });
       }
     }
-  }); // open/close report pdf popup
+  });
 
+  // open/close report pdf popup
   jquery_exposed_default()('.report__link').on('click', function (e) {
     e.preventDefault();
     const pdfUrl = jquery_exposed_default()(this).attr('href');
@@ -12725,7 +12736,6 @@ function reinitScene() {
     });
   });
 }
-
 jquery_exposed_default()(window).on('resize', function () {
   reinitScene();
 });
