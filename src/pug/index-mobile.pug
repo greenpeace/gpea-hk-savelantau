@@ -29,11 +29,12 @@ block yield
                 |<br><br>從興建機場三跑、歷年銳意向郊野公園開刀建屋，至今天政府在面臨經濟下行、連年財赤，仍然堅持推行造價最少 5,800 億、橫跨 20 年的香港史上最大型、最昂貴填海工程明日大嶼，是我們以至下一代需要的未來嗎？
                 |<br><br>自政府 2018 年研究在郊野公園建屋以及公佈明日大嶼計劃至今，民間反對聲音一直堅定。綠色和平亦謹守崗位，把握每個關鍵時刻，為環境發聲。
 
-    .kv-sub__cta#kvCTA
-      a.kv-sub__cta-btn(href="#petition" title="立即行動")
-        img(src=require("../images/action-btn-m.svg") alt="立即行動")
-      a.kv-sub__cta-btn(href="#report" title="報告一覽")
-        img(src=require("../images/report-btn-m.svg") alt="報告一覽")
+    .kv-sub__occupy#kvOccupy
+      .kv-sub__cta#kvCTA
+        a.kv-sub__cta-btn(href="#petition" title="立即行動")
+          img(src=require("../images/action-btn-m.svg") alt="立即行動")
+        a.kv-sub__cta-btn(href="#report" title="報告一覽")
+          img(src=require("../images/report-btn-m.svg") alt="報告一覽")
       
     .section.intro#intro
       .intro__inner.intro__inner--three-para
@@ -188,7 +189,7 @@ block yield
         #mistakeBlank
           .island__mask
             img.island__shape(src=require("../images/island-shape-m.svg"))
-          .mistake__inner 
+          .mistake__inner#mistakeInner 
             .mistake__map 
               img.map__pic(src=require("../images/map-1-m.png"))
               img.map__pin.map__pin--green#pinGreen(src=require("../images/pin-green-m.png"))

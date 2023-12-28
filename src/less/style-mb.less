@@ -127,7 +127,7 @@ body {
 //-------- page ------------
 
 .kv {
-  @apply ~"relative pb-16 h-[100svh] min-h-[682px]";
+  @apply ~"relative pb-16 min-h-[682px]";
   &__logo {
     @apply~ "absolute top-2 left-2 z-10 w-1/3 min-w-[150px]";
   }
@@ -230,7 +230,7 @@ body {
     }
   }
   &__cta {
-    @apply~ "sticky z-50 flex justify-end gap-1 pr-[5%]";
+    @apply~ "relative right-0 z-50 flex justify-end gap-1 pr-[5%]";
     &-btn {
       @apply~ "max-w-[115px] duration-200";
       width: 52 * @reVWmob;
@@ -244,6 +244,9 @@ body {
         @apply~ "scale-95";
       }
     }
+  }
+  &__occupy {
+    @apply~ 'w-full';
   }
 }
 
@@ -314,7 +317,7 @@ body {
   }
 
   #futureBlank {
-    @apply~ "relative w-full h-[300vh]";
+    @apply~ "relative w-full";
   }
   &__but {
     .MStiffHei;
@@ -397,7 +400,7 @@ body {
   }
 
   #numbersBlank {
-    @apply~ "relative w-full h-[800vh]";
+    @apply~ "relative w-full";
   }
   .numbers {
     @apply ~"sticky flex items-center pb-6";
@@ -636,7 +639,7 @@ body {
   }
 
   #expertBlank {
-    @apply~ "relative w-full h-[1000vh]";
+    @apply~ "relative w-full";
   }
   .expert {
     @apply~ "flex items-start";
@@ -884,7 +887,7 @@ body {
   }
 
   #mistakeBlank {
-    @apply~ "relative w-full h-[800vh] bg-baseBG";
+    @apply~ "relative w-full bg-baseBG";
   }
   .mistake {
     @apply~ "flex items-center";
@@ -1253,7 +1256,7 @@ body {
   }
 
   #policyBlank {
-    @apply~ "relative w-full h-[600vh]";
+    @apply~ "relative w-full";
   }
   .policy {
     @apply~ "sticky flex items-center pb-[50%]";
@@ -1273,6 +1276,7 @@ body {
     }
     &__pic {
       @apply~ "mb-2.5";
+      pointer-events: none;
       .atSM({
         margin-bottom: (10 * @reVWpad);
       });

@@ -2,15 +2,34 @@ require('../less/style-mb.less');
 import $ from 'expose-loader?exposes=$,jQuery!jquery';
 
 $(document).ready(function () {
+  // 螢幕（不包含上下欄）
+  const { visualViewport } = window;
+  const visualHeight = visualViewport.height;
+
   // 螢幕高度/寬度
   const winHeight = $(window).height();
   const winWidth = $(window).width();
+
+  // 做出100svh的效果
+  $('#kv').css({ height: `${visualHeight}px` });
+
+  // 讓橫向進場的速度保持一致
+  const sliderDistance = visualHeight * 2;
+
+  /* #region kvCTA */
+  const kvCTAHeight = $('#kvCTA').height();
+  $('#kvOccupy').css({ height: `${kvCTAHeight}px` });
+  const kvOccupyTop = $('#kvOccupy').offset().top;
+  const kvCTAAnchor = kvOccupyTop + kvCTAHeight + 16 - winHeight;
+  /* #endregion */
 
   /* #region #future */
   // 置中顯示
   const futurePos = (winHeight - $('#future').height()) / 2;
   const futurePt = parseInt($('#future').css('padding-top'));
   $('#future').css({ top: `${futurePos - futurePt}px` });
+  // Blank總高度
+  $('#futureBlank').css({ height: `${visualHeight * 4}` });
   // 切3等份
   const futureBlankTop = $('#futureBlank').offset().top;
   const futureBlankSpace = $('#futureBlank').height() / 3;
@@ -22,10 +41,16 @@ $(document).ready(function () {
   // 置中顯示
   const numbersPos = (winHeight - $('#numbers').height()) / 2;
   $('#numbers').css({ top: `${numbersPos}px` });
+  // 橫向進場距離計算
+  const numbersSlider = 3.5 * sliderDistance;
+  // Blank總高度
+  $('#numbersBlank').css({
+    height: `${numbersPos + $('#numbers').height() + numbersSlider}px`,
+  });
   // 切4等份(每等份包含位移與顯示)
   const numbersBlankTop = $('#numbersBlank').offset().top;
-  const numbersBlankSpace = $('#numbersBlank').height() / 4;
-  const numbersBlankSpaceHalf = $('#numbersBlank').height() / 8;
+  const numbersBlankSpace = numbersSlider / 4;
+  const numbersBlankSpaceHalf = numbersSlider / 8;
   const numbersBlankFirst = numbersBlankTop + numbersBlankSpace;
   const numbersBlankSecond = numbersBlankFirst + numbersBlankSpace;
   const numbersBlankThird = numbersBlankSecond + numbersBlankSpace;
@@ -39,10 +64,17 @@ $(document).ready(function () {
   const expertPos = (winHeight - $('#expert').height()) / 2;
   const expertPt = parseInt($('#expertInner').css('padding-top'));
   $('#expertInner').css({ top: `${expertPos - expertPt}px` });
+  // 橫向進場距離計算
+  const expertSlider = 4.5 * sliderDistance;
+  // Blank總高度
+  $('#expertBlank').css({
+    height: `${expertPos + $('#expert').height() + expertSlider}px`,
+  });
   // 切4等份(每等份包含位移與顯示)
-  const expertBlankTop = $('#expertBlank').offset().top;
-  const expertBlankSpace = $('#expertBlank').height() / 5;
-  const expertBlankSpaceHalf = $('#expertBlank').height() / 10;
+  const expertBlankTop =
+    $('#expertBlank').offset().top + Math.abs(expertPos - expertPt);
+  const expertBlankSpace = expertSlider / 5;
+  const expertBlankSpaceHalf = expertSlider / 10;
   const expertBlankFirst = expertBlankTop + expertBlankSpace;
   const expertBlankSecond = expertBlankFirst + expertBlankSpace;
   const expertBlankThird = expertBlankSecond + expertBlankSpace;
@@ -54,10 +86,20 @@ $(document).ready(function () {
   /* #endregion */
 
   /* #region #mistake */
+  // 橫向進場距離計算
+  const mistakeSlider = 3.5 * sliderDistance;
+  // Blank總高度
+  $('#mistakeBlank').css({
+    height: `${
+      $('#mistakeInner').height() +
+      parseInt($('#mistakeInner').css('padding-bottom')) +
+      mistakeSlider
+    }px`,
+  });
   // 切4等份(每等份包含位移與顯示)
   const mistakeBlankTop = $('#mistakeBlank').offset().top;
-  const mistakeBlankSpace = $('#mistakeBlank').height() / 4;
-  const mistakeBlankSpaceHalf = $('#mistakeBlank').height() / 8;
+  const mistakeBlankSpace = mistakeSlider / 4;
+  const mistakeBlankSpaceHalf = mistakeSlider / 8;
   const mistakeBlankFirst = mistakeBlankTop + mistakeBlankSpace;
   const mistakeBlankSecond = mistakeBlankFirst + mistakeBlankSpace;
   const mistakeBlankThird = mistakeBlankSecond + mistakeBlankSpace;
@@ -72,10 +114,21 @@ $(document).ready(function () {
   // 置中顯示
   const policyPos = (winHeight - $('#policy').height()) / 2;
   $('#policy').css({ top: `${policyPos}px` });
+  // 橫向進場距離計算
+  const policySlider = 2.5 * sliderDistance;
+  // Blank總高度
+  $('#policyBlank').css({
+    height: `${
+      policyPos +
+      $('#policy').height() +
+      parseInt($('#policy').css('padding-bottom')) +
+      policySlider
+    }px`,
+  });
   // 切4等份(每等份包含位移與顯示)
   const policyBlankTop = $('#policyBlank').offset().top;
-  const policyBlankSpace = $('#policyBlank').height() / 3;
-  const policyBlankSpaceHalf = $('#policyBlank').height() / 6;
+  const policyBlankSpace = policySlider / 3;
+  const policyBlankSpaceHalf = policySlider / 6;
   const policyBlankFirst = policyBlankTop + policyBlankSpace;
   const policyBlankSecond = policyBlankFirst + policyBlankSpace;
   const policyBlankTAnd1 = policyBlankTop + policyBlankSpaceHalf;
@@ -86,6 +139,15 @@ $(document).ready(function () {
   $(window).on('scroll', function () {
     // scrollbar位置
     const winScrollTop = $(window).scrollTop();
+
+    /* #region kvCTA */
+    if (winScrollTop >= kvCTAAnchor) {
+      $('#kvCTA').css({ position: 'fixed', bottom: '16px' });
+    } else {
+      console.log(kvCTAAnchor);
+      $('#kvCTA').css({ position: 'relative', bottom: '0px' });
+    }
+    /* #endregion */
 
     /* #region #future */
     if (winScrollTop < futureBlankTop) {
@@ -375,8 +437,6 @@ $(document).ready(function () {
   /* #endregion */
 
   /* #region kvCTA */
-  const kvCTAHeight = $('#kvCTA').height();
-  $('#kvCTA').css({ top: `calc(100dvh - ${kvCTAHeight + 32}px)` });
   $('.kv-sub__cta-btn').on('click', function (e) {
     e.preventDefault();
     const goto = $($(this).attr('href')).offset().top;
