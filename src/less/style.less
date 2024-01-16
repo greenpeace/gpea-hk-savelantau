@@ -181,13 +181,16 @@ body{
   &__para{
     @apply ~"relative flex text-intro";
     .MStiffHei;
-    .gradient-text;
+    // .gradient-text;
     .icon{
-      @apply ~"absolute -left-[1em] top-[.8em] mr-0";
+      @apply ~"absolute -left-[1em] top-[.8em] block mr-0";
+    }
+    .plain{
+      @apply ~"text-theme-heavy";
     }
     strong{
       font-size: (75/45*1em);
-      // .gradient-text-light;
+      .gradient-text-light;
     }
     small{
       @apply ~"block mt-7 text-desc text-theme-light font-sans";
