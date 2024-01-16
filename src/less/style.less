@@ -14,6 +14,9 @@ input{
   @apply ~"rounded-none";
 }
 
+*{
+  will-change: unset!important;
+}
 
 @reVW: (1/1440*100vw);
 .atLG(@content;) {
@@ -158,7 +161,8 @@ body{
   }
 
   &__content{
-    @apply ~"relative";
+    @apply ~"relative flex items-center min-h-[100vh]";
+
   }
 
   &__glow{
@@ -183,7 +187,7 @@ body{
     }
     strong{
       font-size: (75/45*1em);
-      .gradient-text-light;
+      // .gradient-text-light;
     }
     small{
       @apply ~"block mt-7 text-desc text-theme-light font-sans";

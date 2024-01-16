@@ -17,7 +17,8 @@ function reinitScene() {
     controller.createElement({
       el: el,
       props: {
-        translateY: ['0vh', 60 * (1 + key / 10) + 'vh'],
+        // translateY: ['0vh', 60 * (1 + key / 10) + 'vh'],
+        translateY: ['0vh', -40 * (1 + key / 10) + 'vh'],
         opacity: [1, 0],
         targetElement: document.querySelector('#kv2'),
       },
@@ -39,26 +40,56 @@ function reinitScene() {
   controller.createElement({
     el: document.querySelector('.bubble--5'),
     props: {
-      speed: -20,
+      speed: 20,
     },
   });
   controller.createElement({
     el: document.querySelector('.bubble--6'),
     props: {
-      speed: -20,
+      speed: 20,
     },
   });
-
   controller.createElement({
-    el: document.querySelector('.intro__content'),
+    el: $('.intro__content .plain')[0],
     props: {
-      translateY: [20, 0, 'easeIn'],
+      // translateY: [20, 0, 'easeIn'],
       opacity: [0, 1, 'easeIn'],
-      startScroll: $('#intro').offset().top - $(window).height(),
-      endScroll: $('#intro').offset().top - $(window).height() * 0.3,
+      startScroll: $('#intro').offset().top - $(window).height() * 0.8,
+      endScroll: $('#intro').offset().top - $(window).height() * 0.5,
       // targetElement: $('#kv2')[0]
     },
   });
+  $('.intro__content strong, .intro__content .plain').each(function(){
+    const _this = this;
+    // console.log($(this).attr('class'))
+    if($(this).hasClass('plain')){
+      // controller.createElement({
+      //   el: _this,
+      //   props: {
+      //     // translateY: [20, 0, 'easeIn'],
+      //     opacity: [0, 1, 'easeIn'],
+      //     startScroll: $('#intro').offset().top - $(window).height() * 0.8,
+      //     endScroll: $('#intro').offset().top - $(window).height() * 0.5,
+      //     // targetElement: $('#kv2')[0]
+      //   },
+      // });
+    }else{
+      // controller.createElement({
+      //   el: _this,
+      //   props: {
+      //     // translateY: [20, 0, 'easeIn'],
+      //     opacity: [0, 1, 'easeIn'],
+    
+      //     startScroll: $('#intro').offset().top - $(window).height() * 0.55,
+      //     endScroll: $('#intro').offset().top - $(window).height() * 0.3,
+      //     // targetElement: $('#kv2')[0]
+      //   },
+      // });
+    }
+    
+  });
+
+  
 
   controller.createElement({
     el: $('.numbers__block--upper')[0],
