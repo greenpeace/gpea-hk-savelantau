@@ -436,6 +436,15 @@ $(document).ready(function () {
 $(window).on('load', function () {
   console.log('load');
   $(window).trigger('resize');
+  // show asiapay result
+  if(window.location.href.includes('AsiaPayResult')){
+    $('#signupForm').hide();
+    $('#donationModule').show();
+    $('html, body').animate({scrollTop: $('#sign').offset().top}, 300);
+    if(window.__greenpeace__){
+      window.__greenpeace__.renderDonationModule();
+    }
+  }
 });
 
 
@@ -454,15 +463,7 @@ for (var y = 0; y < optionYear.length; y++) {
   $('[name="Birthdate"]').append(`<option value="${optionYear[y]}-01-01">${optionYear[y]}</option>`)
 }
 
-// show asiapay result
-if(window.location.href.includes('AsiaPayResult')){
-  $('#signupForm').hide();
-  $('#donationModule').show();
-  $('html, body').animate({scrollTop: $('#sign').offset().top}, 300);
-  if(window.__greenpeace__){
-    window.__greenpeace__.renderDonationModule();
-  }
-}
+
 
 function submitSign() {
   let formData = new FormData($('#signupForm')[0]);
