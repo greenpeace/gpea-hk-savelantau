@@ -1,5 +1,21 @@
 import { ParallaxController } from 'parallax-controller';
 import $ from 'expose-loader?exposes=$,jQuery!jquery';
+$.fn.serializeObject = function() {
+  var obj = {};
+  console.log(this.serializeArray());
+  $.each( this.serializeArray() , function() {
+      if (obj[this.name] !== undefined) {
+          if (!obj[this.name].push) {
+              obj[this.name] = [obj[this.name]];
+          }
+          obj[this.name].push(this.value || '');
+      } else {
+          obj[this.name] = this.value || '';
+      }
+  });
+  return obj;
+};
+
 
 let controller = ParallaxController.init({
   scrollAxis: 'vertical',
@@ -49,6 +65,27 @@ function reinitScene() {
       speed: 20,
     },
   });
+  
+  controller.createElement({
+    el: $('.intro__content-block')[0],
+    props: {
+      translateY: ['0vh', '100vh'],
+      startScroll: $('.intro__content').offset().top,
+      endScroll: $('.intro__content').offset().top + $(window).height(),
+      // targetElement: $('#kv2')[0]
+    },
+  });
+  controller.createElement({
+    el: $('.intro__content-block')[0],
+    props: {
+      // translateY: [100, 0, 'easeIn'],
+      opacity: [0, 1, 'easeIn'],
+
+      startScroll: $('.intro__content').offset().top - $(window).height() * 0.5,
+      endScroll: $('.intro__content').offset().top + $(window).height() * 0,
+      // targetElement: $('#kv2')[0]
+    },
+  });
 
   $('.intro__content strong, .intro__content .plain, .intro__content .icon, .intro__note').each(function(){
     const _this = this;
@@ -57,22 +94,10 @@ function reinitScene() {
       controller.createElement({
         el: _this,
         props: {
-          translateY: [100, 0, 'easeIn'],
+          // translateY: [100, 0, 'easeIn'],
           opacity: [0, 1, 'easeIn'],
-          startScroll: $('#intro').offset().top - $(window).height() * 0.5,
-          endScroll: $('#intro').offset().top - $(window).height() * 0.4,
-          // targetElement: $('#kv2')[0]
-        },
-      });
-    }else{
-      controller.createElement({
-        el: _this,
-        props: {
-          translateY: [100, 0, 'easeIn'],
-          opacity: [0, 1, 'easeIn'],
-    
-          startScroll: $('#intro').offset().top - $(window).height() * 0.2,
-          endScroll: $('#intro').offset().top - $(window).height() *0,
+          startScroll: $('.intro__content').offset().top - $(window).height() * 0,
+          endScroll: $('.intro__content').offset().top + $(window).height() * 0.7,
           // targetElement: $('#kv2')[0]
         },
       });
@@ -117,107 +142,58 @@ function reinitScene() {
     props: {
       translateY: [
         '0px',
-        $('.warn__anchor--5').offset().top -
-          warnTopH() -
-          $('.warn__main-title').offset().top +
-          'px',
+        `${$('.warn__anchor--5').offset().top - warnTopH() + $('.warn__anchor--5').outerHeight() + $(window).height() * 0.5 -
+        $('.warn__main-title').offset().top}px`,
       ],
       startScroll:
         $('.warn').offset().top + parseInt($('.warn').css('padding-top')),
-      endScroll: $('.warn__anchor--5').offset().top - warnTopH(),
+      endScroll: $('.warn__anchor--5').offset().top - warnTopH() + $('.warn__anchor--5').outerHeight() + $(window).height() * 0.5,
     },
   });
-
   controller.createElement({
-    el: $('.warn__block--1')[0],
+    el: $('.warn__intro')[0],
     props: {
-      translateY: [0, 100],
+      translateY: [`${$('.warn__intro').outerHeight()}px`, `${$('.warn__intro').outerHeight() + $(window).height() * 0.5}px`],
       opacity: [1, 0],
-      startScroll: $('.warn__head').offset().top,
-      // endScroll: $('.warn__anchor--1').offset().top + ($('.warn__block--1').height()) - warnTopH(),
-      endScroll: $('.warn__anchor--2').offset().top - warnTopH(),
+      startScroll: $('.warn__anchor--0').offset().top - warnTopH() + $('.warn__intro').outerHeight(),
+      endScroll: $('.warn__anchor--0').offset().top - warnTopH() + $('.warn__intro').outerHeight() + $(window).height() * 0.5,
     },
   });
   controller.createElement({
-    el: $('.warn__block--1')[0],
+    el: $('.warn__intro')[0],
     props: {
-      translateY: [0, 0],
+      translateY: ['0px', `${$('.warn__intro').outerHeight()}px`],
       opacity: [0, 1],
-      startScroll:
-        $('.warn__head').offset().top - $('.warn__block--1').height(),
-      endScroll: $('.warn__head').offset().top,
+      startScroll:$('.warn__anchor--0').offset().top - warnTopH(),
+      endScroll: $('.warn__anchor--0').offset().top - warnTopH() + $('.warn__intro').outerHeight(),
     },
   });
+  $('.warn__block').each(function(index, item){
+    const _this = $(this);
+    const anchor = $('.warn__anchor--' + (index+1));
 
-  controller.createElement({
-    el: $('.warn__block--2')[0],
-    props: {
-      translateY: [0, 100],
-      opacity: [1, 0],
-      startScroll: $('.warn__anchor--2').offset().top - warnTopH(),
-      endScroll: $('.warn__anchor--3').offset().top - warnTopH(),
-    },
-  });
+    controller.createElement({
+      el: _this[0],
+      props: {
+        translateY: [`${_this.outerHeight()}px`, `${index<4 ? (_this.outerHeight() + $(window).height() * 0.5) : _this.outerHeight()}px`],
+        opacity: [1, 0],
+        startScroll: anchor.offset().top - warnTopH() + _this.outerHeight(),
+        endScroll: anchor.offset().top - warnTopH() + _this.outerHeight() + $(window).height() * 0.5,
+      },
+    });
+    controller.createElement({
+      el: _this[0],
+      props: {
+        translateY: ['0px', `${_this.outerHeight()}px`],
+        opacity: [0, 1],
+        startScroll:anchor.offset().top - warnTopH(),
+        endScroll: anchor.offset().top - warnTopH() + _this.outerHeight(),
+      },
+    });
+  })
+  
 
-  controller.createElement({
-    el: $('.warn__block--2')[0],
-    props: {
-      translateY: [$('.warn__block--1').height() * -1 + 'px', '0px'],
-      opacity: [0, 1],
-      startScroll: $('.warn__head').offset().top,
-      endScroll: $('.warn__anchor--2').offset().top - warnTopH(),
-    },
-  });
-
-  controller.createElement({
-    el: $('.warn__block--3')[0],
-    props: {
-      translateY: [0, 100],
-      opacity: [1, 0],
-      startScroll: $('.warn__anchor--3').offset().top - warnTopH(),
-      endScroll: $('.warn__anchor--4').offset().top - warnTopH(),
-    },
-  });
-
-  controller.createElement({
-    el: $('.warn__block--3')[0],
-    props: {
-      translateY: [$('.warn__block--2').height() * -1 + 'px', '0px'],
-      opacity: [0, 1],
-      startScroll: $('.warn__anchor--2').offset().top - warnTopH(),
-      endScroll: $('.warn__anchor--3').offset().top - warnTopH(),
-    },
-  });
-
-  controller.createElement({
-    el: $('.warn__block--4')[0],
-    props: {
-      translateY: [0, 100],
-      opacity: [1, 0],
-      startScroll: $('.warn__anchor--4').offset().top - warnTopH(),
-      endScroll: $('.warn__anchor--5').offset().top - warnTopH(),
-    },
-  });
-
-  controller.createElement({
-    el: $('.warn__block--4')[0],
-    props: {
-      translateY: [$('.warn__block--3').height() * -1 + 'px', '0px'],
-      opacity: [0, 1],
-      startScroll: $('.warn__anchor--3').offset().top - warnTopH(),
-      endScroll: $('.warn__anchor--4').offset().top - warnTopH(),
-    },
-  });
-
-  controller.createElement({
-    el: $('.warn__block--5')[0],
-    props: {
-      translateY: [$('.warn__block--4').height() * -1 + 'px', '0px'],
-      opacity: [0, 1],
-      startScroll: $('.warn__anchor--4').offset().top - warnTopH(),
-      endScroll: $('.warn__anchor--5').offset().top - warnTopH(),
-    },
-  });
+  
 
   controller.createElement({
     el: $('.warn__mountain')[0],
@@ -269,11 +245,11 @@ function reinitScene() {
   controller.createElement({
     el: $('.area__pin--1')[0],
     props: {
-      translateX: [100, 0],
-      translateY: [-100, 0],
+      translateX: [150, 0, 'easeInOutExpo'],
+      translateY: [-150, 0, 'easeInOutExpo'],
       opacity: [0, 1],
       startScroll: $('.area').offset().top,
-      endScroll: $('.area').offset().top + $(window).height(),
+      endScroll: $('.area').offset().top + $(window).height() * 0.5,
     },
   });
 
@@ -316,11 +292,11 @@ function reinitScene() {
   controller.createElement({
     el: $('.area__pin--2')[0],
     props: {
-      translateX: [100, 0],
-      translateY: [-100, 0],
+      translateX: [150, 0, 'easeInOutExpo'],
+      translateY: [-150, 0, 'easeInOutExpo'],
       opacity: [0, 1],
       startScroll: $('.area').offset().top + $(window).height(),
-      endScroll: $('.area').offset().top + $(window).height() * 2,
+      endScroll: $('.area').offset().top + $(window).height() * 1.5,
     },
   });
 
@@ -355,11 +331,11 @@ function reinitScene() {
   controller.createElement({
     el: $('.area__pin--3')[0],
     props: {
-      translateX: [100, 0],
-      translateY: [-100, 0],
+      translateX: [150, 0, 'easeInOutExpo'],
+      translateY: [-150, 0, 'easeInOutExpo'],
       opacity: [0, 1],
       startScroll: $('.area').offset().top + $(window).height() * 2,
-      endScroll: $('.area').offset().top + $(window).height() * 3,
+      endScroll: $('.area').offset().top + $(window).height() * 2.5,
     },
   });
   controller.createElement({
@@ -375,7 +351,7 @@ function reinitScene() {
   controller.createElement({
     el: document.querySelector('.bubble--7'),
     props: {
-      speed: -20,
+      speed: 20,
     },
   });
 
@@ -398,7 +374,7 @@ function reinitScene() {
         translateY: [50, 0, 'easeOut'],
         opacity: [0, 1, 'easeIn'],
         startScroll: $(item).offset().top - $(window).height(),
-        endScroll: $(item).offset().top - $(window).height() * 0.2,
+        endScroll: $(item).offset().top - $(window).height() * 0.15,
       },
     });
   });
@@ -460,4 +436,49 @@ $(document).ready(function () {
 $(window).on('load', function () {
   console.log('load');
   $(window).trigger('resize');
+});
+
+
+// setup form actions
+
+// generate birthYear options
+let optionYear = [];
+const minYear = 18;
+const maxYear = 110;
+let nowYear = new Date().getFullYear();
+let targetYear = nowYear - maxYear;
+for (var i = nowYear - minYear; i >= targetYear; i--) {
+  optionYear.unshift(i.toString());
+}
+for (var y = 0; y < optionYear.length; y++) {
+  $('[name="Birthdate"]').append(`<option value="${optionYear[y]}-01-01">${optionYear[y]}</option>`)
+}
+
+// show asiapay result
+if(window.location.href.includes('AsiaPayResult')){
+  $('#signupForm').hide();
+  $('#donationModule').show();
+  $('html, body').animate({scrollTop: $('#sign').offset().top}, 300);
+  if(window.__greenpeace__){
+    window.__greenpeace__.renderDonationModule();
+  }
+}
+
+function submitSign() {
+  let formData = new FormData($('#signupForm')[0]);
+  let formDataJson = JSON.stringify($('#signupForm').serializeObject())
+  $('#donationModule [data-gpea-module="gpea-donation-module"]').attr('data-gpea-formdata',formDataJson);
+  $('#signupForm').hide();
+  $('#donationModule').fadeIn(function(){
+    if(window.__greenpeace__){
+			window.__greenpeace__.renderDonationModule();
+		}
+  });
+  console.log(formDataJson)
+
+}
+
+$('#SubmitButton').on('click', function(e){
+  e.preventDefault();
+  submitSign();
 });

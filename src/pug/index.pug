@@ -56,8 +56,9 @@ block yield
               span.text
                 span(class="whitespace-nowrap") <span class="plain">逾</span><strong>20萬位市民</strong><span class="plain">聯署表達疑慮</span>
                 small.intro__note 香港近年經歷翻天覆地的變化，慶幸有你同行、發聲，堅定要求撤回明日大嶼，以至多位政界人物高調表達憂慮，質疑同步推行明日大嶼與北部都會區的可行性。
-
-        p.intro__bottom 留下來的人，擔心沒有同伴，擔心只有自己在堅持。<br>但香港人，真的會置香港前途不顧嗎？
+        .intro__bottom-wrap
+          p.intro__bottom
+            span 留下來的人，擔心沒有同伴，擔心只有自己在堅持。<br>但香港人，真的會置香港前途不顧嗎？
 
       .numbers
         .numbers__glow
@@ -95,8 +96,10 @@ block yield
         h2.warn__main-title
           span 民間專家心聲
           strong 全方位警示人工島危機
-        p.warn__intro 明日大嶼首輪公眾諮詢在 2023 年舉行，再次回到社會的目光。綠色和平邀請跨界別的民間專家一起發表報告，就生態、氣候、公共財政、工程、規劃角度提出質疑，以理據揭穿明日大嶼幻象。
+        
       .warn__container
+        .warn__anchor.warn__anchor--0
+        p.warn__intro 明日大嶼首輪公眾諮詢在 2023 年舉行，再次回到社會的目光。綠色和平邀請跨界別的民間專家一起發表報告，就生態、氣候、公共財政、工程、規劃角度提出質疑，以理據揭穿明日大嶼幻象。
         .warn__anchor.warn__anchor--1
         .warn__block.warn__block--1
           .warn__photo.warn__photo--1
@@ -298,7 +301,9 @@ block yield
                   p 你的聯署將有助推動政府撤回明日大嶼填海計劃，守護本地珍貴海洋生態，優先發展棕地。<br><br>
                   p 自然住屋並不對立，香港有充足具發展潛力的土地可用。綠色和平提出發展棕地作為替代方案，遠比填海的成本效益更高、更快捷地增加香港公營房屋供應量。現已有近 20 萬名市民聯署表態一起堅守大嶼！請支持我們，參與聯署，促請政府放棄明日大嶼填海計劃，善用現存土地資源，守護香港自然環境。<br><br>
                   p <strong>請即聯署，促請撤回明日大嶼填海計劃。</strong>
-              .sign__form.form
+              .sign__donation#donationModule(style="display: none;")
+                |<div data-gpea-module="gpea-donation-module" data-gpea-market="HK" data-gpea-language="zh_HK" data-gpea-env="test" data-gpea-campaign="elm" data-gpea-formdata="{&quot;FirstName&quot;:&quot;試君&quot;,&quot;LastName&quot;:&quot;TEST&quot;,&quot;Email&quot;:&quot;test@greenpeace.org&quot;,&quot;MobilePhone&quot;:&quot;0912345678&quot;,&quot;MobileCountryCode&quot;:&quot;886&quot;,&quot;Birthdate&quot;:&quot;1917-01-01&quot;}"></div>
+              form.sign__form.form#signupForm
                 p.form__title 促請撤回明日大嶼填海計劃，<br>優先發展棕地
                 p.form__intro 我願意聯署加入守護大嶼行列！
                 .form__row
@@ -308,18 +313,18 @@ block yield
                     input.form__input#LastName(type="text" name="LastName" placeholder="名字")
                 .form__row
                   .form__item
-                    input.form__input#Email(type="email" name="LastName" placeholder="電郵地址")
+                    input.form__input#Email(type="email" name="Email" placeholder="電郵地址")
                 .form__row
                   .form__item.form__item--sm
                     .form__select-wrap
-                      select#Country.form__select
-                        option +852
+                      select#mobileCountryCode.form__select(name="mobileCountryCode")
+                        option(selected) +852
                   .form__item 
-                    input.form__input#MobilePhone(type="text" name="MobilePhone" placeholder="名字")
+                    input.form__input#MobilePhone(type="text" name="MobilePhone" placeholder="手機號碼")
                 .form__row
                   .form__item
                     .form__select-wrap
-                      select#Birthday.form__select
+                      select#Birthdate.form__select(name="Birthdate")
                         option 出生年份
                 .form__bottom
                   input.form__checkbox#Opt(type="checkbox" name="Opt" checked)
