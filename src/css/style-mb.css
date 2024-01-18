@@ -27,6 +27,13 @@ body {
   font-family: 'MStiffHeiHK';
   font-weight: normal;
 }
+.transparent-mask {
+  background: linear-gradient(90deg, transparent 0%, transparent 58.52%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+}
 .gradient-text {
   background: linear-gradient(90deg, #f86028 0%, #fba74a 58.52%);
   -webkit-background-clip: text;
@@ -58,10 +65,10 @@ body {
   @apply block w-full;
 }
 .fixed-sider {
-  @apply fixed z-50 right-0 top-0 flex flex-col h-full items-center justify-center;
+  @apply fixed z-50 right-0 top-7 flex flex-col h-full items-center;
 }
 .fixed-sider__btn {
-  @apply block w-[80px] mr-10 hover:translate-y-[5px] duration-300;
+  @apply block w-[60px] mr-10 hover:translate-y-[5px] duration-300;
 }
 .fixed-sider__btn img {
   @apply block w-full;
@@ -71,7 +78,7 @@ body {
 }
 @media (min-width: theme('screens.xl')) {
   .fixed-sider__btn {
-    @apply w-[115px];
+    @apply w-[80px];
   }
 }
 .bubble {
@@ -222,6 +229,12 @@ body {
   width: 38.4vw;
   height: 38.4vw;
 }
+html {
+  @apply overflow-auto;
+}
+#main {
+  @apply overflow-y-auto;
+}
 .wrapper {
   @apply relative mx-auto max-w-[1024px] overflow-clip;
   min-height: 600vh;
@@ -285,7 +298,7 @@ body {
   @apply ml-[5px] text-white;
 }
 .kv-sub {
-  @apply relative z-20;
+  @apply sticky z-20;
   padding: 25.33333333vw 8vw 26.66666667vw;
 }
 .kv-sub:before {
@@ -326,23 +339,31 @@ body {
 }
 .kv-sub__text {
   @apply relative z-20 mt-8;
-  padding-right: 14.13333333vw;
+  padding: 0 8vw;
 }
 .kv-sub__text p {
-  @apply text-text-m text-white;
+  @apply text-sm text-center text-white;
 }
 @media (min-width: theme('screens.sm')) {
   .kv-sub__text p {
-    font-size: 19.84px;
-    line-height: 29.76px;
+    font-size: 23.14666667px;
+    line-height: 33.06666667px;
   }
 }
 .kv-sub__cta {
-  @apply relative right-0 z-50 flex justify-end gap-1 pr-[5%];
+  @apply fixed right-0 bottom-[3%] z-50 pr-[3%];
+}
+@media (min-width: theme('screens.lg')) {
+  .kv-sub__cta {
+    @apply right-[calc((100%-1024px)/2)] ;
+  }
 }
 .kv-sub__cta-btn {
-  @apply max-w-[115px] duration-200;
+  @apply block duration-200 max-w-[115px];
   width: 13.86666667vw;
+}
+.kv-sub__cta-btn + .kv-sub__cta-btn {
+  @apply mt-1;
 }
 .kv-sub__cta-btn img {
   @apply w-full;
@@ -352,9 +373,6 @@ body {
 }
 .kv-sub__cta-btn:active {
   @apply scale-95;
-}
-.kv-sub__occupy {
-  @apply w-full;
 }
 .intro {
   @apply relative pt-20;
@@ -396,6 +414,7 @@ body {
   @apply absolute -left-[1em] top-[.6em] mr-0;
 }
 .intro__para strong {
+  @apply font-normal;
   font-size: 1.44444444em;
   background: linear-gradient(89.92deg, #ffffff 1.13%, #fba74a 85.27%);
   -webkit-background-clip: text;
@@ -438,7 +457,9 @@ body {
 .intro__but {
   font-family: 'MStiffHeiHK';
   font-weight: normal;
-  @apply sticky pt-32 pb-[393px] w-full text-[23px] leading-[30px] text-white text-center font-light;
+  @apply sticky w-full text-[23px] leading-[30px] text-white text-center font-light;
+  padding-top: 42.66666667vw;
+  padding-bottom: 104.8vw;
 }
 @media (min-width: theme('screens.sm')) {
   .intro__but {
@@ -474,7 +495,6 @@ body {
 .intro #futureFirst,
 .intro #futureSecond {
   @apply opacity-0;
-  will-change: opacity;
 }
 .intro__bottom {
   @apply block my-24 text-punch text-white text-center;
@@ -554,7 +574,12 @@ body {
   @apply text-white;
 }
 .intro .numbers__main--right-side {
-  @apply justify-end;
+  @apply pl-[32%];
+}
+@media (min-width: theme('screens.sm')) {
+  .intro .numbers__main--right-side {
+    @apply pl-[27%] -translate-y-[50px];
+  }
 }
 @media (min-width: theme('screens.sm')) {
   .intro .numbers__circles {
@@ -605,7 +630,7 @@ body {
 @media (min-width: theme('screens.sm')) {
   .intro .numbers__context--bigger {
     font-size: 41.33333333px;
-    line-height: 79.36px;
+    line-height: 74.4px;
   }
 }
 .intro .numbers__bottom {
@@ -614,14 +639,14 @@ body {
 @media (min-width: theme('screens.sm')) {
   .intro .numbers__bottom {
     font-size: 19.84px;
-    line-height: 29.76px;
+    line-height: 33.06666667px;
   }
 }
 .intro .numbers__bottom strong {
   @apply inline-block px-[5px] font-normal border border-theme-light rounded-[70px];
 }
 .intro .numbers__bottom--translate {
-  @apply -translate-y-[50px];
+  @apply -translate-y-[30px];
 }
 .intro .numbers__bottom .comment {
   @apply mb-2;
@@ -644,10 +669,22 @@ body {
   @apply flex items-start gap-[5px];
 }
 .intro .numbers__text--bigger {
-  @apply text-[35px] leading-none font-bold text-theme-heavy;
+  @apply mt-2 pl-[20%] text-[41px] leading-none tracking-[7.5px] font-bold text-theme-heavy;
+}
+@media (min-width: theme('screens.sm')) {
+  .intro .numbers__text--bigger {
+    margin-top: 13.22666667px;
+    font-size: 67.78666667px;
+    letter-spacing: 12.4px;
+  }
 }
 .intro .numbers__text--medium {
-  @apply text-[23px];
+  @apply text-[28px] tracking-normal;
+}
+@media (min-width: theme('screens.sm')) {
+  .intro .numbers__text--medium {
+    font-size: 46.29333333px;
+  }
 }
 .intro .numbers__text--nowrap {
   @apply whitespace-nowrap;
@@ -694,23 +731,19 @@ body {
   @apply absolute w-[343px] h-1 top-[33px] left-full;
   background: linear-gradient(90deg, #f86028 0%, rgba(193, 58, 0, 0) 100%);
 }
+@media (min-width: theme('screens.sm')) {
+  .intro .numbers__book::after {
+    width: 567.09333333px;
+  }
+}
 .intro .numbers__comment {
-  @apply absolute w-[135px] left-[-15px] bottom-[-30px];
+  @apply absolute w-[135px] left-[3%] bottom-[-30px];
 }
 @media (min-width: theme('screens.sm')) {
   .intro .numbers__comment {
-    @apply left-[-80px] bottom-[-120px];
+    @apply left-[-50px] bottom-[-70px];
     width: 223.2px;
   }
-}
-.intro #numbers {
-  will-change: transform;
-}
-.intro #numbersFirst,
-.intro #numbersSecond,
-.intro #numbersThird,
-.intro #numbersForth {
-  will-change: opacity;
 }
 .intro .gif {
   @apply mt-[10%] relative;
@@ -720,9 +753,6 @@ body {
 }
 .crisis__inner {
   @apply relative py-[12%] px-5 text-center;
-}
-.crisis__inner--mb {
-  @apply mb-[25%];
 }
 .crisis__title {
   font-family: 'MStiffHeiHK';
@@ -778,7 +808,7 @@ body {
   @apply flex items-start;
 }
 .crisis .expert__inner {
-  @apply sticky pt-[45%];
+  @apply sticky top-0;
 }
 .crisis .expert__block {
   @apply shrink-0 w-full text-center;
@@ -854,16 +884,6 @@ body {
 .crisis .expert__text strong {
   @apply text-[18px] text-theme-light font-normal;
 }
-.crisis #expert {
-  will-change: transform;
-}
-.crisis #expertFirst,
-.crisis #expertSecond,
-.crisis #expertThird,
-.crisis #expertForth,
-.crisis #expertFifth {
-  will-change: opacity;
-}
 .island__pic {
   @apply sticky z-0 top-12 w-full;
 }
@@ -892,6 +912,11 @@ body {
 }
 .island__inner--card-type {
   @apply relative mb-[70px];
+}
+@media (min-width: theme('screens.sm')) {
+  .island__inner--card-type {
+    margin-bottom: 18.66666667vw;
+  }
 }
 .island__inner--card-type:before {
   content: '';
@@ -1192,15 +1217,6 @@ body {
 .island .mistake__pic .pic__body {
   @apply w-full h-full object-cover object-center;
 }
-.island #expert {
-  will-change: transform;
-}
-.island #expertFirst,
-.island #expertSecond,
-.island #expertThird,
-.island #expertForth {
-  will-change: opacity;
-}
 .last-part {
   background: linear-gradient(180deg, rgba(248, 96, 40, 0) 0.05%, rgba(248, 96, 40, 0.7) 1.77%, rgba(251, 167, 74, 0.7) 80.43%, rgba(241, 199, 97, 0.7) 95.09%, #fff 99.99%);
 }
@@ -1209,7 +1225,12 @@ body {
   padding-top: clamp(0px, 50vw, 512px);
 }
 .last-part__pic {
-  @apply absolute top-0 left-0 w-full aspect-[2/1.5];
+  @apply absolute top-[-200px] left-0 w-full aspect-[2/1.5];
+}
+@media (min-width: theme('screens.sm')) {
+  .last-part__pic {
+    top: -53.33333333vw;
+  }
 }
 .last-part__pic .pic__body {
   @apply w-full h-full object-cover object-center;
@@ -1407,10 +1428,13 @@ body {
   @apply w-[calc((100%-1rem)/2)];
 }
 .brown-land #policyBlank {
-  @apply relative w-full;
+  @apply relative mb-[50%] w-full;
 }
 .brown-land .policy {
-  @apply sticky flex items-center pb-[50%];
+  @apply flex items-center;
+}
+.brown-land .policy__inner {
+  @apply sticky;
 }
 .brown-land .policy__block {
   @apply shrink-0 w-full;
@@ -1444,12 +1468,4 @@ body {
   .brown-land .policy__text {
     font-size: 24.8px;
   }
-}
-.brown-land #expert {
-  will-change: transform;
-}
-.brown-land #expertFirst,
-.brown-land #expertSecond,
-.brown-land #expertThird {
-  will-change: opacity;
 }

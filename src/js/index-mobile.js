@@ -11,16 +11,43 @@ $(document).ready(function () {
   const winWidth = $(window).width();
 
   // 做出100svh的效果
+  $('#main').css({ height: `${visualHeight}px` });
   $('#kv').css({ height: `${visualHeight}px` });
 
   // 讓橫向進場的速度保持一致
-  const sliderDistance = visualHeight * 2;
+  const sliderDistance = visualHeight * 1.4;
 
-  /* #region kvCTA */
-  const kvCTAHeight = $('#kvCTA').height();
-  $('#kvOccupy').css({ height: `${kvCTAHeight}px` });
-  const kvOccupyTop = $('#kvOccupy').offset().top;
-  const kvCTAAnchor = kvOccupyTop + kvCTAHeight + 16 - winHeight;
+  // 開始淡入
+  const startToFadeIn = (visualHeight * 3) / 5;
+  // 淡入距離
+  const fadeInDistance = (startToFadeIn * 4) / 5;
+
+  /* #region #kv */
+  const kvHeight = $('#kv').height();
+  /* #endregion */
+
+  /* #region #kv2 */
+  // 置中顯示
+  const kv2Pos = (winHeight - $('#kv2').height()) / 2;
+  const kv2Pt = parseInt($('#kv2').css('padding-top'));
+  $('#kv2').css({ top: `${kv2Pos - kv2Pt}px` });
+  // Blank總高度
+  $('#kv2Blank').css({ height: `${visualHeight * 2}` });
+  // 切3等份
+  const kv2BlankTop = $('#kv2Blank').offset().top;
+  const kv2BlankSpace = $('#kv2Blank').height() / 2;
+  // 淡入錨點
+  const kv2BlankMinusFirst = kv2BlankTop - startToFadeIn;
+  const kv2BlankFirst = kv2BlankTop + kv2BlankSpace;
+  /* #endregion */
+
+  /* #region #threeArrow */
+  const threeArrowTop = $('#threeArrow').offset().top;
+  const threeArrowHeight = $('#threeArrow').height();
+  // 淡入錨點
+  const threeArrowMinusFirst = threeArrowTop - startToFadeIn;
+  // 該區塊顯現總距離（開始到結束）
+  const threeArrowTotal = threeArrowMinusFirst + threeArrowHeight;
   /* #endregion */
 
   /* #region #future */
@@ -29,12 +56,13 @@ $(document).ready(function () {
   const futurePt = parseInt($('#future').css('padding-top'));
   $('#future').css({ top: `${futurePos - futurePt}px` });
   // Blank總高度
-  $('#futureBlank').css({ height: `${visualHeight * 4}` });
+  $('#futureBlank').css({ height: `${visualHeight * 2}` });
   // 切3等份
   const futureBlankTop = $('#futureBlank').offset().top;
-  const futureBlankSpace = $('#futureBlank').height() / 3;
+  const futureBlankSpace = $('#futureBlank').height() / 2;
+  // 淡入錨點
+  const futureBlankMinusFirst = futureBlankTop - startToFadeIn;
   const futureBlankFirst = futureBlankTop + futureBlankSpace;
-  const futureBlankSecond = futureBlankFirst + futureBlankSpace;
   /* #endregion */
 
   /* #region #numbers */
@@ -61,7 +89,7 @@ $(document).ready(function () {
 
   /* #region #expert */
   // 置中顯示
-  const expertPos = (winHeight - $('#expert').height()) / 2;
+  const expertPos = (winHeight - $('#expertInner').height()) / 2;
   const expertPt = parseInt($('#expertInner').css('padding-top'));
   $('#expertInner').css({ top: `${expertPos - expertPt}px` });
   // 橫向進場距離計算
@@ -79,10 +107,12 @@ $(document).ready(function () {
   const expertBlankSecond = expertBlankFirst + expertBlankSpace;
   const expertBlankThird = expertBlankSecond + expertBlankSpace;
   const expertBlankForth = expertBlankThird + expertBlankSpace;
+  const expertBlankFifth = expertBlankForth + expertBlankSpace;
   const expertBlankTAnd1 = expertBlankTop + expertBlankSpaceHalf;
   const expertBlank1And2 = expertBlankFirst + expertBlankSpaceHalf;
   const expertBlank2And3 = expertBlankSecond + expertBlankSpaceHalf;
   const expertBlank3And4 = expertBlankThird + expertBlankSpaceHalf;
+  const expertBlank4And5 = expertBlankForth + expertBlankSpaceHalf;
   /* #endregion */
 
   /* #region #mistake */
@@ -112,15 +142,15 @@ $(document).ready(function () {
 
   /* #region #policy */
   // 置中顯示
-  const policyPos = (winHeight - $('#policy').height()) / 2;
-  $('#policy').css({ top: `${policyPos}px` });
+  const policyPos = (winHeight - $('#policyInner').height()) / 2;
+  $('#policyInner').css({ top: `${policyPos}px` });
   // 橫向進場距離計算
   const policySlider = 2.5 * sliderDistance;
   // Blank總高度
   $('#policyBlank').css({
     height: `${
       policyPos +
-      $('#policy').height() +
+      $('#policyInner').height() +
       parseInt($('#policy').css('padding-bottom')) +
       policySlider
     }px`,
@@ -136,73 +166,105 @@ $(document).ready(function () {
   /* #endregion */
 
   /* #region scroll event */
-  $(window).on('scroll', function () {
+  $('#main').on('scroll', function () {
     // scrollbar位置
-    const winScrollTop = $(window).scrollTop();
+    const mainScrollTop = $(this).scrollTop();
 
-    /* #region kvCTA */
-    if (winScrollTop >= kvCTAAnchor) {
-      $('#kvCTA').css({ position: 'fixed', bottom: '16px' });
-    } else {
-      console.log(kvCTAAnchor);
-      $('#kvCTA').css({ position: 'relative', bottom: '0px' });
+    /* #region #kv */
+    if (mainScrollTop == 0) {
+      $('#bubble1,#bubble2').css({ transform: 'translateY(0px)' });
+    } else if (mainScrollTop <= kvHeight) {
+      const ratio = mainScrollTop / kvHeight;
+      $('#bubble1,#bubble2').css({ transform: `translateY(-${ratio * 50}%)` });
+    }
+    /* #endregion */
+
+    /* #region #kv2 */
+    if (mainScrollTop < kv2BlankMinusFirst) {
+      $('#kv2First').css({ opacity: '0' });
+      $('#kv2Second').css({ opacity: '0' });
+    } else if (mainScrollTop > kv2BlankFirst) {
+      $('#kv2First').css({ opacity: '1' });
+      $('#kv2Second').css({ opacity: '1' });
+    } else if (mainScrollTop > kv2BlankTop) {
+      const ratio = (mainScrollTop - kv2BlankTop) / kv2BlankSpace;
+      $('#kv2First').css({ opacity: '1' });
+      $('#kv2Second').css({ opacity: ratio });
+    } else if (mainScrollTop > kv2BlankMinusFirst) {
+      const ratio = (mainScrollTop - kv2BlankMinusFirst) / kv2BlankSpace;
+      $('#kv2First').css({ opacity: ratio });
+      $('#kv2Second').css({ opacity: '0' });
+    }
+    /* #endregion */
+
+    /* #region #threeArrow */
+    if (mainScrollTop < threeArrowMinusFirst) {
+      $('#threeArrow').css({ opacity: '0' });
+      $('#bubble3').css({ transform: 'translateY(0px)' });
+    } else if (mainScrollTop > threeArrowMinusFirst) {
+      const fadeInRatio =
+        (mainScrollTop - threeArrowMinusFirst) / fadeInDistance;
+      const bubbleRatio =
+        (mainScrollTop - threeArrowMinusFirst) / threeArrowTotal;
+      $('#threeArrow').css({ opacity: fadeInRatio });
+      $('#bubble3').css({ transform: `translateY(-${bubbleRatio * 50}%)` });
     }
     /* #endregion */
 
     /* #region #future */
-    if (winScrollTop < futureBlankTop) {
+    if (mainScrollTop < futureBlankMinusFirst) {
       $('#futureFirst').css({ opacity: '0' });
       $('#futureSecond').css({ opacity: '0' });
-    } else if (winScrollTop > futureBlankSecond) {
+    } else if (mainScrollTop > futureBlankFirst) {
       $('#futureFirst').css({ opacity: '1' });
       $('#futureSecond').css({ opacity: '1' });
-    } else if (winScrollTop > futureBlankFirst) {
-      const ratio = (winScrollTop - futureBlankFirst) / futureBlankSpace;
+    } else if (mainScrollTop > futureBlankTop) {
+      const ratio = (mainScrollTop - futureBlankTop) / futureBlankSpace;
       $('#futureFirst').css({ opacity: '1' });
       $('#futureSecond').css({ opacity: ratio });
-    } else if (winScrollTop > futureBlankTop) {
-      const ratio = (winScrollTop - futureBlankTop) / futureBlankSpace;
+    } else if (mainScrollTop > futureBlankMinusFirst) {
+      const ratio = (mainScrollTop - futureBlankMinusFirst) / futureBlankSpace;
       $('#futureFirst').css({ opacity: ratio });
       $('#futureSecond').css({ opacity: '0' });
     }
     /* #endregion */
 
     /* #region #numbers */
-    if (winScrollTop < numbersBlankTop) {
+    if (mainScrollTop < numbersBlankTop) {
       $('#numbers').css({ transform: 'translateX(0)' });
       $('#numbersFirst').css({ opacity: '1' });
       $('#numbersSecond,#numbersThird,#numbersForth').css({ opacity: '0' });
-    } else if (winScrollTop > numbersBlankThird) {
+    } else if (mainScrollTop > numbersBlankThird) {
       $('#numbers').css({ transform: 'translateX(-300%)' });
       $('#numbersForth').css({ opacity: '1' });
       $('#numbersFirst,#numbersSecond,#numbersThird').css({ opacity: '0' });
-    } else if (winScrollTop > numbersBlank2And3) {
-      const ratio = (winScrollTop - numbersBlank2And3) / numbersBlankSpaceHalf;
+    } else if (mainScrollTop > numbersBlank2And3) {
+      const ratio = (mainScrollTop - numbersBlank2And3) / numbersBlankSpaceHalf;
       $('#numbers').css({ transform: `translateX(-${200 + ratio * 100}%)` });
       $('#numbersThird').css({ opacity: 1 - ratio });
       $('#numbersForth').css({ opacity: ratio });
       $('#numbersFirst,#numbersSecond').css({ opacity: '0' });
-    } else if (winScrollTop > numbersBlankSecond) {
+    } else if (mainScrollTop > numbersBlankSecond) {
       $('#numbers').css({ transform: `translateX(-200%)` });
       $('#numbersThird').css({ opacity: '1' });
       $('#numbersFirst,#numbersSecond,#numbersForth').css({ opacity: '0' });
-    } else if (winScrollTop > numbersBlank1And2) {
-      const ratio = (winScrollTop - numbersBlank1And2) / numbersBlankSpaceHalf;
+    } else if (mainScrollTop > numbersBlank1And2) {
+      const ratio = (mainScrollTop - numbersBlank1And2) / numbersBlankSpaceHalf;
       $('#numbers').css({ transform: `translateX(-${100 + ratio * 100}%)` });
       $('#numbersSecond').css({ opacity: 1 - ratio });
       $('#numbersThird').css({ opacity: ratio });
       $('#numbersFirst,#numbersForth').css({ opacity: '0' });
-    } else if (winScrollTop > numbersBlankFirst) {
+    } else if (mainScrollTop > numbersBlankFirst) {
       $('#numbers').css({ transform: `translateX(-100%)` });
       $('#numbersSecond').css({ opacity: '1' });
       $('#numbersFirst,#numbersThird,#numbersForth').css({ opacity: '0' });
-    } else if (winScrollTop > numbersBlankTAnd1) {
-      const ratio = (winScrollTop - numbersBlankTAnd1) / numbersBlankSpaceHalf;
+    } else if (mainScrollTop > numbersBlankTAnd1) {
+      const ratio = (mainScrollTop - numbersBlankTAnd1) / numbersBlankSpaceHalf;
       $('#numbers').css({ transform: `translateX(-${ratio * 100}%)` });
       $('#numbersFirst').css({ opacity: 1 - ratio });
       $('#numbersSecond').css({ opacity: ratio });
       $('#numbersThird,#numbersForth').css({ opacity: '0' });
-    } else if (winScrollTop > numbersBlankTop) {
+    } else if (mainScrollTop > numbersBlankTop) {
       $('#numbers').css({ transform: `translateX(0)` });
       $('#numbersFirst').css({ opacity: '1' });
       $('#numbersSecond,#numbersThird,#numbersForth').css({ opacity: '0' });
@@ -210,71 +272,103 @@ $(document).ready(function () {
     /* #endregion */
 
     /* #region #expert */
-    if (winScrollTop < expertBlankTop) {
+    if (mainScrollTop < expertBlankTop) {
       $('#expert').css({ transform: 'translateX(0)' });
       $('#expertFirst').css({ opacity: '1' });
       $('#expertSecond,#expertThird,#expertForth,#expertFifth').css({
         opacity: '0',
       });
-    } else if (winScrollTop > expertBlankForth) {
-      $('#expert').css({ transform: 'translateX(-400%)' });
-      $('#expertFifth').css({ opacity: '1' });
-      $('#expertFirst,#expertSecond,#expertThird,#expertForth').css({
+    } else if (mainScrollTop > expertBlankFifth) {
+      $('#expert').css({ transform: 'translateX(-500%)' });
+      $('#expertSixth').css({ opacity: '1' });
+      $(
+        '#expertFirst,#expertSecond,#expertThird,#expertForth,#expertFifth'
+      ).css({
         opacity: '0',
       });
-    } else if (winScrollTop > expertBlank3And4) {
-      const ratio = (winScrollTop - expertBlank3And4) / expertBlankSpaceHalf;
+    } else if (mainScrollTop > expertBlank4And5) {
+      const ratio = (mainScrollTop - expertBlank4And5) / expertBlankSpaceHalf;
+      $('#expert').css({ transform: `translateX(-${400 + ratio * 100}%)` });
+      $('#expertFifth').css({ opacity: 1 - ratio });
+      $('#expertSixth').css({ opacity: ratio });
+      $('#expertFirst,#expertSecond,#expertThird').css({ opacity: '0' });
+    } else if (mainScrollTop > expertBlankForth) {
+      $('#expert').css({ transform: 'translateX(-400%)' });
+      $('#expertFifth').css({ opacity: '1' });
+      $(
+        '#expertFirst,#expertSecond,#expertThird,#expertForth,#expertSixth'
+      ).css({
+        opacity: '0',
+      });
+    } else if (mainScrollTop > expertBlank3And4) {
+      const ratio = (mainScrollTop - expertBlank3And4) / expertBlankSpaceHalf;
       $('#expert').css({ transform: `translateX(-${300 + ratio * 100}%)` });
       $('#expertForth').css({ opacity: 1 - ratio });
       $('#expertFifth').css({ opacity: ratio });
-      $('#expertFirst,#expertSecond,#expertThird').css({ opacity: '0' });
-    } else if (winScrollTop > expertBlankThird) {
-      $('#expert').css({ transform: 'translateX(-300%)' });
-      $('#expertForth').css({ opacity: '1' });
-      $('#expertFirst,#expertSecond,#expertThird,#expertFifth').css({
+      $('#expertFirst,#expertSecond,#expertThird,#expertSixth').css({
         opacity: '0',
       });
-    } else if (winScrollTop > expertBlank2And3) {
-      const ratio = (winScrollTop - expertBlank2And3) / expertBlankSpaceHalf;
+    } else if (mainScrollTop > expertBlankThird) {
+      $('#expert').css({ transform: 'translateX(-300%)' });
+      $('#expertForth').css({ opacity: '1' });
+      $(
+        '#expertFirst,#expertSecond,#expertThird,#expertFifth,#expertSixth'
+      ).css({
+        opacity: '0',
+      });
+    } else if (mainScrollTop > expertBlank2And3) {
+      const ratio = (mainScrollTop - expertBlank2And3) / expertBlankSpaceHalf;
       $('#expert').css({ transform: `translateX(-${200 + ratio * 100}%)` });
       $('#expertThird').css({ opacity: 1 - ratio });
       $('#expertForth').css({ opacity: ratio });
-      $('#expertFirst,#expertSecond,#expertFifth').css({ opacity: '0' });
-    } else if (winScrollTop > expertBlankSecond) {
-      $('#expert').css({ transform: `translateX(-200%)` });
-      $('#expertThird').css({ opacity: '1' });
-      $('#expertFirst,#expertSecond,#expertForth,#expertFifth').css({
+      $('#expertFirst,#expertSecond,#expertFifth,#expertSixth').css({
         opacity: '0',
       });
-    } else if (winScrollTop > expertBlank1And2) {
-      const ratio = (winScrollTop - expertBlank1And2) / expertBlankSpaceHalf;
+    } else if (mainScrollTop > expertBlankSecond) {
+      $('#expert').css({ transform: `translateX(-200%)` });
+      $('#expertThird').css({ opacity: '1' });
+      $(
+        '#expertFirst,#expertSecond,#expertForth,#expertFifth,#expertSixth'
+      ).css({
+        opacity: '0',
+      });
+    } else if (mainScrollTop > expertBlank1And2) {
+      const ratio = (mainScrollTop - expertBlank1And2) / expertBlankSpaceHalf;
       $('#expert').css({ transform: `translateX(-${100 + ratio * 100}%)` });
       $('#expertSecond').css({ opacity: 1 - ratio });
       $('#expertThird').css({ opacity: ratio });
-      $('#expertFirst,#expertForth,#expertFifth').css({ opacity: '0' });
-    } else if (winScrollTop > expertBlankFirst) {
-      $('#expert').css({ transform: `translateX(-100%)` });
-      $('#expertSecond').css({ opacity: '1' });
-      $('#expertFirst,#expertThird,#expertForth,#expertFifth').css({
+      $('#expertFirst,#expertForth,#expertFifth,#expertSixth').css({
         opacity: '0',
       });
-    } else if (winScrollTop > expertBlankTAnd1) {
-      const ratio = (winScrollTop - expertBlankTAnd1) / expertBlankSpaceHalf;
+    } else if (mainScrollTop > expertBlankFirst) {
+      $('#expert').css({ transform: `translateX(-100%)` });
+      $('#expertSecond').css({ opacity: '1' });
+      $('#expertFirst,#expertThird,#expertForth,#expertFifth,#expertSixth').css(
+        {
+          opacity: '0',
+        }
+      );
+    } else if (mainScrollTop > expertBlankTAnd1) {
+      const ratio = (mainScrollTop - expertBlankTAnd1) / expertBlankSpaceHalf;
       $('#expert').css({ transform: `translateX(-${ratio * 100}%)` });
       $('#expertFirst').css({ opacity: 1 - ratio });
       $('#expertSecond').css({ opacity: ratio });
-      $('#expertThird,#expertForth,#expertFifth').css({ opacity: '0' });
-    } else if (winScrollTop > expertBlankTop) {
+      $('#expertThird,#expertForth,#expertFifth,#expertSixth').css({
+        opacity: '0',
+      });
+    } else if (mainScrollTop > expertBlankTop) {
       $('#expert').css({ transform: `translateX(0)` });
       $('#expertFirst').css({ opacity: '1' });
-      $('#expertSecond,#expertThird,#expertForth,#expertFifth').css({
+      $(
+        '#expertSecond,#expertThird,#expertForth,#expertFifth,#expertSixth'
+      ).css({
         opacity: '0',
       });
     }
     /* #endregion */
 
     /* #region #mistake */
-    if (winScrollTop < mistakeBlankTop) {
+    if (mainScrollTop < mistakeBlankTop) {
       $('#mistake').css({ transform: 'translateX(0)' });
       $('#mistakeFirst').css({ opacity: '1' });
       $('#mistakeSecond,#mistakeThird,#mistakeForth').css({ opacity: '0' });
@@ -282,7 +376,7 @@ $(document).ready(function () {
       $('#pinGreen,#pinBlue,#pinPurple').css({
         transform: `translate(${pinTrans}px,-${pinTrans}px)`,
       });
-    } else if (winScrollTop > mistakeBlankThird) {
+    } else if (mainScrollTop > mistakeBlankThird) {
       $('#mistake').css({ transform: 'translateX(-300%)' });
       $('#mistakeForth').css({ opacity: '1' });
       $('#mistakeFirst,#mistakeSecond,#mistakeThird').css({ opacity: '0' });
@@ -290,8 +384,8 @@ $(document).ready(function () {
       $('#pinGreen,#pinBlue,#pinPurple').css({
         transform: `translate(0px,0px)`,
       });
-    } else if (winScrollTop > mistakeBlank2And3) {
-      const ratio = (winScrollTop - mistakeBlank2And3) / mistakeBlankSpaceHalf;
+    } else if (mainScrollTop > mistakeBlank2And3) {
+      const ratio = (mainScrollTop - mistakeBlank2And3) / mistakeBlankSpaceHalf;
       const pinRatio = 1 - ratio;
       $('#mistake').css({ transform: `translateX(-${200 + ratio * 100}%)` });
       $('#mistakeThird').css({ opacity: 1 - ratio });
@@ -306,7 +400,7 @@ $(document).ready(function () {
           pinTrans * pinRatio
         }px)`,
       });
-    } else if (winScrollTop > mistakeBlankSecond) {
+    } else if (mainScrollTop > mistakeBlankSecond) {
       $('#mistake').css({ transform: `translateX(-200%)` });
       $('#mistakeThird').css({ opacity: '1' });
       $('#mistakeFirst,#mistakeSecond,#mistakeForth').css({ opacity: '0' });
@@ -317,8 +411,8 @@ $(document).ready(function () {
       $('#pinPurple').css({
         transform: `translate(${pinTrans}px,-${pinTrans}px)`,
       });
-    } else if (winScrollTop > mistakeBlank1And2) {
-      const ratio = (winScrollTop - mistakeBlank1And2) / mistakeBlankSpaceHalf;
+    } else if (mainScrollTop > mistakeBlank1And2) {
+      const ratio = (mainScrollTop - mistakeBlank1And2) / mistakeBlankSpaceHalf;
       const pinRatio = 1 - ratio;
       $('#mistake').css({ transform: `translateX(-${100 + ratio * 100}%)` });
       $('#mistakeSecond').css({ opacity: 1 - ratio });
@@ -336,7 +430,7 @@ $(document).ready(function () {
       $('#pinPurple').css({
         transform: `translate(${pinTrans}px,-${pinTrans}px)`,
       });
-    } else if (winScrollTop > mistakeBlankFirst) {
+    } else if (mainScrollTop > mistakeBlankFirst) {
       $('#mistake').css({ transform: `translateX(-100%)` });
       $('#mistakeSecond').css({ opacity: '1' });
       $('#mistakeFirst,#mistakeThird,#mistakeForth').css({ opacity: '0' });
@@ -347,8 +441,8 @@ $(document).ready(function () {
       $('#pinBlue,#pinPurple').css({
         transform: `translate(${pinTrans}px,-${pinTrans}px)`,
       });
-    } else if (winScrollTop > mistakeBlankTAnd1) {
-      const ratio = (winScrollTop - mistakeBlankTAnd1) / mistakeBlankSpaceHalf;
+    } else if (mainScrollTop > mistakeBlankTAnd1) {
+      const ratio = (mainScrollTop - mistakeBlankTAnd1) / mistakeBlankSpaceHalf;
       const pinRatio = 1 - ratio;
       $('#mistake').css({ transform: `translateX(-${ratio * 100}%)` });
       $('#mistakeFirst').css({ opacity: 1 - ratio });
@@ -363,7 +457,7 @@ $(document).ready(function () {
       $('#pinBlue,#pinPurple').css({
         transform: `translate(${pinTrans}px,-${pinTrans}px)`,
       });
-    } else if (winScrollTop > mistakeBlankTop) {
+    } else if (mainScrollTop > mistakeBlankTop) {
       $('#mistake').css({ transform: `translateX(0)` });
       $('#mistakeFirst').css({ opacity: '1' });
       $('#mistakeSecond,#mistakeThird,#mistakeForth').css({ opacity: '0' });
@@ -375,37 +469,37 @@ $(document).ready(function () {
     /* #endregion */
 
     /* #region #policy */
-    if (winScrollTop < policyBlankTop) {
+    if (mainScrollTop < policyBlankTop) {
       $('#policy').css({ transform: 'translateX(0)' });
       $('#policyFirst').css({ opacity: '1' });
       $('#policySecond').css({
         opacity: '0',
       });
-    } else if (winScrollTop > policyBlankSecond) {
+    } else if (mainScrollTop > policyBlankSecond) {
       $('#policy').css({ transform: 'translateX(-200%)' });
       $('#policyThird').css({ opacity: '1' });
       $('#policyFirst,#policySecond').css({
         opacity: '0',
       });
-    } else if (winScrollTop > policyBlank1And2) {
-      const ratio = (winScrollTop - policyBlank1And2) / policyBlankSpaceHalf;
+    } else if (mainScrollTop > policyBlank1And2) {
+      const ratio = (mainScrollTop - policyBlank1And2) / policyBlankSpaceHalf;
       $('#policy').css({ transform: `translateX(-${100 + ratio * 100}%)` });
       $('#policySecond').css({ opacity: 1 - ratio });
       $('#policyThird').css({ opacity: ratio });
       $('#policyFirst').css({ opacity: '0' });
-    } else if (winScrollTop > policyBlankFirst) {
+    } else if (mainScrollTop > policyBlankFirst) {
       $('#policy').css({ transform: 'translateX(-100%)' });
       $('#policySecond').css({ opacity: '1' });
       $('#policyFirst,#policyThird').css({
         opacity: '0',
       });
-    } else if (winScrollTop > policyBlankTAnd1) {
-      const ratio = (winScrollTop - policyBlankTAnd1) / policyBlankSpaceHalf;
+    } else if (mainScrollTop > policyBlankTAnd1) {
+      const ratio = (mainScrollTop - policyBlankTAnd1) / policyBlankSpaceHalf;
       $('#policy').css({ transform: `translateX(-${ratio * 100}%)` });
       $('#policyFirst').css({ opacity: 1 - ratio });
       $('#policySecond').css({ opacity: ratio });
       $('#policyThird').css({ opacity: '0' });
-    } else if (winScrollTop > policyBlankTop) {
+    } else if (mainScrollTop > policyBlankTop) {
       $('#policy').css({ transform: `translateX(0)` });
       $('#policyFirst').css({ opacity: '1' });
       $('#policySecond,#policyThird').css({
@@ -443,4 +537,39 @@ $(document).ready(function () {
     $('html, body').animate({ scrollTop: goto }, 500);
   });
   /* #endregion */
+
+  function submitSign() {
+    let formData = new FormData($('#signupForm')[0]);
+    let formDataJson = JSON.stringify($('#signupForm').serializeObject());
+    $('#donationModule [data-gpea-module="gpea-donation-module"]').attr(
+      'data-gpea-formdata',
+      formDataJson
+    );
+    $('#signupForm').hide();
+    $('#donationModule').fadeIn(function () {
+      if (window.__greenpeace__) {
+        window.__greenpeace__.renderDonationModule();
+      }
+    });
+    console.log(formDataJson);
+  }
+
+  // show asiapay result
+  if (window.location.href.includes('AsiaPayResult')) {
+    $('html, body').animate({ scrollTop: $('#petition').offset().top }, 300);
+  }
+
+  // switch donation / signup
+  if (window.location.href.includes('AsiaPayResult')) {
+    $('#signupForm').hide();
+    $('#donationModule').show();
+  } else {
+    $('#signupForm').show();
+    $('#donationModule').hide();
+  }
+
+  $('#SubmitButton').on('click', function (e) {
+    e.preventDefault();
+    submitSign();
+  });
 });

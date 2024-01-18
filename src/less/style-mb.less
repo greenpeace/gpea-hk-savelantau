@@ -115,6 +115,14 @@ body {
 
 //-------- module ------------
 
+html {
+  @apply ~"overflow-auto";
+}
+
+#main {
+  @apply ~"overflow-y-auto";
+}
+
 .wrapper {
   @apply ~"relative mx-auto max-w-[1024px] overflow-clip";
   min-height: 600vh;
@@ -177,7 +185,7 @@ body {
 }
 
 .kv-sub {
-  @apply ~"relative z-20";
+  @apply ~"sticky z-20";
   padding: (95 * @reVWmob) (30 * @reVWmob) (100 * @reVWmob);
   &:before {
     content: '';
@@ -220,20 +228,26 @@ body {
   }
   &__text {
     @apply ~"relative z-20 mt-8";
-    padding-right: (53 * @reVWmob);
+    padding: 0 (30 * @reVWmob);
     p {
-      @apply ~"text-text-m text-white";
+      @apply ~"text-sm text-center text-white";
       .atSM({
-        font-size: (12 * @reVWpad);
-        line-height: (18 * @reVWpad)
+        font-size: (14 * @reVWpad);
+        line-height: (20 * @reVWpad)
       });
     }
   }
   &__cta {
-    @apply~ "relative right-0 z-50 flex justify-end gap-1 pr-[5%]";
+    @apply~ "fixed right-0 bottom-[3%] z-50 pr-[3%]";
+    .atLG({
+      @apply~'right-[calc((100%-1024px)/2)] ';
+    });
     &-btn {
-      @apply~ "max-w-[115px] duration-200";
+      @apply~ "block duration-200 max-w-[115px]";
       width: 52 * @reVWmob;
+      & + & {
+        @apply~ "mt-1";
+      }
       img {
         @apply~ "w-full";
       }
@@ -245,9 +259,9 @@ body {
       }
     }
   }
-  &__occupy {
-    @apply~ 'w-full';
-  }
+  // &__occupy {
+  //   @apply~ 'w-full';
+  // }
 }
 
 .intro {
@@ -285,6 +299,7 @@ body {
       @apply ~"absolute -left-[1em] top-[.6em] mr-0";
     }
     strong {
+      @apply ~"font-normal";
       font-size: (65/45 * 1em);
       .gradient-text-light;
     }
@@ -321,7 +336,9 @@ body {
   }
   &__but {
     .MStiffHei;
-    @apply~ 'sticky pt-32 pb-[393px] w-full text-[23px] leading-[30px] text-white text-center font-light';
+    @apply~ 'sticky w-full text-[23px] leading-[30px] text-white text-center font-light';
+    padding-top: (160 * @reVWmob);
+    padding-bottom: (393 * @reVWmob);
     .atSM({
       font-size: (23 * @reVWpad);
       line-height: (30 * @reVWpad)
@@ -352,7 +369,7 @@ body {
     &First,
     &Second {
       @apply~ "opacity-0";
-      will-change: opacity;
+      // will-change: opacity;
     }
   }
 
@@ -429,7 +446,10 @@ body {
         @apply~ "text-white";
       }
       &--right-side {
-        @apply~ "justify-end";
+        @apply~ "pl-[32%]";
+        .atSM({
+          @apply~ 'pl-[27%] -translate-y-[50px]';
+        });
       }
     }
     &__circles {
@@ -475,7 +495,7 @@ body {
         -webkit-text-fill-color: transparent;
         .atSM({
           font-size: (25 * @reVWpad);
-          line-height: (48 * @reVWpad)
+          line-height: (45 * @reVWpad)
         });
       }
     }
@@ -483,13 +503,13 @@ body {
       @apply ~"block mt-5 text-text-m font-normal tracking-[2px] leading-[22px]";
       .atSM({
         font-size: (12 * @reVWpad);
-        line-height: (18 * @reVWpad)
+        line-height: (20 * @reVWpad)
       });
       strong {
         @apply ~"inline-block px-[5px] font-normal border border-theme-light rounded-[70px]";
       }
       &--translate {
-        @apply~ "-translate-y-[50px]";
+        @apply~ "-translate-y-[30px]";
       }
       .comment {
         @apply~ "mb-2";
@@ -514,10 +534,18 @@ body {
     }
     &__text {
       &--bigger {
-        @apply~ "text-[35px] leading-none font-bold text-theme-heavy";
+        @apply~ "mt-2 pl-[20%] text-[41px] leading-none tracking-[7.5px] font-bold text-theme-heavy";
+        .atSM({
+          margin-top:(8 * @reVWpad) ;
+          font-size: (41 * @reVWpad);
+          letter-spacing: (7.5 * @reVWpad)
+        });
       }
       &--medium {
-        @apply~ "text-[23px]";
+        @apply~ "text-[28px] tracking-normal";
+        .atSM({
+          font-size: (28 * @reVWpad);
+        });
       }
       &--nowrap {
         @apply~ "whitespace-nowrap";
@@ -565,23 +593,26 @@ body {
           #f86028 0%,
           rgba(193, 58, 0, 0) 100%
         );
+        .atSM({
+          width: (343 * @reVWpad)
+        });
       }
     }
     &__comment {
-      @apply~ "absolute w-[135px] left-[-15px] bottom-[-30px]";
+      @apply~ "absolute w-[135px] left-[3%] bottom-[-30px]";
       .atSM({
-        @apply~'left-[-80px] bottom-[-120px]';
+        @apply~'left-[-50px] bottom-[-70px]';
         width:(135 * @reVWpad)
       });
     }
   }
   #numbers {
-    will-change: transform;
+    // will-change: transform;
     &First,
     &Second,
     &Third,
     &Forth {
-      will-change: opacity;
+      // will-change: opacity;
     }
   }
   .gif {
@@ -593,9 +624,6 @@ body {
   @apply~ "relative -mt-[15%] pt-[42%] pb-8";
   &__inner {
     @apply~ "relative py-[12%] px-5 text-center";
-    &--mb {
-      @apply~ "mb-[25%]";
-    }
   }
   &__title {
     .MStiffHei;
@@ -644,7 +672,7 @@ body {
   .expert {
     @apply~ "flex items-start";
     &__inner {
-      @apply~ "sticky pt-[45%]";
+      @apply~ "sticky top-0";
     }
     &__block {
       @apply~ "shrink-0 w-full text-center";
@@ -720,13 +748,13 @@ body {
     }
   }
   #expert {
-    will-change: transform;
+    // will-change: transform;
     &First,
     &Second,
     &Third,
     &Forth,
     &Fifth {
-      will-change: opacity;
+      // will-change: opacity;
     }
   }
 }
@@ -762,6 +790,9 @@ body {
     }
     &--card-type {
       @apply~ "relative mb-[70px]";
+      .atSM({
+        margin-bottom: 70 * @reVWmob;
+      });
       &:before {
         content: '';
         @apply ~"absolute right-[-20%] top-[-13%] w-[calc(246/375*100%)] aspect-[1/1] rounded-[50%]";
@@ -1046,12 +1077,12 @@ body {
     }
   }
   #expert {
-    will-change: transform;
+    // will-change: transform;
     &First,
     &Second,
     &Third,
     &Forth {
-      will-change: opacity;
+      // will-change: opacity;
     }
   }
 }
@@ -1071,7 +1102,10 @@ body {
   @apply~ "relative pb-[120px]";
   padding-top: clamp(0px, 50vw, 512px);
   &__pic {
-    @apply~ "absolute top-0 left-0 w-full aspect-[2/1.5]";
+    @apply~ "absolute top-[-200px] left-0 w-full aspect-[2/1.5]";
+    .atSM({
+      top:-200 * @reVWmob
+    });
     .pic {
       &__body {
         @apply~ "w-full h-full object-cover object-center";
@@ -1256,10 +1290,13 @@ body {
   }
 
   #policyBlank {
-    @apply~ "relative w-full";
+    @apply~ "relative mb-[50%] w-full";
   }
   .policy {
-    @apply~ "sticky flex items-center pb-[50%]";
+    @apply~ "flex items-center";
+    &__inner {
+      @apply~ "sticky";
+    }
     &__block {
       @apply~ "shrink-0 w-full";
     }
@@ -1289,11 +1326,11 @@ body {
     }
   }
   #expert {
-    will-change: transform;
+    // will-change: transform;
     &First,
     &Second,
     &Third {
-      will-change: opacity;
+      // will-change: opacity;
     }
   }
 }
