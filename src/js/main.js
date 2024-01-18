@@ -438,14 +438,19 @@ $(window).on('load', function () {
   $(window).trigger('resize');
   // show asiapay result
   if(window.location.href.includes('AsiaPayResult')){
-    $('#signupForm').hide();
-    $('#donationModule').show();
     $('html, body').animate({scrollTop: $('#sign').offset().top}, 300);
-    if(window.__greenpeace__){
-      window.__greenpeace__.renderDonationModule();
-    }
+    
   }
 });
+
+// switch donation / signup
+if(window.location.href.includes('AsiaPayResult')){
+  $('#signupForm').hide();
+  $('#donationModule').show();
+}else{
+  $('#signupForm').show();
+  $('#donationModule').hide();
+}
 
 
 // setup form actions
