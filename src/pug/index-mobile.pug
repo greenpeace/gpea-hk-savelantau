@@ -1,354 +1,370 @@
 //- 手機版放這邊
 extends ./includes/_tpl.pug
 block yield
+  .test-block
+    .wrapper
+      
+      .section.kv#kv
+        .bubble.bubble--1#bubble1
+        .kv__logo 
+          img(src=require("../images/logo-m.png") alt="GreenPeace Logo")
+        .kv__bg
+          img(src=require("../images/kv-bg-m.png") alt="GreenPeace")
+        .kv__flag
+          img(src=require("../images/kv-flag-m.png") alt="堅守大嶼")
+          .bubble.bubble--2#bubble2
+        .kv__scroll
+          .icon
+            img(src=require("../images/arrow.svg") alt="往下了解更多")
+          span 往下了解更多
 
-  .wrapper
-    
-    .section.kv#kv
-      .bubble.bubble--1
-      .kv__logo 
-        img(src=require("../images/logo-m.png") alt="GreenPeace Logo")
-      .kv__bg
-        img(src=require("../images/kv-bg-m.png") alt="GreenPeace")
-      .kv__flag
-        img(src=require("../images/kv-flag-m.png") alt="堅守大嶼")
-        .bubble.bubble--2
-      .kv__scroll
-        .icon
-          img(src=require("../images/arrow.svg") alt="往下了解更多")
-        span 往下了解更多
+      #kv2Blank
+        .section.kv-sub#kv2
+          .kv-sub__container
+            .kv-sub__glow
+            .kv-sub__content-wrap
+              .kv-sub__content
+                h2.kv-sub__title#kv2First 堅持發聲<br>本身就是意義
+                .kv-sub__text#kv2Second
+                  p 香港的大型基建發展的步伐從未放慢。然而，無止境地摘去鮮花，種出大廈，真的能為香港帶來宜居生活嗎？
+                    |<br><br>從興建機場三跑、歷年銳意向郊野公園開刀建屋，至今天政府在面臨經濟下行、連年財赤，仍然堅持推行造價最少 5,800 億、橫跨 20 年的香港史上最大型、最昂貴填海工程明日大嶼，是我們以至下一代需要的未來嗎？
+                    |<br><br>自政府 2018 年研究在郊野公園建屋以及公佈明日大嶼計劃至今，民間反對聲音一直堅定。綠色和平亦謹守崗位，把握每個關鍵時刻，為環境發聲。
 
-    .section.kv-sub#kv2
-      .kv-sub__container
-        .kv-sub__glow
-        .kv-sub__content-wrap
-          .kv-sub__content
-            h2.kv-sub__title 堅持發聲<br>本身就是意義
-            .kv-sub__text
-              p 香港的大型基建發展的步伐從未放慢。然而，無止境地摘去鮮花，種出大廈，真的能為香港帶來宜居生活嗎？
-                |<br><br>從興建機場三跑、歷年銳意向郊野公園開刀建屋，至今天政府在面臨經濟下行、連年財赤，仍然堅持推行造價最少 5,800 億、橫跨 20 年的香港史上最大型、最昂貴填海工程明日大嶼，是我們以至下一代需要的未來嗎？
-                |<br><br>自政府 2018 年研究在郊野公園建屋以及公佈明日大嶼計劃至今，民間反對聲音一直堅定。綠色和平亦謹守崗位，把握每個關鍵時刻，為環境發聲。
-
-    .kv-sub__occupy#kvOccupy
+      //- .kv-sub__occupy#kvOccupy
       .kv-sub__cta#kvCTA
         a.kv-sub__cta-btn(href="#petition" title="立即行動")
           img(src=require("../images/action-btn-m.svg") alt="立即行動")
         a.kv-sub__cta-btn(href="#report" title="報告一覽")
           img(src=require("../images/report-btn-m.svg") alt="報告一覽")
-      
-    .section.intro#intro
-      .intro__inner.intro__inner--three-para
-        .bubble.bubble--3
-        .intro__content
-          p.intro__para.intro__para--1
-            span.icon
-              img(src=require("../images/arrow-up.svg"))
-            span.text(class="text-right") 聯同<strong>30多</strong>個團體與民間專家，<br>             
-              |<span class="inline-block">發表<strong>16份</strong>調查及報告&emsp;</span>
-          p.intro__para.intro__para--2
-            span.icon
-              img(src=require("../images/arrow-up.svg"))
-            span.text(class="inline-block text-right") <span class="inline-block">獲得超過<strong>1,025篇</strong></span><br class="inline xl:hidden"><span class="inline-block">本地及國際媒體報導&nbsp;</span>
-          p.intro__para.intro__para--3
-            span.icon
-              img(src=require("../images/arrow-up.svg"))
-            span.text
-              span(class="whitespace-nowrap") 逾<strong>20萬位</strong>市民<br/>聯署表達疑慮
-          p.intro__para.intro__para--4
-            small 香港近年經歷翻天覆地的變化，慶幸有你同行、發聲，堅定要求撤回明日大嶼，以至多位政界人物高調表達憂慮，質疑同步推行明日大嶼與北部都會區的可行性。
-      #futureBlank
-        .intro__but#future
-          .future__content
-            .bubble.bubble--4
-            p <strong id="futureFirst">留下來的人，擔心沒有同伴，<br/>擔心只有自己在堅持。</strong><br><br><span id="futureSecond">但香港人，<br/>真的會置香港前途不顧嗎？</span>
-      #numbersBlank
-        .numbers#numbers
-          .numbers__block#numbersFirst
-            .numbers__wrap
-              span.numbers__supper 綠色和平2023年的<br/>民意調查顯示
-              .numbers__main
-                img.numbers__circles(src=require("../images/number-circles-m.svg") alt="6%")
-                .numbers__content
-                  p.numbers__context 只有
-                  p.numbers__num 6%
-                  p.numbers__context 受訪者
-                  .numbers__bottom
-                    p 認同<strong>北部都會區</strong>及<strong>明日大嶼</strong><br/>
-                    p.numbers__deco <span class="numbers__text numbers__text--nowrap">需要同時推行</span>
+        
+      .section.intro#intro
+        .intro__inner.intro__inner--three-para#threeArrow
+          .bubble.bubble--3#bubble3
+          .intro__content
+            p.intro__para.intro__para--1
+              span.icon
+                img(src=require("../images/arrow-up.svg"))
+              span.text(class="text-right") 聯同<strong>30多</strong>個團體與民間專家，<br>             
+                |<span class="inline-block">發表<strong>16份</strong>調查及報告&emsp;</span>
+            p.intro__para.intro__para--2
+              span.icon
+                img(src=require("../images/arrow-up.svg"))
+              span.text(class="inline-block text-right") <span class="inline-block">獲得超過<strong>1,025篇</strong></span><br class="inline xl:hidden"><span class="inline-block">本地及國際媒體報導&nbsp;</span>
+            p.intro__para.intro__para--3
+              span.icon
+                img(src=require("../images/arrow-up.svg"))
+              span.text
+                span(class="whitespace-nowrap") 逾<strong>20萬位</strong>市民<br/>聯署表達疑慮
+            p.intro__para.intro__para--4
+              small 香港近年經歷翻天覆地的變化，慶幸有你同行、發聲，堅定要求撤回明日大嶼，以至多位政界人物高調表達憂慮，質疑同步推行明日大嶼與北部都會區的可行性。
+        #futureBlank
+          .intro__but#future
+            .future__content
+              .bubble.bubble--4#bubble4
+              p <strong id="futureFirst">留下來的人，擔心沒有同伴，<br/>擔心只有自己在堅持。</strong><br><br><span id="futureSecond">但香港人，<br/>真的會置香港前途不顧嗎？</span>
+        #numbersBlank
+          .numbers#numbers
+            .numbers__block#numbersFirst
+              .numbers__wrap
+                span.numbers__supper 綠色和平2023年的<br/>民意調查顯示
+                .numbers__main
+                  img.numbers__circles(src=require("../images/number-circles-m.svg") alt="6%")
+                  .numbers__content
+                    p.numbers__context 只有
+                    p.numbers__num 6%
+                    p.numbers__context 受訪者
+                    .numbers__bottom
+                      p 認同<strong>北部都會區</strong>及<strong>明日大嶼</strong><br/>
+                      p.numbers__deco <span class="numbers__text numbers__text--nowrap">需要同時推行</span>
 
-          .numbers__block.numbers__block--overflow#numbersSecond
-            .numbers__wrap
-              span.numbers__supper.numbers__supper--invisible 綠色和平2023年的<br/>民意調查顯示
-              .numbers__main.numbers__main--light
-                img.numbers__bar-body(src=require("../images/bar-m.svg") alt="55%")
-                .numbers__content.numbers__content--sm
-                  p.numbers__context 同時有
-                  p.numbers__num.numbers__num--sameline 55%
-                  p.numbers__context.numbers__context--sameline 人
-                  .numbers__bottom
-                    p 擔心兩個大型發展項目<br/>同時推行會分薄資源，<br/>反而導致全部計劃落空
-                    p.numbers__deco.numbers__deco--light
+            .numbers__block.numbers__block--overflow#numbersSecond
+              .numbers__wrap
+                span.numbers__supper.numbers__supper--invisible 綠色和平2023年的<br/>民意調查顯示
+                .numbers__main.numbers__main--light
+                  img.numbers__bar-body(src=require("../images/bar-m.svg") alt="55%")
+                  .numbers__content.numbers__content--sm
+                    p.numbers__context 同時有
+                    p.numbers__num.numbers__num--sameline 55%
+                    p.numbers__context.numbers__context--sameline 人
+                    .numbers__bottom
+                      p 擔心兩個大型發展項目<br/>同時推行會分薄資源，<br/>反而導致全部計劃落空
+                      p.numbers__deco.numbers__deco--light
 
-          .numbers__block.numbers__block--sm-pl.numbers__block--above#numbersThird
-            .numbers__wrap
-              span.numbers__supper.numbers__supper--invisible 綠色和平2023年的<br/>民意調查顯示
-              .numbers__main.numbers__main--light
-                .bubble.bubble--5
-                div.numbers__book
-                  img(src=require("../images/book-m.png") alt="《明日大嶼對香港的公共財政危機》")
-                p.numbers__context.numbers__context--bigger 民間歷年<br/>積累而成的<br/>疑慮有根有據，<br/>不但反映社會實況，<br/>更與專家的研究結果吻合
+            .numbers__block.numbers__block--sm-pl.numbers__block--above#numbersThird
+              .numbers__wrap
+                span.numbers__supper.numbers__supper--invisible 綠色和平2023年的<br/>民意調查顯示
+                .numbers__main.numbers__main--light
+                  .bubble.bubble--5
+                  div.numbers__book
+                    img(src=require("../images/book-m.png") alt="《明日大嶼對香港的公共財政危機》")
+                  p.numbers__context.numbers__context--bigger 民間歷年<br/>積累而成的<br/>疑慮有根有據，<br/>不但反映社會實況，<br/>更與專家的研究結果吻合
 
-          .numbers__block.numbers__block--glow.numbers__block--sm-pr#numbersForth
-            .numbers__wrap
-              span.numbers__supper.numbers__supper--invisible 綠色和平2023年的<br/>民意調查顯示
-              .numbers__main.numbers__main--white.numbers__main--right-side
-                div.numbers__comment
-                  img(src=require("../images/comment-1-m.png") alt="綠色和平委託中大經濟系前副教授關焯照")
-                .numbers__bottom.numbers__bottom--translate
-                  div
-                    p.comment 民間專家：
-                    p 綠色和平委託中大經濟系前副教授關焯照，<br/>發佈《明日大嶼對香港的公共財政危機》<br/>研究：香港公共財政已出現結構性財赤，<br/>若政府強推明日大嶼，即使發債融<br/>
-                  .numbers__highred 
-                    <span class="numbers__text numbers__text--nowrap">資應付支出，</span>
-                    p.numbers__tex.numbers__text--bigger.numbers__text--nowrap 恐5年內<br/><span class="numbers__text--medium">耗盡財政儲備</span>
-      .gif
-        .bubble.bubble--6
-        img.gif__body(src=require("../images/intro-ani.gif") alt="gif")
+            .numbers__block.numbers__block--glow.numbers__block--sm-pr#numbersForth
+              .numbers__wrap
+                span.numbers__supper.numbers__supper--invisible 綠色和平2023年的<br/>民意調查顯示
+                .numbers__main.numbers__main--white.numbers__main--right-side
+                  div.numbers__comment
+                    img(src=require("../images/comment-1-m.png") alt="綠色和平委託中大經濟系前副教授關焯照")
+                  .numbers__bottom.numbers__bottom--translate
+                    div
+                      p.comment 民間專家：
+                      p 中大經濟系前副教授關焯照，發<br/>佈《明日大嶼對香港的公共財政<br/>危機》：香港公共財政已出現結<br/>構性財赤，若政府強推明日大<br/>嶼，即使發債融資應付支出，
+                    .numbers__highred
+                      p.numbers__text.numbers__text--bigger.numbers__text--nowrap 恐5年內<br/><span class="numbers__text--medium">耗盡財政儲備</span>
+        .gif
+          .bubble.bubble--6
+          img.gif__body(src=require("../images/intro-ani.gif") alt="gif")
 
-    .section.crisis
-      .crisis__inner 
-        img.crisis__spot.crisis__spot--top(src=require("../images/crisis-spot-1-m.svg"))
-        img.crisis__texture.crisis__texture--top(src=require("../images/crisis-texture-m.svg"))
-        img.crisis__texture.crisis__texture--bottom(src=require("../images/crisis-texture-m.svg"))
-        h3.crisis__subtitle 民間專家心聲
-        h2.crisis__title 全方位警示#[br]人工島危機
-      .crisis__inner.crisis__inner--mb 
-        p.crisis__text 明日大嶼首輪公眾諮詢在 2023 年舉行，再次回到社會的目光。綠色和平邀請跨界別的民間專家一起發表報告，就生態、氣候、公共財政、工程、規劃角度提出質疑，以理據揭穿明日大嶼幻象。
-      #expertBlank
-        .expert__inner#expertInner
-          img.crisis__spot.crisis__spot--bottom(src=require("../images/crisis-spot-2-m.svg"))
-          .expert#expert
-            .expert__block#expertFirst
-              .expert__wrap
-                .expert__intro 
-                  img.expert__pic(src=require("../images/expert-1-m.png") alt="李立峯 中大新聞與傳播學院教授")
-                  .expert__identity
-                    h4.expert__name 李立峯
-                    p.expert__job 中大新聞與#[br]傳播學院教授
-                .expert__speak
-                  .expert__title 民意清晰反對明日大嶼
-                  .expert__text 明日大嶼經多年反覆討論，#[br]市民喺消化各方資訊後，持#[br]續甚至更明顯反對人工島填#[br]海計劃。
+      .section.crisis
+        #expertBlank
+          .expert__inner#expertInner
+            .crisis__inner#crisisInner
+              //- img.crisis__spot.crisis__spot--top(src=require("../images/crisis-spot-1-m.svg"))
+              img.crisis__texture.crisis__texture--top(src=require("../images/crisis-texture-m.svg"))
+              img.crisis__texture.crisis__texture--bottom(src=require("../images/crisis-texture-m.svg"))
+              h3.crisis__subtitle 民間專家心聲
+              h2.crisis__title 全方位警示#[br]人工島危機
+            //- img.crisis__spot.crisis__spot--bottom(src=require("../images/crisis-spot-2-m.svg"))
+            .expert#expert
+              .expert__block#expertFirst
+                .expert__wrap
+                  .crisis__inner
+                    p.crisis__text 明日大嶼首輪公眾諮詢在 2023 年舉行，再次回到社會的目光。綠色和平邀請跨界別的民間專家一起發表報告，就生態、氣候、公共財政、工程、規劃角度提出質疑，以理據揭穿明日大嶼幻象。
 
-            .expert__block#expertSecond
-              .expert__wrap
-                .expert__intro 
-                  img.expert__pic(src=require("../images/expert-2-m.png") alt="關焯照 中文大學經濟系前副教授、冠域商業及經濟研究中心主任")
-                  .expert__identity
-                    h4.expert__name 關焯照
-                    p.expert__job 中文大學經濟系前副教授、#[br]冠域商業及#[br]經濟研究中心主任
-                .expert__speak
-                  .expert__title 恐5年內耗盡財政儲備#[br]或致逾$7萬億債務負擔
-                  .expert__text 我唔希望香港跌入結構性#[br]財政黑洞，要由下一代付#[br]上沉重代價。
+              .expert__block#expertSecond
+                .expert__wrap
+                  .expert__intro 
+                    img.expert__pic(src=require("../images/expert-1-m.png") alt="李立峯 中大新聞與傳播學院教授")
+                    .expert__identity
+                      h4.expert__name 李立峯
+                      p.expert__job 中大新聞與#[br]傳播學院教授
+                  .expert__speak
+                    .expert__title 民意清晰反對明日大嶼
+                    .expert__text 明日大嶼經多年反覆討論，#[br]市民喺消化各方資訊後，持#[br]續甚至更明顯反對人工島填#[br]海計劃。
 
-            .expert__block#expertThird
-              .expert__wrap
-                .expert__intro 
-                  img.expert__pic(src=require("../images/expert-3-m.png") alt="伍美琴 城市規劃師、中文大學城市研究課程主任")
-                  .expert__identity
-                    h4.expert__name 伍美琴
-                    p.expert__job 城市規劃師、#[br]中文大學城市#[br]研究課程主任
-                .expert__speak
-                  .expert__title 上唔到樓非無地而是患不均#[br]規劃新界棕地才是多贏方案
-                  .expert__text 真理係會愈辯愈明，我相信政府都#[br]會贊成佢哋做嘅嘢要有理有據。但#[br]係政府畀嘅資料說服唔到我，點解#[br]要用咁多資源去起人工島。
+              .expert__block#expertThird
+                .expert__wrap
+                  .expert__intro 
+                    img.expert__pic(src=require("../images/expert-2-m.png") alt="關焯照 中文大學經濟系前副教授、冠域商業及經濟研究中心主任")
+                    .expert__identity
+                      h4.expert__name 關焯照
+                      p.expert__job 中文大學經濟系前副教授、#[br]冠域商業及#[br]經濟研究中心主任
+                  .expert__speak
+                    .expert__title 恐5年內耗盡財政儲備#[br]或致逾$7萬億債務負擔
+                    .expert__text 我唔希望香港跌入結構性#[br]財政黑洞，要由下一代付#[br]上沉重代價。
 
-            .expert__block#expertForth
-              .expert__wrap
-                .expert__intro 
-                  img.expert__pic(src=require("../images/expert-4-m.png") alt="潘焯鴻 工程業界、參與興建大型基建逾20年")
-                  .expert__identity
-                    h4.expert__name 潘焯鴻
-                    p.expert__job 工程業界、#[br]參與興建大型基建#[br]逾20年
-                .expert__speak
-                  .expert__title 不存在政府聲稱的環保填海#[br]工程期間必會產生大範圍污染
-                  .expert__text 繼續留喺香港，我哋唔可以冷感，#[br]否則政府會更一意孤行。
+              .expert__block#expertForth
+                .expert__wrap
+                  .expert__intro 
+                    img.expert__pic(src=require("../images/expert-3-m.png") alt="伍美琴 城市規劃師、中文大學城市研究課程主任")
+                    .expert__identity
+                      h4.expert__name 伍美琴
+                      p.expert__job 城市規劃師、#[br]中文大學城市#[br]研究課程主任
+                  .expert__speak
+                    .expert__title 上唔到樓非無地而是患不均#[br]規劃新界棕地才是多贏方案
+                    .expert__text 真理係會愈辯愈明，我相信政府都#[br]會贊成佢哋做嘅嘢要有理有據。但#[br]係政府畀嘅資料說服唔到我，點解#[br]要用咁多資源去起人工島。
 
-            .expert__block#expertFifth
-              .expert__wrap
-                .expert__intro 
-                  img.expert__pic(src=require("../images/expert-5-m.png") alt="林超英 天文台前台長")
-                  .expert__identity
-                    h4.expert__name 林超英
-                    p.expert__job 天文台前台長
-                .expert__speak
-                  .expert__title 自製海平面上升的氣候風險
-                  .expert__text 香港對我好好，我唔想香港未來#[br]會嘥冤枉錢，同埋製造災難畀下#[br]一代。#[strong 水浸眼眉]，點解仲要硬#[br]推明日大嶼？
+              .expert__block#expertFifth
+                .expert__wrap
+                  .expert__intro 
+                    img.expert__pic(src=require("../images/expert-4-m.png") alt="潘焯鴻 工程業界、參與興建大型基建逾20年")
+                    .expert__identity
+                      h4.expert__name 潘焯鴻
+                      p.expert__job 工程業界、#[br]參與興建大型基建#[br]逾20年
+                  .expert__speak
+                    .expert__title 不存在政府聲稱的環保填海#[br]工程期間必會產生大範圍污染
+                    .expert__text 繼續留喺香港，我哋唔可以冷感，#[br]否則政府會更一意孤行。
 
-    .section.island
-      .island__inner
-        img.island__pic(src=require("../images/island-m.png"))
-        #mistakeBlank
-          .island__mask
-            img.island__shape(src=require("../images/island-shape-m.svg"))
-          .mistake__inner#mistakeInner 
-            .mistake__map 
-              img.map__pic(src=require("../images/map-1-m.png"))
-              img.map__pin.map__pin--green#pinGreen(src=require("../images/pin-green-m.png"))
-              img.map__pin.map__pin--blue#pinBlue(src=require("../images/pin-blue-m.png"))
-              img.map__pin.map__pin--purple#pinPurple(src=require("../images/pin-purple-m.png"))
-            .mistake#mistake 
-              .mistake__block#mistakeFirst 
-                h4.mistake__subtitle 全球爛尾人工島屢見不鮮
-                h3.mistake__title 香港為何要重複犯錯？
-                .mistake__highlight 
-                  p.mistake__text.mistake__text--heavy 政府無視明日大嶼的爭議聲音，#[br]綠色和平以專業研究查證人工島的爛尾風險
-                p.mistake__text.mistake__text--space.mistake__text--limit 聯同本土研究社花逾一年時間進行「地氈式」研究，發表《問題島途：從全球大型填海工程看明日大嶼計劃的危機》報告，發現#[span.mistake-light 全球面積一千公頃或以上的填海工程「爛尾率」達 #[strong.mistake-bold.mistake-bold--bigger 77%]。]#[br]#[br]研究從全球 200 多個有海岸線的國家或地區中，鎖定 52 個規模、用途等與明日大嶼人工島有可比性的大型填海項目，再翻查各地官方文件及學術文獻等作進一步分析，發現#[span.mistake-bold 至少 46% 出現空置、停滯，甚至被腰斬等問題；]#[br]#[br]而且#[span.mistake-light.mistake-bold 填海規模越大，爛尾率越高。]
+              .expert__block#expertSixth
+                .expert__wrap
+                  .expert__intro 
+                    img.expert__pic(src=require("../images/expert-5-m.png") alt="林超英 天文台前台長")
+                    .expert__identity
+                      h4.expert__name 林超英
+                      p.expert__job 天文台前台長
+                  .expert__speak
+                    .expert__title 自製海平面上升的氣候風險
+                    .expert__text 香港對我好好，我唔想香港未來#[br]會嘥冤枉錢，同埋製造災難畀下#[br]一代。#[strong 水浸眼眉]，點解仲要硬#[br]推明日大嶼？
 
-              .mistake__block.mistake__block--example#mistakeSecond
-                .mistake__example.mistake__example--general.mistake__example--korea
-                  h4.mistake__subtitle.mistake__subtitle--example.mistake__subtitle--korea 韓國松島國際都市
-                  h3.mistake__title.mistake__title--example.mistake__title--korea 規劃失當淪公帑埋單
-                  p.mistake__text.mistake__text--example 由政府提供稅務、地價等優惠，批予合資公司吸引投資者，發展成國際商業區。然而，因韓國政府同期規劃過多性質相近的經濟自由區，以及金融海嘯導致經濟衰退，最終反要仁川市政府動用公帑回購項目，其後更錄得赤字。
-                  .mistake__pic
-                    img.pic__body(src=require("../images/mistake-1-m.png") alt="韓國松島國際都市 規劃失當淪公帑埋單")
+      .section.island
+        .island__inner
+          img.island__pic(src=require("../images/island-m.png"))
+          #mistakeBlank
+            .island__mask
+              img.island__shape(src=require("../images/island-shape-m.svg"))
+            .mistake__inner#mistakeInner 
+              .mistake__map#mistakeMap
+                img.map__pic(src=require("../images/map-1-m.png"))
+                img.map__pin.map__pin--green#pinGreen(src=require("../images/pin-green-m.png"))
+                img.map__pin.map__pin--blue#pinBlue(src=require("../images/pin-blue-m.png"))
+                img.map__pin.map__pin--purple#pinPurple(src=require("../images/pin-purple-m.png"))
+              .mistake#mistake 
+                .mistake__block#mistakeFirst 
+                  h4.mistake__subtitle 全球爛尾人工島屢見不鮮
+                  h3.mistake__title 香港為何要重複犯錯？
+                  .mistake__highlight 
+                    p.mistake__text.mistake__text--heavy 政府無視明日大嶼的爭議聲音，#[br]綠色和平以專業研究查證人工島的爛尾風險
+                  p.mistake__text.mistake__text--space.mistake__text--limit 聯同本土研究社花逾一年時間進行「地氈式」研究，發表《問題島途：從全球大型填海工程看明日大嶼計劃的危機》報告，發現#[span.mistake-light 全球面積一千公頃或以上的填海工程「爛尾率」達 #[strong.mistake-bold.mistake-bold--bigger 77%]。]#[br]#[br]研究從全球 200 多個有海岸線的國家或地區中，鎖定 52 個規模、用途等與明日大嶼人工島有可比性的大型填海項目，再翻查各地官方文件及學術文獻等作進一步分析，發現#[span.mistake-bold 至少 46% 出現空置、停滯，甚至被腰斬等問題；]#[br]#[br]而且#[span.mistake-light.mistake-bold 填海規模越大，爛尾率越高。]
 
-              .mistake__block.mistake__block--example#mistakeThird 
-                .mistake__example.mistake__example--general.mistake__example--malaysia
-                  h4.mistake__subtitle.mistake__subtitle--example.mistake__subtitle--malaysia 馬來西亞森林城市
-                  h3.mistake__title.mistake__title--example.mistake__title--malaysia 環評粗疏觸發生態災難
-                  p.mistake__text.mistake__text--example 馬來西亞當局急於開展填海工程，未仔細掌握對環境的影響，便批准展開工程，最終嚴重破壞海洋生態，引致水質混濁、漁獲減少、在海床及沿岸地區造成淤積，對生物多樣性極具貢獻的海草床遭一分為二，威脅當地瀕危物種，甚至禍延鄰近國家。
-                  .mistake__pic
-                    img.pic__body(src=require("../images/mistake-2-m.png") alt="馬來西亞森林城市 環評粗疏觸發生態災難")
+                .mistake__block.mistake__block--example#mistakeSecond
+                  .mistake__example.mistake__example--general.mistake__example--korea
+                    h4.mistake__subtitle.mistake__subtitle--example.mistake__subtitle--korea 韓國松島國際都市
+                    h3.mistake__title.mistake__title--example.mistake__title--korea 規劃失當淪公帑埋單
+                    p.mistake__text.mistake__text--example 由政府提供稅務、地價等優惠，批予合資公司吸引投資者，發展成國際商業區。然而，因韓國政府同期規劃過多性質相近的經濟自由區，以及金融海嘯導致經濟衰退，最終反要仁川市政府動用公帑回購項目，其後更錄得赤字。
+                    .mistake__pic
+                      img.pic__body(src=require("../images/mistake-1-m.png") alt="韓國松島國際都市 規劃失當淪公帑埋單")
 
-              .mistake__block.mistake__block--example#mistakeForth 
-                .mistake__example.mistake__example--general.mistake__example--indonesia
-                  h4.mistake__subtitle.mistake__subtitle--example.mistake__subtitle--indonesia 印尼雅加達 NCICD 
-                  h3.mistake__title.mistake__title--example.mistake__title--indonesia 公私合營陷擴建「無底洞」
-                  p.mistake__text.mistake__text--example 項目中 17 個人工島由私人發展商填海，完成後本由公營部門發展部分土地。然而，項目開展後因資金缺口愈來愈大，需要出售以回本的填海面積亦隨之增加，令計劃規模一發不可收拾，更因填海影響環境及漁業的疑慮，13 個未動工的人工島在省政府換屆後被叫停。
-                  .mistake__pic
-                    img.pic__body(src=require("../images/mistake-3-m.png") alt="印尼雅加達 NCICD 公私合營陷擴建「無底洞」")
-      .island__inner.island__inner--question
-        .island__block
-          h4.island__title.island__title--with-map 香港寸金尺土，#[br]有人或會質疑：
-          img.map__pic(src=require("../images/map-2-m.png"))
-        .island__block.island__block--sm-pb
-          h5.island__subtitle.island__subtitle--light 「不填海，哪有地方發展？」
-          p.island__text.island__text--light 綠色和平過去 3 年完成超過 50 次#[br]棕地實地考察，親身見證快熟土地#[br]近在眼前，香港尚有選擇。
-        .island__block.island__block--deco
-          h5.island__subtitle 發展快熟棕地 告別劏房問題
-          p.island__text 綠色和平一直提倡獲市民廣泛支持的優先規劃#[br]棕地方案，我們兩年間發佈 5 份有關棕地的紮#[br]實研究，其中棕地發展潛力的研究發現，北部#[br]都會區內共有 433 公頃「快熟棕地」，若取其#[br]一半作中或低密度發展，估計大約可建約 #[br]108,250 伙，單位數目相等於逾 14 條彩虹邨。#[br]此等「快熟棕地」當中更有 100 公頃屬閒置棕#[br]地，部分長達 14 年沒任何作業。
-      .island__inner.island__inner--card-type 
-        .island__card
-          .card__pic
-            img.pic__body(src=require("../images/island-card-1-m.png") alt="政府縱容棕地擴張 破壞生態敏感地")
-          h4.card__title 政府縱容棕地擴張#[br]破壞生態敏感地
-          p.card__text 綠色和平研究發現，北部都會區範圍於 2022 年新擴張棕地面積接近 2 個維園的大小，其中位於海岸保育區、濕地保育區或緩衝區等具生態價值地區的棕地，總面積進一步累計至 167 公頃，相等於近 9 個維園。
-        .island__card
-          .card__pic
-            img.pic__body.pic__body--rounded(src=require("../images/island-card-2-m.png") alt="棕地違規作業延綿不絕 浪費大量土地資源")
-          h4.card__title.card__title--heavy #[span.card__title--sm 棕地違規作業延綿不絕]#[br]浪費大量土地資源
-          p.card__text 綠色和平實地調查揭發，北部都會區內至少有 35 個涉及違規的棕地工場，包括涉無牌處置「四電一腦」、非法拆解電子垃圾，及露天處理鋁廢並堆成垃圾山等，當中 10 個工場在 2021 年已被綠色和平揭發，但翌年仍在違規運作，可見零星執法效力不彰。
+                .mistake__block.mistake__block--example#mistakeThird 
+                  .mistake__example.mistake__example--general.mistake__example--malaysia
+                    h4.mistake__subtitle.mistake__subtitle--example.mistake__subtitle--malaysia 馬來西亞森林城市
+                    h3.mistake__title.mistake__title--example.mistake__title--malaysia 環評粗疏觸發生態災難
+                    p.mistake__text.mistake__text--example 馬來西亞當局急於開展填海工程，未仔細掌握對環境的影響，便批准展開工程，最終嚴重破壞海洋生態，引致水質混濁、漁獲減少、在海床及沿岸地區造成淤積，對生物多樣性極具貢獻的海草床遭一分為二，威脅當地瀕危物種，甚至禍延鄰近國家。
+                    .mistake__pic
+                      img.pic__body(src=require("../images/mistake-2-m.png") alt="馬來西亞森林城市 環評粗疏觸發生態災難")
 
-    .section.last-part
-      .last-part__pic
-        img.pic__body(src=require("../images/brown-land-1-m.png"))
-      .section.brown-land 
-        .brown-land__inner
-          .brown-land__block
-            .brown-land__title 近20萬市民支持#[br]優先規劃棕地
-            .brown-land__highlight
-              .brown-land__subtitle 當政府視北部都會區內的新界土地為出路，#[br]絕對不能忽視棕地問題。
+                .mistake__block.mistake__block--example#mistakeForth 
+                  .mistake__example.mistake__example--general.mistake__example--indonesia
+                    h4.mistake__subtitle.mistake__subtitle--example.mistake__subtitle--indonesia 印尼雅加達 NCICD 
+                    h3.mistake__title.mistake__title--example.mistake__title--indonesia 公私合營陷擴建「無底洞」
+                    p.mistake__text.mistake__text--example 項目中 17 個人工島由私人發展商填海，完成後本由公營部門發展部分土地。然而，項目開展後因資金缺口愈來愈大，需要出售以回本的填海面積亦隨之增加，令計劃規模一發不可收拾，更因填海影響環境及漁業的疑慮，13 個未動工的人工島在省政府換屆後被叫停。
+                    .mistake__pic
+                      img.pic__body(src=require("../images/mistake-3-m.png") alt="印尼雅加達 NCICD 公私合營陷擴建「無底洞」")
+        .island__inner.island__inner--question#islandQuestion
+          .island__block
+            h4.island__title.island__title--with-map 香港寸金尺土，#[br]有人或會質疑：
+            img.map__pic(src=require("../images/map-2-m.png"))
+          .island__block.island__block--sm-pb
+            h5.island__subtitle.island__subtitle--light 「不填海，哪有地方發展？」
+            p.island__text.island__text--light 綠色和平過去 3 年完成超過 50 次#[br]棕地實地考察，親身見證快熟土地#[br]近在眼前，香港尚有選擇。
+          .island__block.island__block--deco
+            h5.island__subtitle 發展快熟棕地 告別劏房問題
+            p.island__text 綠色和平一直提倡獲市民廣泛支持的優先規劃#[br]棕地方案，我們兩年間發佈 5 份有關棕地的紮#[br]實研究，其中棕地發展潛力的研究發現，北部#[br]都會區內共有 433 公頃「快熟棕地」，若取其#[br]一半作中或低密度發展，估計大約可建約 #[br]108,250 伙，單位數目相等於逾 14 條彩虹邨。#[br]此等「快熟棕地」當中更有 100 公頃屬閒置棕#[br]地，部分長達 14 年沒任何作業。
+        .island__inner.island__inner--card-type 
+          .island__card#islandCard1
+            .card__pic
+              img.pic__body(src=require("../images/island-card-1-m.png") alt="政府縱容棕地擴張 破壞生態敏感地")
+            h4.card__title 政府縱容棕地擴張#[br]破壞生態敏感地
+            p.card__text 綠色和平研究發現，北部都會區範圍於 2022 年新擴張棕地面積接近 2 個維園的大小，其中位於海岸保育區、濕地保育區或緩衝區等具生態價值地區的棕地，總面積進一步累計至 167 公頃，相等於近 9 個維園。
+          .island__card#islandCard2
+            .card__pic
+              img.pic__body.pic__body--rounded(src=require("../images/island-card-2-m.png") alt="棕地違規作業延綿不絕 浪費大量土地資源")
+            h4.card__title.card__title--heavy #[span.card__title--sm 棕地違規作業延綿不絕]#[br]浪費大量土地資源
+            p.card__text 綠色和平實地調查揭發，北部都會區內至少有 35 個涉及違規的棕地工場，包括涉無牌處置「四電一腦」、非法拆解電子垃圾，及露天處理鋁廢並堆成垃圾山等，當中 10 個工場在 2021 年已被綠色和平揭發，但翌年仍在違規運作，可見零星執法效力不彰。
 
-            #policyBlank
-              .policy#policy
-                .policy__block#policyFirst
-                  .policy__wrap
-                    .policy__title 早日制訂全面棕地發展政策
-                    img.policy__pic(src=require("../images/policy-1-m.png") alt="早日制訂全面棕地發展政策")
-                    .policy__text 棕地狀況持續變化，政府須定期檢視棕地狀況並作全面規劃，以及納入妥善重置政策，才可善用珍貴土地資源，加快建屋進度。
+      .section.last-part
+        .section.brown-land 
+          .brown-land__inner
+            .brown-land__block
 
-                .policy__block#policySecond
-                  .policy__wrap
-                    .policy__title 收回保育區內已被破壞、#[br]具生態價值的土地
-                    img.policy__pic(src=require("../images/policy-2-m.png") alt="收回保育區內已被破壞、具生態價值的土地")
-                    .policy__text 現時規劃政策難阻受保育土地被破壞成棕地，政府應收回被破壞的濕地及其他具生態價值的私人土地，將其復修後再作保育。
+              #policyBlank
+                .policy__inner#policyInner 
+                  .last-part__pic
+                    img.pic__body(src=require("../images/brown-land-1-m.png"))
+                  .brown-land__title#policyTitle 近20萬市民支持#[br]優先規劃棕地
+                  .brown-land__highlight#policyHighlight
+                    .brown-land__subtitle 當政府視北部都會區內的新界土地為出路，#[br]絕對不能忽視棕地問題。
+                  .policy#policy
+                    .policy__block#policyFirst
+                      .policy__wrap
+                        .policy__title 早日制訂全面棕地發展政策
+                        img.policy__pic(src=require("../images/policy-1-m.png") alt="早日制訂全面棕地發展政策")
+                        .policy__text 棕地狀況持續變化，政府須定期檢視棕地狀況並作全面規劃，以及納入妥善重置政策，才可善用珍貴土地資源，加快建屋進度。
 
-                .policy__block#policyThird
-                  .policy__wrap
-                    .policy__title 為全港棕地設發展路線圖#[br]及KPI
-                    img.policy__pic(src=require("../images/policy-3-m.png") alt="為全港棕地設發展路線圖及KPI")
-                    .policy__text 北部都會區內共有 433 公頃「快熟棕地」，政府應訂立發展路線圖，解決劏房問題。
+                    .policy__block#policySecond
+                      .policy__wrap
+                        .policy__title 收回保育區內已被破壞、#[br]具生態價值的土地
+                        img.policy__pic(src=require("../images/policy-2-m.png") alt="收回保育區內已被破壞、具生態價值的土地")
+                        .policy__text 現時規劃政策難阻受保育土地被破壞成棕地，政府應收回被破壞的濕地及其他具生態價值的私人土地，將其復修後再作保育。
 
-          .brown-land__block
-            .brown-land__pic
-              .brown-land__title.brown-land__title--bigger.brown-land__title--float 妥善規劃棕地#[br]毋須明日大嶼
-              img.pic__body(src=require("../images/brown-land-2-m.png") alt="妥善規劃棕地 毋須明日大嶼")
+                    .policy__block#policyThird
+                      .policy__wrap
+                        .policy__title 為全港棕地設發展路線圖#[br]及KPI
+                        img.policy__pic(src=require("../images/policy-3-m.png") alt="為全港棕地設發展路線圖及KPI")
+                        .policy__text 北部都會區內共有 433 公頃「快熟棕地」，政府應訂立發展路線圖，解決劏房問題。
 
-          .brown-land__petition#petition
-            .petition__inner
-              h3.petition__title 感謝你同行#[br]一直未放棄
-              h4.petition__subtitle 聯署守護大嶼 優先發展棕地
-              p.petition__text 你的聯署將有助推動政府撤回明日大嶼填海計劃，#[br]守護本地珍貴海洋生態，優先發展棕地。#[br]#[br]自然環境與住屋需求並不對立，香港有充足具發展潛力的土地可用。綠色和平提出發展棕地作為替代方案，遠比填海的成本效益更高、更快捷地增加香港公營房屋供應量。現已有近 20 萬名市民聯署表態一起堅守大嶼！請支持我們，參與聯署，促請政府放棄明日大嶼填海計劃，善用現存土地資源，守護香港自然環境。#[br]#[br]#[strong 請即聯署，促請撤回明日大嶼填海計劃。]
+            .brown-land__block#brownTitle
+              .brown-land__pic
+                .brown-land__title.brown-land__title--bigger.brown-land__title--float 妥善規劃棕地#[br]毋須明日大嶼
+                img.pic__body(src=require("../images/brown-land-2-m.png") alt="妥善規劃棕地 毋須明日大嶼")
 
-            form.petition__form
-              h4.form__title 促請撤回明日大嶼填海計劃，優先發展棕地
-              h5.form__subtitle 我願意聯署加入守護大嶼行列！
-              .form__inner 
-                input.form__input.form__input--half(type="text" placeholder="姓氏" required)
-                input.form__input.form__input--half(type="text" placeholder="名字" required)
-                input.form__input(type="email" placeholder="電郵地址" required)
-                select.form__input.form__input--phone-region(required)
-                  option(selected) +852
-                input.form__input.form__input--phone-number(type="tel" placeholder="手機號碼" required)
-                select.form__input(required)
-                  option(value="" selected disabled) 出生年份
-                  option 出生年份2
-                .form__checkbox.form__input--check
-                  label.checkbox__label 我願意收到綠色和平發送的通訊，讓我能掌握環保工作的最新脈動！綠色和平尊重並保障您的個人資料，您隨時可取消訂閱，請參考私隱政策。
-                  input.checkbox(type="checkbox" checked)
-                a.form__button.form__input--button(href="#" title="立即連署")
-                  img(src=require("../images/submit-btn-m.svg") alt="立即連署")
+            .brown-land__petition#petition
+              .petition__inner
+                h3.petition__title 感謝你同行#[br]一直未放棄
+                h4.petition__subtitle 聯署守護大嶼 優先發展棕地
+                p.petition__text 你的聯署將有助推動政府撤回明日大嶼填海計劃，#[br]守護本地珍貴海洋生態，優先發展棕地。#[br]#[br]自然環境與住屋需求並不對立，香港有充足具發展潛力的土地可用。綠色和平提出發展棕地作為替代方案，遠比填海的成本效益更高、更快捷地增加香港公營房屋供應量。現已有近 20 萬名市民聯署表態一起堅守大嶼！請支持我們，參與聯署，促請政府放棄明日大嶼填海計劃，善用現存土地資源，守護香港自然環境。#[br]#[br]#[strong 請即聯署，促請撤回明日大嶼填海計劃。]
 
-          .brown-land__report
-            - 
-              var pdfAry = [
-                "https://e.issuu.com/embed.html?d=_3457e70f4d0b51&pageLayout=singlePage&u=greenpeace_eastasia",
-                "https://e.issuu.com/embed.html?d=_--_2021_&pageLayout=singlePage&u=greenpeace_eastasia",
-                "https://e.issuu.com/embed.html?d=_2d2a6327b292c7&pageLayout=singlePage&u=greenpeace_eastasia",
-                "https://e.issuu.com/embed.html?d=_2cf6fa0d075f4e&pageLayout=singlePage&u=greenpeace_eastasia",
-                "https://e.issuu.com/embed.html?d=_2018-2021_&pageLayout=singlePage&u=greenpeace_eastasia",
-                "https://e.issuu.com/embed.html?d=final_2023&pageLayout=singlePage&u=greenpeace_eastasia",
-                "https://e.issuu.com/embed.html?d=lantau_public_finance_impact_chi&pageLayout=singlePage&u=greenpeace_eastasia",
-                "https://e.issuu.com/embed.html?d=_2021&pageLayout=singlePage&u=greenpeace_eastasia"
+              .sign__donation#donationModule
+                |<div data-gpea-module="gpea-donation-module" data-gpea-market="HK" data-gpea-language="zh_HK" data-gpea-env="test" data-gpea-campaign="elm" data-gpea-formdata="{&quot;FirstName&quot;:&quot;試君&quot;,&quot;LastName&quot;:&quot;TEST&quot;,&quot;Email&quot;:&quot;test@greenpeace.org&quot;,&quot;MobilePhone&quot;:&quot;0912345678&quot;,&quot;MobileCountryCode&quot;:&quot;886&quot;,&quot;Birthdate&quot;:&quot;1917-01-01&quot;}"></div>
+
+              form.petition__form#signupForm
+                #loading
+                  .loader__block
+                    span.loader
+                h4.form__title 促請撤回明日大嶼填海計劃，優先發展棕地
+                h5.form__subtitle 我願意聯署加入守護大嶼行列！
+                .form__inner 
+                  .form__item.form__item--half
+                    input.form__input#FirstName(type="text" name="FirstName" placeholder="姓氏" required)
+                  .form__item.form__item--half
+                    input.form__input#LastName(type="text" name="LastName" placeholder="名字" required)
+                  .form__item
+                    input.form__input.email#Email(type="email" name="Email" placeholder="電郵地址" required)
+                  .form__item.form__item--phone-region
+                    select.form__input.form__input--select#phoneRegion(name="mobileCountryCode" required)
+                      option(selected) +852
+                      option +853
+                  .form__item.form__item--phone-number 
+                    input.form__input.hk-phone#MobilePhone(type="tel" placeholder="手機號碼" name="MobilePhone" required)
+                  .form__item
+                    select.form__input.form__input--select#Birthdate(name="Birthdate" required)
+                      option(value="" selected disabled) 出生年份
+                  .form__checkbox.form__item--check
+                    label.checkbox__label 我願意收到綠色和平發送的通訊，讓我能掌握環保工作的最新脈動！綠色和平尊重並保障您的個人資料，您隨時可取消訂閱，請參考私隱政策。
+                    input.checkbox#Opt(type="checkbox" name="Opt" checked)
+                  a.form__button.form__item--button#SubmitButton(href="#" title="立即連署")
+                    img(src=require("../images/submit-btn-m.svg") alt="立即連署")
+
+            .brown-land__report#brownReport
+              - 
+                var pdfAry = [
+                  "https://e.issuu.com/embed.html?d=_3457e70f4d0b51&pageLayout=singlePage&u=greenpeace_eastasia",
+                  "https://e.issuu.com/embed.html?d=_--_2021_&pageLayout=singlePage&u=greenpeace_eastasia",
+                  "https://e.issuu.com/embed.html?d=_2d2a6327b292c7&pageLayout=singlePage&u=greenpeace_eastasia",
+                  "https://e.issuu.com/embed.html?d=_2cf6fa0d075f4e&pageLayout=singlePage&u=greenpeace_eastasia",
+                  "https://e.issuu.com/embed.html?d=_2018-2021_&pageLayout=singlePage&u=greenpeace_eastasia",
+                  "https://e.issuu.com/embed.html?d=final_2023&pageLayout=singlePage&u=greenpeace_eastasia",
+                  "https://e.issuu.com/embed.html?d=lantau_public_finance_impact_chi&pageLayout=singlePage&u=greenpeace_eastasia",
+                  "https://e.issuu.com/embed.html?d=_2021&pageLayout=singlePage&u=greenpeace_eastasia"
+                  
+                ];
+                var pdfNameAry = [
+                  "明日大嶼對香港的公共財政危機",
+                  "此亂棕起",
+                  "逢島必輸",
+                  "問題島途",
+                  "始棕要還",
+                  "明日大嶼民意調查2023",
+                  "明日大嶼對香港財政的影響分析",
+                  "失棕罪"
+                ]
+              .report#report
+                .report__container
+                  h2.report__title 報告一覽
+                  ul.report__list
+                    -for(var i=0; i<8; i++)
+                      li.report__item
+                        a.report__link(href=(pdfAry[i]) title=(`《${pdfNameAry[i]}》`))
+                          img.report__cover(src=require("../images/cover-0" + (i+1) + ".png") alt=(`《${pdfNameAry[i]}》 報告封面`)) 
                 
-              ];
-              var pdfNameAry = [
-                "明日大嶼對香港的公共財政危機",
-                "此亂棕起",
-                "逢島必輸",
-                "問題島途",
-                "始棕要還",
-                "明日大嶼民意調查2023",
-                "明日大嶼對香港財政的影響分析",
-                "失棕罪"
-              ]
-            .report#report
-              .report__container
-                h2.report__title 報告一覽
-                ul.report__list
-                  -for(var i=0; i<8; i++)
-                    li.report__item
-                      a.report__link(href=(pdfAry[i]) title=(`《${pdfNameAry[i]}》`))
-                        img.report__cover(src=require("../images/cover-0" + (i+1) + ".png") alt=(`《${pdfNameAry[i]}》 報告封面`)) 
-              
 
 
 
-  .popup(style="display:none;")
-    .popup__cover
-    .popup__body
-      a.popup__close.popup__close--mob(href="#")
-      .popup__container
-        iframe(src="https://e.issuu.com/embed.html?d=final_2023&pageLayout=singlePage&u=greenpeace_eastasia" allowfullscreen="allowfullscreen" title="《明日大嶼民意調查2023》 Greenpeace 綠色和平 ｜香港辦公室")
+    .popup(style="display:none;")
+      .popup__cover
+      .popup__body
+        a.popup__close.popup__close--mob(href="#")
+        .popup__container
+          iframe(src="https://e.issuu.com/embed.html?d=final_2023&pageLayout=singlePage&u=greenpeace_eastasia" allowfullscreen="allowfullscreen" title="《明日大嶼民意調查2023》 Greenpeace 綠色和平 ｜香港辦公室")
     
 
 

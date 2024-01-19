@@ -1,21 +1,6 @@
 import { ParallaxController } from 'parallax-controller';
 import $ from 'expose-loader?exposes=$,jQuery!jquery';
-$.fn.serializeObject = function() {
-  var obj = {};
-  console.log(this.serializeArray());
-  $.each( this.serializeArray() , function() {
-      if (obj[this.name] !== undefined) {
-          if (!obj[this.name].push) {
-              obj[this.name] = [obj[this.name]];
-          }
-          obj[this.name].push(this.value || '');
-      } else {
-          obj[this.name] = this.value || '';
-      }
-  });
-  return obj;
-};
-
+import './form.js';
 
 let controller = ParallaxController.init({
   scrollAxis: 'vertical',
@@ -65,7 +50,7 @@ function reinitScene() {
       speed: 20,
     },
   });
-  
+
   controller.createElement({
     el: $('.intro__content-block')[0],
     props: {
@@ -87,25 +72,26 @@ function reinitScene() {
     },
   });
 
-  $('.intro__content strong, .intro__content .plain, .intro__content .icon, .intro__note').each(function(){
+  $(
+    '.intro__content strong, .intro__content .plain, .intro__content .icon, .intro__note'
+  ).each(function () {
     const _this = this;
     // console.log($(this).attr('class'))
-    if($(this).is('strong')){
+    if ($(this).is('strong')) {
       controller.createElement({
         el: _this,
         props: {
           // translateY: [100, 0, 'easeIn'],
           opacity: [0, 1, 'easeIn'],
-          startScroll: $('.intro__content').offset().top - $(window).height() * 0,
-          endScroll: $('.intro__content').offset().top + $(window).height() * 0.7,
+          startScroll:
+            $('.intro__content').offset().top - $(window).height() * 0,
+          endScroll:
+            $('.intro__content').offset().top + $(window).height() * 0.7,
           // targetElement: $('#kv2')[0]
         },
       });
     }
-    
   });
-
-  
 
   controller.createElement({
     el: $('.numbers__block--upper')[0],
@@ -142,21 +128,40 @@ function reinitScene() {
     props: {
       translateY: [
         '0px',
-        `${$('.warn__anchor--5').offset().top - warnTopH() + $('.warn__anchor--5').outerHeight() + $(window).height() * 0.5 -
-        $('.warn__main-title').offset().top}px`,
+        `${
+          $('.warn__anchor--5').offset().top -
+          warnTopH() +
+          $('.warn__anchor--5').outerHeight() +
+          $(window).height() * 0.5 -
+          $('.warn__main-title').offset().top
+        }px`,
       ],
       startScroll:
         $('.warn').offset().top + parseInt($('.warn').css('padding-top')),
-      endScroll: $('.warn__anchor--5').offset().top - warnTopH() + $('.warn__anchor--5').outerHeight() + $(window).height() * 0.5,
+      endScroll:
+        $('.warn__anchor--5').offset().top -
+        warnTopH() +
+        $('.warn__anchor--5').outerHeight() +
+        $(window).height() * 0.5,
     },
   });
   controller.createElement({
     el: $('.warn__intro')[0],
     props: {
-      translateY: [`${$('.warn__intro').outerHeight()}px`, `${$('.warn__intro').outerHeight() + $(window).height() * 0.5}px`],
+      translateY: [
+        `${$('.warn__intro').outerHeight()}px`,
+        `${$('.warn__intro').outerHeight() + $(window).height() * 0.5}px`,
+      ],
       opacity: [1, 0],
-      startScroll: $('.warn__anchor--0').offset().top - warnTopH() + $('.warn__intro').outerHeight(),
-      endScroll: $('.warn__anchor--0').offset().top - warnTopH() + $('.warn__intro').outerHeight() + $(window).height() * 0.5,
+      startScroll:
+        $('.warn__anchor--0').offset().top -
+        warnTopH() +
+        $('.warn__intro').outerHeight(),
+      endScroll:
+        $('.warn__anchor--0').offset().top -
+        warnTopH() +
+        $('.warn__intro').outerHeight() +
+        $(window).height() * 0.5,
     },
   });
   controller.createElement({
@@ -164,21 +169,35 @@ function reinitScene() {
     props: {
       translateY: ['0px', `${$('.warn__intro').outerHeight()}px`],
       opacity: [0, 1],
-      startScroll:$('.warn__anchor--0').offset().top - warnTopH(),
-      endScroll: $('.warn__anchor--0').offset().top - warnTopH() + $('.warn__intro').outerHeight(),
+      startScroll: $('.warn__anchor--0').offset().top - warnTopH(),
+      endScroll:
+        $('.warn__anchor--0').offset().top -
+        warnTopH() +
+        $('.warn__intro').outerHeight(),
     },
   });
-  $('.warn__block').each(function(index, item){
+  $('.warn__block').each(function (index, item) {
     const _this = $(this);
-    const anchor = $('.warn__anchor--' + (index+1));
+    const anchor = $('.warn__anchor--' + (index + 1));
 
     controller.createElement({
       el: _this[0],
       props: {
-        translateY: [`${_this.outerHeight()}px`, `${index<4 ? (_this.outerHeight() + $(window).height() * 0.5) : _this.outerHeight()}px`],
+        translateY: [
+          `${_this.outerHeight()}px`,
+          `${
+            index < 4
+              ? _this.outerHeight() + $(window).height() * 0.5
+              : _this.outerHeight()
+          }px`,
+        ],
         opacity: [1, 0],
         startScroll: anchor.offset().top - warnTopH() + _this.outerHeight(),
-        endScroll: anchor.offset().top - warnTopH() + _this.outerHeight() + $(window).height() * 0.5,
+        endScroll:
+          anchor.offset().top -
+          warnTopH() +
+          _this.outerHeight() +
+          $(window).height() * 0.5,
       },
     });
     controller.createElement({
@@ -186,14 +205,11 @@ function reinitScene() {
       props: {
         translateY: ['0px', `${_this.outerHeight()}px`],
         opacity: [0, 1],
-        startScroll:anchor.offset().top - warnTopH(),
+        startScroll: anchor.offset().top - warnTopH(),
         endScroll: anchor.offset().top - warnTopH() + _this.outerHeight(),
       },
     });
-  })
-  
-
-  
+  });
 
   controller.createElement({
     el: $('.warn__mountain')[0],
@@ -437,21 +453,10 @@ $(window).on('load', function () {
   console.log('load');
   $(window).trigger('resize');
   // show asiapay result
-  if(window.location.href.includes('AsiaPayResult')){
-    $('html, body').animate({scrollTop: $('#sign').offset().top}, 300);
-    
+  if (window.location.href.includes('AsiaPayResult')) {
+    $('html, body').animate({ scrollTop: $('#sign').offset().top }, 300);
   }
 });
-
-// switch donation / signup
-if(window.location.href.includes('AsiaPayResult')){
-  $('#signupForm').hide();
-  $('#donationModule').show();
-}else{
-  $('#signupForm').show();
-  $('#donationModule').hide();
-}
-
 
 // setup form actions
 
@@ -465,26 +470,7 @@ for (var i = nowYear - minYear; i >= targetYear; i--) {
   optionYear.unshift(i.toString());
 }
 for (var y = 0; y < optionYear.length; y++) {
-  $('[name="Birthdate"]').append(`<option value="${optionYear[y]}-01-01">${optionYear[y]}</option>`)
+  $('[name="Birthdate"]').append(
+    `<option value="${optionYear[y]}-01-01">${optionYear[y]}</option>`
+  );
 }
-
-
-
-function submitSign() {
-  let formData = new FormData($('#signupForm')[0]);
-  let formDataJson = JSON.stringify($('#signupForm').serializeObject())
-  $('#donationModule [data-gpea-module="gpea-donation-module"]').attr('data-gpea-formdata',formDataJson);
-  $('#signupForm').hide();
-  $('#donationModule').fadeIn(function(){
-    if(window.__greenpeace__){
-			window.__greenpeace__.renderDonationModule();
-		}
-  });
-  console.log(formDataJson)
-
-}
-
-$('#SubmitButton').on('click', function(e){
-  e.preventDefault();
-  submitSign();
-});

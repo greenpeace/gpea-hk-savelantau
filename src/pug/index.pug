@@ -304,28 +304,32 @@ block yield
               .sign__donation#donationModule
                 |<div data-gpea-module="gpea-donation-module" data-gpea-market="HK" data-gpea-language="zh_HK" data-gpea-env="test" data-gpea-campaign="elm" data-gpea-formdata="{&quot;FirstName&quot;:&quot;試君&quot;,&quot;LastName&quot;:&quot;TEST&quot;,&quot;Email&quot;:&quot;test@greenpeace.org&quot;,&quot;MobilePhone&quot;:&quot;0912345678&quot;,&quot;MobileCountryCode&quot;:&quot;886&quot;,&quot;Birthdate&quot;:&quot;1917-01-01&quot;}"></div>
               form.sign__form.form#signupForm
+                #loading
+                  .loader__block
+                    span.loader
                 p.form__title 促請撤回明日大嶼填海計劃，<br>優先發展棕地
                 p.form__intro 我願意聯署加入守護大嶼行列！
                 .form__row
                   .form__item 
-                    input.form__input#FirstName(type="text" name="FirstName" placeholder="姓氏")
+                    input.form__input#FirstName(type="text" name="FirstName" placeholder="姓氏" required)
                   .form__item 
-                    input.form__input#LastName(type="text" name="LastName" placeholder="名字")
+                    input.form__input#LastName(type="text" name="LastName" placeholder="名字" required)
                 .form__row
                   .form__item
-                    input.form__input#Email(type="email" name="Email" placeholder="電郵地址")
+                    input.form__input#Email(type="email" name="Email" placeholder="電郵地址" required)
                 .form__row
                   .form__item.form__item--sm
                     .form__select-wrap
-                      select#mobileCountryCode.form__select(name="mobileCountryCode")
+                      select#mobileCountryCode.form__select(name="mobileCountryCode" required)
                         option(selected) +852
+                        option +853
                   .form__item 
-                    input.form__input#MobilePhone(type="text" name="MobilePhone" placeholder="手機號碼")
+                    input.form__input.hk-phone#MobilePhone(type="text" name="MobilePhone" placeholder="手機號碼" required)
                 .form__row
                   .form__item
                     .form__select-wrap
-                      select#Birthdate.form__select(name="Birthdate")
-                        option 出生年份
+                      select#Birthdate.form__select(name="Birthdate" required)
+                        option(value="" selected disabled) 出生年份
                 .form__bottom
                   input.form__checkbox#Opt(type="checkbox" name="Opt" checked)
                   label.form__checkbox-label(for="Opt") 我願意收到綠色和平發送的通訊，讓我能掌握環保工作的最新脈動！綠色和平尊重並保障您的個人資料，您隨時可取消訂閱，請參考私隱政策。
