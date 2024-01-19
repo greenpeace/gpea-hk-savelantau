@@ -1205,8 +1205,8 @@ html {
               @apply~ "text-[#27223780]";
             }
           }
-          &__input {
-            @apply~ "py-1 px-3 w-full text-[10px] border border-solid border-black rounded-3xl bg-white";
+          &__item {
+            @apply~ "w-full";
             .atSM({
               padding:(4 * @reVWpad) (8 * @reVWpad);
               font-size: (10 * @reVWpad);
@@ -1237,6 +1237,12 @@ html {
             }
             &--button {
               @apply~ "mt-2 w-[calc((100%-0.375rem)/3)]";
+            }
+          }
+          &__input {
+            @apply~ "py-1 px-3 w-full text-[10px] border border-solid border-black rounded-3xl bg-white";
+            &--select {
+              @apply~ "bg-transparent";
             }
           }
           &__checkbox {

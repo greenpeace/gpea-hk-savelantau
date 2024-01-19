@@ -1,5 +1,6 @@
 require('../less/style-mb.less');
 import $ from 'expose-loader?exposes=$,jQuery!jquery';
+import './form.js';
 
 $(document).ready(function () {
   // 螢幕（不包含上下欄）
@@ -34,20 +35,20 @@ $(document).ready(function () {
   // Blank總高度
   $('#kv2Blank').css({ height: `${visualHeight * 2}` });
   // 切3等份
-  const kv2BlankTop = $('#kv2Blank').offset().top;
+  const kv2BlankTop = $('#kv2Blank').offset().top + $('#main').scrollTop();
   const kv2BlankSpace = $('#kv2Blank').height() / 2;
-  // 淡入錨點
-  const kv2BlankMinusFirst = kv2BlankTop - startToFadeIn;
   const kv2BlankFirst = kv2BlankTop + kv2BlankSpace;
+  // 淡入錨點
+  const kv2BlankBlankMinusFirst = kv2BlankTop - startToFadeIn;
   /* #endregion */
 
   /* #region #threeArrow */
-  const threeArrowTop = $('#threeArrow').offset().top;
+  const threeArrowTop = $('#threeArrow').offset().top + $('#main').scrollTop();
   const threeArrowHeight = $('#threeArrow').height();
   // 淡入錨點
-  const threeArrowMinusFirst = threeArrowTop - startToFadeIn;
+  const threeArrowBlankMinusFirst = threeArrowTop - startToFadeIn;
   // 該區塊顯現總距離（開始到結束）
-  const threeArrowTotal = threeArrowMinusFirst + threeArrowHeight;
+  const threeArrowTotal = threeArrowBlankMinusFirst + threeArrowHeight;
   /* #endregion */
 
   /* #region #future */
@@ -58,11 +59,13 @@ $(document).ready(function () {
   // Blank總高度
   $('#futureBlank').css({ height: `${visualHeight * 2}` });
   // 切3等份
-  const futureBlankTop = $('#futureBlank').offset().top;
+  const futureBlankTop =
+    $('#futureBlank').offset().top + $('#main').scrollTop();
   const futureBlankSpace = $('#futureBlank').height() / 2;
-  // 淡入錨點
-  const futureBlankMinusFirst = futureBlankTop - startToFadeIn;
   const futureBlankFirst = futureBlankTop + futureBlankSpace;
+  const futureBlankBottom = futureBlankTop + $('#futureBlank').height();
+  // 淡入錨點
+  const futureBlankBlankMinusFirst = futureBlankTop - startToFadeIn;
   /* #endregion */
 
   /* #region #numbers */
@@ -76,7 +79,8 @@ $(document).ready(function () {
     height: `${numbersPos + $('#numbers').height() + numbersSlider}px`,
   });
   // 切4等份(每等份包含位移與顯示)
-  const numbersBlankTop = $('#numbersBlank').offset().top;
+  const numbersBlankTop =
+    $('#numbersBlank').offset().top + $('#main').scrollTop();
   const numbersBlankSpace = numbersSlider / 4;
   const numbersBlankSpaceHalf = numbersSlider / 8;
   const numbersBlankFirst = numbersBlankTop + numbersBlankSpace;
@@ -85,6 +89,8 @@ $(document).ready(function () {
   const numbersBlankTAnd1 = numbersBlankTop + numbersBlankSpaceHalf;
   const numbersBlank1And2 = numbersBlankFirst + numbersBlankSpaceHalf;
   const numbersBlank2And3 = numbersBlankSecond + numbersBlankSpaceHalf;
+  // 淡入錨點
+  const numbersBlankBlankMinusFirst = numbersBlankTop - startToFadeIn;
   /* #endregion */
 
   /* #region #expert */
@@ -100,7 +106,9 @@ $(document).ready(function () {
   });
   // 切4等份(每等份包含位移與顯示)
   const expertBlankTop =
-    $('#expertBlank').offset().top + Math.abs(expertPos - expertPt);
+    $('#expertBlank').offset().top +
+    $('#main').scrollTop() +
+    Math.abs(expertPos - expertPt);
   const expertBlankSpace = expertSlider / 5;
   const expertBlankSpaceHalf = expertSlider / 10;
   const expertBlankFirst = expertBlankTop + expertBlankSpace;
@@ -113,6 +121,8 @@ $(document).ready(function () {
   const expertBlank2And3 = expertBlankSecond + expertBlankSpaceHalf;
   const expertBlank3And4 = expertBlankThird + expertBlankSpaceHalf;
   const expertBlank4And5 = expertBlankForth + expertBlankSpaceHalf;
+  // 淡入錨點
+  const expertBlankBlankMinusFirst = expertBlankTop - startToFadeIn;
   /* #endregion */
 
   /* #region #mistake */
@@ -127,7 +137,8 @@ $(document).ready(function () {
     }px`,
   });
   // 切4等份(每等份包含位移與顯示)
-  const mistakeBlankTop = $('#mistakeBlank').offset().top;
+  const mistakeBlankTop =
+    $('#mistakeBlank').offset().top + $('#main').scrollTop();
   const mistakeBlankSpace = mistakeSlider / 4;
   const mistakeBlankSpaceHalf = mistakeSlider / 8;
   const mistakeBlankFirst = mistakeBlankTop + mistakeBlankSpace;
@@ -138,6 +149,29 @@ $(document).ready(function () {
   const mistakeBlank2And3 = mistakeBlankSecond + mistakeBlankSpaceHalf;
   // pin偏移值(用最大的)
   const pinTrans = winWidth - $('#pinBlue').offset().left;
+  // 淡入錨點
+  const mistakeBlankMinusFirst = mistakeBlankTop - startToFadeIn;
+  /* #endregion */
+
+  /* #region #islandQuestion */
+  const islandQuestionBlankTop =
+    $('#islandQuestion').offset().top + $('#main').scrollTop();
+  // 淡入錨點
+  const islandQuestionBlankMinusFirst = islandQuestionBlankTop - startToFadeIn;
+  /* #endregion */
+
+  /* #region #islandCard1 */
+  const islandCard1BlankTop =
+    $('#islandCard1').offset().top + $('#main').scrollTop();
+  // 淡入錨點
+  const islandCard1BlankMinusFirst = islandCard1BlankTop - startToFadeIn;
+  /* #endregion */
+
+  /* #region #islandCard1 */
+  const islandCard2BlankTop =
+    $('#islandCard2').offset().top + $('#main').scrollTop();
+  // 淡入錨點
+  const islandCard2BlankMinusFirst = islandCard2BlankTop - startToFadeIn;
   /* #endregion */
 
   /* #region #policy */
@@ -156,19 +190,54 @@ $(document).ready(function () {
     }px`,
   });
   // 切4等份(每等份包含位移與顯示)
-  const policyBlankTop = $('#policyBlank').offset().top;
+  const policyBlankTop =
+    $('#policyBlank').offset().top + $('#main').scrollTop();
   const policyBlankSpace = policySlider / 3;
   const policyBlankSpaceHalf = policySlider / 6;
   const policyBlankFirst = policyBlankTop + policyBlankSpace;
   const policyBlankSecond = policyBlankFirst + policyBlankSpace;
   const policyBlankTAnd1 = policyBlankTop + policyBlankSpaceHalf;
   const policyBlank1And2 = policyBlankFirst + policyBlankSpaceHalf;
+  // 淡入錨點
+  const policyBlankMinusFirst = policyBlankTop - startToFadeIn;
+  /* #endregion */
+
+  /* #region #brownTitle */
+  const brownTitleBlankTop =
+    $('#brownTitle').offset().top + $('#main').scrollTop();
+  // 淡入錨點
+  const brownTitleBlankMinusFirst = brownTitleBlankTop - startToFadeIn;
+  /* #endregion */
+
+  /* #region #petition */
+  const petitionBlankTop = $('#petition').offset().top + $('#main').scrollTop();
+  // 淡入錨點
+  const petitionBlankMinusFirst = petitionBlankTop - startToFadeIn;
+  /* #endregion */
+
+  /* #region #brownReport */
+  const brownReportBlankTop =
+    $('#brownReport').offset().top + $('#main').scrollTop();
+  // 淡入錨點
+  const brownReportBlankMinusFirst = brownReportBlankTop - startToFadeIn;
   /* #endregion */
 
   /* #region scroll event */
   $('#main').on('scroll', function () {
     // scrollbar位置
     const mainScrollTop = $(this).scrollTop();
+
+    // 簡單淡入函式
+    const simpleFadeIn = (target, AnchorOfStart, AnchorOfStop) => {
+      if (mainScrollTop < AnchorOfStart) {
+        $(target).css({ opacity: '0' });
+      } else if (mainScrollTop < AnchorOfStop) {
+        const ratio = (mainScrollTop - AnchorOfStart) / fadeInDistance;
+        $(target).css({ opacity: ratio });
+      } else if (mainScrollTop > AnchorOfStop) {
+        $(target).css({ opacity: '1' });
+      }
+    };
 
     /* #region #kv */
     if (mainScrollTop == 0) {
@@ -180,7 +249,7 @@ $(document).ready(function () {
     /* #endregion */
 
     /* #region #kv2 */
-    if (mainScrollTop < kv2BlankMinusFirst) {
+    if (mainScrollTop < kv2BlankBlankMinusFirst) {
       $('#kv2First').css({ opacity: '0' });
       $('#kv2Second').css({ opacity: '0' });
     } else if (mainScrollTop > kv2BlankFirst) {
@@ -190,50 +259,60 @@ $(document).ready(function () {
       const ratio = (mainScrollTop - kv2BlankTop) / kv2BlankSpace;
       $('#kv2First').css({ opacity: '1' });
       $('#kv2Second').css({ opacity: ratio });
-    } else if (mainScrollTop > kv2BlankMinusFirst) {
-      const ratio = (mainScrollTop - kv2BlankMinusFirst) / kv2BlankSpace;
+    } else if (mainScrollTop > kv2BlankBlankMinusFirst) {
+      const ratio = (mainScrollTop - kv2BlankBlankMinusFirst) / kv2BlankSpace;
       $('#kv2First').css({ opacity: ratio });
       $('#kv2Second').css({ opacity: '0' });
     }
     /* #endregion */
 
     /* #region #threeArrow */
-    if (mainScrollTop < threeArrowMinusFirst) {
+    if (mainScrollTop < threeArrowBlankMinusFirst) {
       $('#threeArrow').css({ opacity: '0' });
       $('#bubble3').css({ transform: 'translateY(0px)' });
-    } else if (mainScrollTop > threeArrowMinusFirst) {
+    } else if (mainScrollTop > threeArrowBlankMinusFirst) {
       const fadeInRatio =
-        (mainScrollTop - threeArrowMinusFirst) / fadeInDistance;
+        (mainScrollTop - threeArrowBlankMinusFirst) / fadeInDistance;
       const bubbleRatio =
-        (mainScrollTop - threeArrowMinusFirst) / threeArrowTotal;
+        (mainScrollTop - threeArrowBlankMinusFirst) / threeArrowTotal;
       $('#threeArrow').css({ opacity: fadeInRatio });
       $('#bubble3').css({ transform: `translateY(-${bubbleRatio * 50}%)` });
     }
     /* #endregion */
 
     /* #region #future */
-    if (mainScrollTop < futureBlankMinusFirst) {
+    if (mainScrollTop < futureBlankBlankMinusFirst) {
       $('#futureFirst').css({ opacity: '0' });
       $('#futureSecond').css({ opacity: '0' });
     } else if (mainScrollTop > futureBlankFirst) {
+      const ratio =
+        (mainScrollTop - futureBlankFirst) /
+        (futureBlankBottom - futureBlankFirst);
       $('#futureFirst').css({ opacity: '1' });
       $('#futureSecond').css({ opacity: '1' });
+      $('#bubble4').css({ transform: `translateY(-${ratio * 50}%)` });
     } else if (mainScrollTop > futureBlankTop) {
       const ratio = (mainScrollTop - futureBlankTop) / futureBlankSpace;
       $('#futureFirst').css({ opacity: '1' });
       $('#futureSecond').css({ opacity: ratio });
-    } else if (mainScrollTop > futureBlankMinusFirst) {
-      const ratio = (mainScrollTop - futureBlankMinusFirst) / futureBlankSpace;
+    } else if (mainScrollTop > futureBlankBlankMinusFirst) {
+      const ratio =
+        (mainScrollTop - futureBlankBlankMinusFirst) / futureBlankSpace;
       $('#futureFirst').css({ opacity: ratio });
       $('#futureSecond').css({ opacity: '0' });
+      $('#bubble4').css({ transform: 'translateY(0px)' });
     }
     /* #endregion */
 
     /* #region #numbers */
-    if (mainScrollTop < numbersBlankTop) {
+    if (mainScrollTop < numbersBlankBlankMinusFirst) {
       $('#numbers').css({ transform: 'translateX(0)' });
-      $('#numbersFirst').css({ opacity: '1' });
+      $('#numbersFirst').css({ opacity: '0' });
       $('#numbersSecond,#numbersThird,#numbersForth').css({ opacity: '0' });
+    } else if (mainScrollTop < numbersBlankTop) {
+      const ratio =
+        (mainScrollTop - numbersBlankBlankMinusFirst) / fadeInDistance;
+      $('#numbersFirst').css({ opacity: ratio });
     } else if (mainScrollTop > numbersBlankThird) {
       $('#numbers').css({ transform: 'translateX(-300%)' });
       $('#numbersForth').css({ opacity: '1' });
@@ -272,12 +351,16 @@ $(document).ready(function () {
     /* #endregion */
 
     /* #region #expert */
-    if (mainScrollTop < expertBlankTop) {
+    if (mainScrollTop < expertBlankBlankMinusFirst) {
       $('#expert').css({ transform: 'translateX(0)' });
-      $('#expertFirst').css({ opacity: '1' });
+      $('#crisisInner,#expertFirst').css({ opacity: '0' });
       $('#expertSecond,#expertThird,#expertForth,#expertFifth').css({
         opacity: '0',
       });
+    } else if (mainScrollTop < expertBlankTop) {
+      const ratio =
+        (mainScrollTop - expertBlankBlankMinusFirst) / fadeInDistance;
+      $('#crisisInner,#expertFirst').css({ opacity: ratio });
     } else if (mainScrollTop > expertBlankFifth) {
       $('#expert').css({ transform: 'translateX(-500%)' });
       $('#expertSixth').css({ opacity: '1' });
@@ -358,7 +441,7 @@ $(document).ready(function () {
       });
     } else if (mainScrollTop > expertBlankTop) {
       $('#expert').css({ transform: `translateX(0)` });
-      $('#expertFirst').css({ opacity: '1' });
+      $('#crisisInner,#expertFirst').css({ opacity: '1' });
       $(
         '#expertSecond,#expertThird,#expertForth,#expertFifth,#expertSixth'
       ).css({
@@ -368,14 +451,18 @@ $(document).ready(function () {
     /* #endregion */
 
     /* #region #mistake */
-    if (mainScrollTop < mistakeBlankTop) {
+    if (mainScrollTop < mistakeBlankMinusFirst) {
       $('#mistake').css({ transform: 'translateX(0)' });
-      $('#mistakeFirst').css({ opacity: '1' });
+      $('#mistakeMap,#mistakeFirst').css({ opacity: '0' });
       $('#mistakeSecond,#mistakeThird,#mistakeForth').css({ opacity: '0' });
       // pin
       $('#pinGreen,#pinBlue,#pinPurple').css({
         transform: `translate(${pinTrans}px,-${pinTrans}px)`,
       });
+    }
+    if (mainScrollTop < mistakeBlankTop) {
+      const ratio = (mainScrollTop - mistakeBlankMinusFirst) / fadeInDistance;
+      $('#mistakeMap,#mistakeFirst').css({ opacity: ratio });
     } else if (mainScrollTop > mistakeBlankThird) {
       $('#mistake').css({ transform: 'translateX(-300%)' });
       $('#mistakeForth').css({ opacity: '1' });
@@ -459,7 +546,7 @@ $(document).ready(function () {
       });
     } else if (mainScrollTop > mistakeBlankTop) {
       $('#mistake').css({ transform: `translateX(0)` });
-      $('#mistakeFirst').css({ opacity: '1' });
+      $('#mistakeMap,#mistakeFirst').css({ opacity: '1' });
       $('#mistakeSecond,#mistakeThird,#mistakeForth').css({ opacity: '0' });
       // pin
       $('#pinGreen,#pinBlue,#pinPurple').css({
@@ -468,13 +555,40 @@ $(document).ready(function () {
     }
     /* #endregion */
 
+    /* #region #islandQuestion */
+    simpleFadeIn(
+      '#islandQuestion',
+      islandQuestionBlankMinusFirst,
+      islandQuestionBlankTop
+    );
+    /* #endregion */
+
+    /* #region #islandCard1 */
+    simpleFadeIn(
+      '#islandCard1',
+      islandCard1BlankMinusFirst,
+      islandCard1BlankTop
+    );
+    /* #endregion */
+
+    /* #region #islandCard2 */
+    simpleFadeIn(
+      '#islandCard2',
+      islandCard2BlankMinusFirst,
+      islandCard2BlankTop
+    );
+    /* #endregion */
+
     /* #region #policy */
-    if (mainScrollTop < policyBlankTop) {
+    if (mainScrollTop < policyBlankMinusFirst) {
       $('#policy').css({ transform: 'translateX(0)' });
-      $('#policyFirst').css({ opacity: '1' });
+      $('#policyTitle,#policyHighlight,#policyFirst').css({ opacity: '0' });
       $('#policySecond').css({
         opacity: '0',
       });
+    } else if (mainScrollTop < policyBlankTop) {
+      const ratio = (mainScrollTop - policyBlankMinusFirst) / fadeInDistance;
+      $('#policyTitle,#policyHighlight,#policyFirst').css({ opacity: ratio });
     } else if (mainScrollTop > policyBlankSecond) {
       $('#policy').css({ transform: 'translateX(-200%)' });
       $('#policyThird').css({ opacity: '1' });
@@ -501,11 +615,27 @@ $(document).ready(function () {
       $('#policyThird').css({ opacity: '0' });
     } else if (mainScrollTop > policyBlankTop) {
       $('#policy').css({ transform: `translateX(0)` });
-      $('#policyFirst').css({ opacity: '1' });
+      $('#policyTitle,#policyHighlight,#policyFirst').css({ opacity: '1' });
       $('#policySecond,#policyThird').css({
         opacity: '0',
       });
     }
+    /* #endregion */
+
+    /* #region #brownTitle */
+    simpleFadeIn('#brownTitle', brownTitleBlankMinusFirst, brownTitleBlankTop);
+    /* #endregion */
+
+    /* #region #petition */
+    simpleFadeIn('#petition', petitionBlankMinusFirst, petitionBlankTop);
+    /* #endregion */
+
+    /* #region #brownReport*/
+    simpleFadeIn(
+      '#brownReport',
+      brownReportBlankMinusFirst,
+      brownReportBlankTop
+    );
     /* #endregion */
   });
   /* #endregion */
@@ -533,43 +663,32 @@ $(document).ready(function () {
   /* #region kvCTA */
   $('.kv-sub__cta-btn').on('click', function (e) {
     e.preventDefault();
-    const goto = $($(this).attr('href')).offset().top;
-    $('html, body').animate({ scrollTop: goto }, 500);
+    const goto = $($(this).attr('href')).offset().top + $('#main').scrollTop();
+    $('#main').animate({ scrollTop: goto }, 500);
   });
   /* #endregion */
 
-  function submitSign() {
-    let formData = new FormData($('#signupForm')[0]);
-    let formDataJson = JSON.stringify($('#signupForm').serializeObject());
-    $('#donationModule [data-gpea-module="gpea-donation-module"]').attr(
-      'data-gpea-formdata',
-      formDataJson
-    );
-    $('#signupForm').hide();
-    $('#donationModule').fadeIn(function () {
-      if (window.__greenpeace__) {
-        window.__greenpeace__.renderDonationModule();
-      }
-    });
-    console.log(formDataJson);
-  }
-
   // show asiapay result
   if (window.location.href.includes('AsiaPayResult')) {
-    $('html, body').animate({ scrollTop: $('#petition').offset().top }, 300);
+    $('#main').animate(
+      { scrollTop: $('#petition').offset().top + $('#main').scrollTop() },
+      300
+    );
   }
 
-  // switch donation / signup
-  if (window.location.href.includes('AsiaPayResult')) {
-    $('#signupForm').hide();
-    $('#donationModule').show();
-  } else {
-    $('#signupForm').show();
-    $('#donationModule').hide();
+  /* #region generate birthYear options */
+  let optionYear = [];
+  const minYear = 18;
+  const maxYear = 110;
+  let nowYear = new Date().getFullYear();
+  let targetYear = nowYear - maxYear;
+  for (var i = nowYear - minYear; i >= targetYear; i--) {
+    optionYear.unshift(i.toString());
   }
-
-  $('#SubmitButton').on('click', function (e) {
-    e.preventDefault();
-    submitSign();
-  });
+  for (var y = 0; y < optionYear.length; y++) {
+    $('[name="Birthdate"]').append(
+      `<option value="${optionYear[y]}-01-01">${optionYear[y]}</option>`
+    );
+  }
+  /* #endregion */
 });

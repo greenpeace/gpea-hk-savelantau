@@ -60,7 +60,7 @@ block yield
         #futureBlank
           .intro__but#future
             .future__content
-              .bubble.bubble--4
+              .bubble.bubble--4#bubble4
               p <strong id="futureFirst">留下來的人，擔心沒有同伴，<br/>擔心只有自己在堅持。</strong><br><br><span id="futureSecond">但香港人，<br/>真的會置香港前途不顧嗎？</span>
         #numbersBlank
           .numbers#numbers
@@ -118,7 +118,7 @@ block yield
       .section.crisis
         #expertBlank
           .expert__inner#expertInner
-            .crisis__inner 
+            .crisis__inner#crisisInner
               //- img.crisis__spot.crisis__spot--top(src=require("../images/crisis-spot-1-m.svg"))
               img.crisis__texture.crisis__texture--top(src=require("../images/crisis-texture-m.svg"))
               img.crisis__texture.crisis__texture--bottom(src=require("../images/crisis-texture-m.svg"))
@@ -193,7 +193,7 @@ block yield
             .island__mask
               img.island__shape(src=require("../images/island-shape-m.svg"))
             .mistake__inner#mistakeInner 
-              .mistake__map 
+              .mistake__map#mistakeMap
                 img.map__pic(src=require("../images/map-1-m.png"))
                 img.map__pin.map__pin--green#pinGreen(src=require("../images/pin-green-m.png"))
                 img.map__pin.map__pin--blue#pinBlue(src=require("../images/pin-blue-m.png"))
@@ -229,7 +229,7 @@ block yield
                     p.mistake__text.mistake__text--example 項目中 17 個人工島由私人發展商填海，完成後本由公營部門發展部分土地。然而，項目開展後因資金缺口愈來愈大，需要出售以回本的填海面積亦隨之增加，令計劃規模一發不可收拾，更因填海影響環境及漁業的疑慮，13 個未動工的人工島在省政府換屆後被叫停。
                     .mistake__pic
                       img.pic__body(src=require("../images/mistake-3-m.png") alt="印尼雅加達 NCICD 公私合營陷擴建「無底洞」")
-        .island__inner.island__inner--question
+        .island__inner.island__inner--question#islandQuestion
           .island__block
             h4.island__title.island__title--with-map 香港寸金尺土，#[br]有人或會質疑：
             img.map__pic(src=require("../images/map-2-m.png"))
@@ -240,12 +240,12 @@ block yield
             h5.island__subtitle 發展快熟棕地 告別劏房問題
             p.island__text 綠色和平一直提倡獲市民廣泛支持的優先規劃#[br]棕地方案，我們兩年間發佈 5 份有關棕地的紮#[br]實研究，其中棕地發展潛力的研究發現，北部#[br]都會區內共有 433 公頃「快熟棕地」，若取其#[br]一半作中或低密度發展，估計大約可建約 #[br]108,250 伙，單位數目相等於逾 14 條彩虹邨。#[br]此等「快熟棕地」當中更有 100 公頃屬閒置棕#[br]地，部分長達 14 年沒任何作業。
         .island__inner.island__inner--card-type 
-          .island__card
+          .island__card#islandCard1
             .card__pic
               img.pic__body(src=require("../images/island-card-1-m.png") alt="政府縱容棕地擴張 破壞生態敏感地")
             h4.card__title 政府縱容棕地擴張#[br]破壞生態敏感地
             p.card__text 綠色和平研究發現，北部都會區範圍於 2022 年新擴張棕地面積接近 2 個維園的大小，其中位於海岸保育區、濕地保育區或緩衝區等具生態價值地區的棕地，總面積進一步累計至 167 公頃，相等於近 9 個維園。
-          .island__card
+          .island__card#islandCard2
             .card__pic
               img.pic__body.pic__body--rounded(src=require("../images/island-card-2-m.png") alt="棕地違規作業延綿不絕 浪費大量土地資源")
             h4.card__title.card__title--heavy #[span.card__title--sm 棕地違規作業延綿不絕]#[br]浪費大量土地資源
@@ -260,8 +260,8 @@ block yield
                 .policy__inner#policyInner 
                   .last-part__pic
                     img.pic__body(src=require("../images/brown-land-1-m.png"))
-                  .brown-land__title 近20萬市民支持#[br]優先規劃棕地
-                  .brown-land__highlight
+                  .brown-land__title#policyTitle 近20萬市民支持#[br]優先規劃棕地
+                  .brown-land__highlight#policyHighlight
                     .brown-land__subtitle 當政府視北部都會區內的新界土地為出路，#[br]絕對不能忽視棕地問題。
                   .policy#policy
                     .policy__block#policyFirst
@@ -282,7 +282,7 @@ block yield
                         img.policy__pic(src=require("../images/policy-3-m.png") alt="為全港棕地設發展路線圖及KPI")
                         .policy__text 北部都會區內共有 433 公頃「快熟棕地」，政府應訂立發展路線圖，解決劏房問題。
 
-            .brown-land__block
+            .brown-land__block#brownTitle
               .brown-land__pic
                 .brown-land__title.brown-land__title--bigger.brown-land__title--float 妥善規劃棕地#[br]毋須明日大嶼
                 img.pic__body(src=require("../images/brown-land-2-m.png") alt="妥善規劃棕地 毋須明日大嶼")
@@ -297,25 +297,34 @@ block yield
                 |<div data-gpea-module="gpea-donation-module" data-gpea-market="HK" data-gpea-language="zh_HK" data-gpea-env="test" data-gpea-campaign="elm" data-gpea-formdata="{&quot;FirstName&quot;:&quot;試君&quot;,&quot;LastName&quot;:&quot;TEST&quot;,&quot;Email&quot;:&quot;test@greenpeace.org&quot;,&quot;MobilePhone&quot;:&quot;0912345678&quot;,&quot;MobileCountryCode&quot;:&quot;886&quot;,&quot;Birthdate&quot;:&quot;1917-01-01&quot;}"></div>
 
               form.petition__form#signupForm
+                #loading
+                  .loader__block
+                    span.loader
                 h4.form__title 促請撤回明日大嶼填海計劃，優先發展棕地
                 h5.form__subtitle 我願意聯署加入守護大嶼行列！
                 .form__inner 
-                  input.form__input.form__input--half(type="text" placeholder="姓氏" required)
-                  input.form__input.form__input--half(type="text" placeholder="名字" required)
-                  input.form__input(type="email" placeholder="電郵地址" required)
-                  select.form__input.form__input--phone-region(required)
-                    option(selected) +852
-                  input.form__input.form__input--phone-number(type="tel" placeholder="手機號碼" required)
-                  select.form__input(required)
-                    option(value="" selected disabled) 出生年份
-                    option 出生年份2
-                  .form__checkbox.form__input--check
+                  .form__item.form__item--half
+                    input.form__input#FirstName(type="text" name="FirstName" placeholder="姓氏" required)
+                  .form__item.form__item--half
+                    input.form__input#LastName(type="text" name="LastName" placeholder="名字" required)
+                  .form__item
+                    input.form__input.email#Email(type="email" name="Email" placeholder="電郵地址" required)
+                  .form__item.form__item--phone-region
+                    select.form__input.form__input--select#phoneRegion(name="mobileCountryCode" required)
+                      option(selected) +852
+                      option +853
+                  .form__item.form__item--phone-number 
+                    input.form__input.hk-phone#MobilePhone(type="tel" placeholder="手機號碼" name="MobilePhone" required)
+                  .form__item
+                    select.form__input.form__input--select#Birthdate(name="Birthdate" required)
+                      option(value="" selected disabled) 出生年份
+                  .form__checkbox.form__item--check
                     label.checkbox__label 我願意收到綠色和平發送的通訊，讓我能掌握環保工作的最新脈動！綠色和平尊重並保障您的個人資料，您隨時可取消訂閱，請參考私隱政策。
-                    input.checkbox(type="checkbox" checked)
-                  a.form__button.form__input--button(href="#" title="立即連署")
+                    input.checkbox#Opt(type="checkbox" name="Opt" checked)
+                  a.form__button.form__item--button#SubmitButton(href="#" title="立即連署")
                     img(src=require("../images/submit-btn-m.svg") alt="立即連署")
 
-            .brown-land__report
+            .brown-land__report#brownReport
               - 
                 var pdfAry = [
                   "https://e.issuu.com/embed.html?d=_3457e70f4d0b51&pageLayout=singlePage&u=greenpeace_eastasia",
