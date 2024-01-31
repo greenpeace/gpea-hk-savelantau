@@ -99,7 +99,7 @@ $(document).ready(function () {
   const expertPt = parseInt($('#expertInner').css('padding-top'));
   $('#expertInner').css({ top: `${expertPos - expertPt}px` });
   // 橫向進場距離計算
-  const expertSlider = 4.5 * sliderDistance;
+  const expertSlider = 5.5 * sliderDistance;
   // Blank總高度
   $('#expertBlank').css({
     height: `${expertPos + $('#expert').height() + expertSlider}px`,
@@ -109,8 +109,8 @@ $(document).ready(function () {
     $('#expertBlank').offset().top +
     $('#main').scrollTop() +
     Math.abs(expertPos - expertPt);
-  const expertBlankSpace = expertSlider / 5;
-  const expertBlankSpaceHalf = expertSlider / 10;
+  const expertBlankSpace = expertSlider / 6;
+  const expertBlankSpaceHalf = expertSlider / 12;
   const expertBlankFirst = expertBlankTop + expertBlankSpace;
   const expertBlankSecond = expertBlankFirst + expertBlankSpace;
   const expertBlankThird = expertBlankSecond + expertBlankSpace;

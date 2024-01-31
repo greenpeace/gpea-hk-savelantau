@@ -184,7 +184,7 @@ block yield
                       p.expert__job 天文台前台長
                   .expert__speak
                     .expert__title 氣候變化海平面上升 填海自製風險
-                    .expert__text 香港對我好好，我唔想香港未來#[br]會嘥冤枉錢，同埋製造災難畀下#[br]一代。#[strong 水浸眼眉]，點解仲要硬#[br]推明日大嶼？
+                    .expert__text 香港對我好好，我唔想香港未來會嘥冤枉#[br]錢，同埋製造災難畀下一代。#[strong 水浸眼眉]#[br]，點解仲要硬推明日大嶼？
 
       .section.island
         .island__inner
@@ -356,6 +356,23 @@ block yield
                         a.report__link(href=(pdfAry[i]) title=(`《${pdfNameAry[i]}》`))
                           img.report__cover(src=require("../images/cover-0" + (i+1) + ".png") alt=(`《${pdfNameAry[i]}》 報告封面`)) 
                 
+        section.footer 
+          .footer__upper 
+            img.footer__logo(src=require("../images/footer-logo-m.png") alt="GreenPeace Logo")
+            h3.footer__subtitle 追蹤我們
+            .footer__media
+              a.media__link(href="https://www.facebook.com/greenpeacehk/" title="GreenPeace Facebook" target="_blank")
+                img(src=require("../images/facebook-m.svg") alt="Facebook")
+              a.media__link(href="https://www.instagram.com/greenpeace_hk" title="GreenPeace Instagram" target="_blank")
+                img(src=require("../images/instagram-m.svg") alt="Instagram")
+              a.media__link(href="https://www.youtube.com/@Greenpeacehkoffice" title="GreenPeace Youtube" target="_blank")
+                img(src=require("../images/youtube-m.svg") alt="Youtube")
+              a.media__link(href="https://www.greenpeace.org/hongkong/" title="GreenPeace Website" target="_blank")
+                img(src=require("../images/website-m.svg") alt="Website")
+          .footer__lower
+            a.footer__privacy.lower__item(href="https://www.greenpeace.org/hongkong/policies/privacy-and-cookies/" title="GreenPeace 私隱政策與個人資料收集聲明" target="_blank")
+              p 私隱政策與個人資料收集聲明
+            p.lower__item © Greenpeace 2024
 
 
 
