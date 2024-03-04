@@ -1,4 +1,5 @@
 import { ParallaxController } from 'parallax-controller';
+import AnimateSprite from '@its2easy/animate-sprite';
 import $ from 'expose-loader?exposes=$,jQuery!jquery';
 import './form.js';
 
@@ -414,6 +415,17 @@ function reinitScene() {
     },
   });
 
+  
+    controller.createElement({
+      el: $('.anibox')[0],
+      props: {
+        translateY: ['0px', `${$(window).height()*3}px`],
+        startScroll: $('.intro__ani').offset().top + $('.anibox').height()*0.25 - $(window).height() * 0.5,
+        endScroll: ($('.intro__ani').offset().top + $('.anibox').height()*0.25 - $(window).height() * 0.5) + $(window).height() * 3
+      },
+    });
+  
+
   // open/close report pdf popup
   $('.report__link').on('click', function (e) {
     e.preventDefault();
@@ -474,3 +486,32 @@ for (var y = 0; y < optionYear.length; y++) {
     `<option value="${optionYear[y]}-01-01">${optionYear[y]}</option>`
   );
 }
+
+// $('.anibox').height($('.anibox').width() * (9/16));
+
+let sprite = new AnimateSprite($('.anibox')[0],{
+  width: $('.anibox').width(), /* required */
+  height: $('.anibox').height(), /* required */
+  frames: 120, /* required */
+  cols: 11,
+  fps: 24,
+  loop: true,
+  draggable: false
+})
+var frameCount = 120;
+const html = document.documentElement;
+window.addEventListener('scroll', () => {  
+  
+  if(html.scrollTop <= ($('.intro__ani').offset().top + $('.anibox').height()*0.25 - $(window).height()*0.5)) return;
+  
+  const scrollTop = html.scrollTop - ($('.intro__ani').offset().top + $('.anibox').height()*0.25 - $(window).height()*0.5);
+  const maxScrollTop = $(window).height()*3;
+  const scrollFraction = scrollTop / maxScrollTop;
+  console.log(scrollTop)
+  const frameIndex = Math.min(
+    frameCount - 1,
+    Math.floor(scrollFraction * frameCount)
+  );
+  console.log(frameIndex,scrollFraction)
+  sprite.setFrame(frameIndex)
+});

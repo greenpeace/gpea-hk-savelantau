@@ -97,7 +97,7 @@ let config = {
         exclude: [
           //不經過 loader 的目錄
           path.resolve(__dirname, 'node_modules'),
-          path.resolve(__dirname, 'static'),
+          // path.resolve(__dirname, 'static'),
         ],
       },
     ],
