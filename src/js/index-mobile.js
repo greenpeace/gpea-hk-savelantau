@@ -3,6 +3,20 @@ import $ from 'expose-loader?exposes=$,jQuery!jquery';
 import './form.js';
 
 $(document).ready(function () {
+  // setting animation control
+  let sprite = new AnimateSprite($('.anibox')[0],{
+    width: $('.anibox').width(), /* required */
+    height: $('.anibox').height(), /* required */
+    frames: 60, /* required */
+    cols: 5,
+    fps: 10,
+    loop: true,
+    draggable: false
+  })
+  var frameCount = 60;
+  const html = document.documentElement;
+
+
   // 螢幕（不包含上下欄）
   const { visualViewport } = window;
   const visualHeight = visualViewport.height;
@@ -92,6 +106,9 @@ $(document).ready(function () {
   // 淡入錨點
   const numbersBlankBlankMinusFirst = numbersBlankTop - startToFadeIn;
   /* #endregion */
+
+  // anibox start
+  const aniStart = $('#ani').offset().top + $('#main').scrollTop();
 
   /* #region #expert */
   // 置中顯示
@@ -349,6 +366,24 @@ $(document).ready(function () {
       $('#numbersSecond,#numbersThird,#numbersForth').css({ opacity: '0' });
     }
     /* #endregion */
+    console.log(mainScrollTop, aniStart)
+    /* ＃ani start */
+    const aniBlockLength = $('#ani').height();
+    if (mainScrollTop >= aniStart && mainScrollTop <= aniStart + $('#ani').height()){
+
+      const scrollTop = mainScrollTop - aniStart;
+      const maxScrollTop = aniBlockLength;
+      const scrollFraction = scrollTop / maxScrollTop;
+      // console.log(mainScrollTop,$('#ani').offset().top)
+      const frameIndex = Math.min(
+        frameCount - 1,
+        Math.floor(scrollFraction * frameCount)
+      );
+      console.log(frameIndex,scrollFraction)
+      sprite.setFrame(frameIndex)
+    }
+
+    /* #ani end */
 
     /* #region #expert */
     if (mainScrollTop < expertBlankBlankMinusFirst) {
@@ -641,6 +676,11 @@ $(document).ready(function () {
   /* #endregion */
 
   /* #region popup */
+  function popup(id){
+    $('.popup__body').hide();
+    $('.popup #'+id).show();
+    $('.popup').fadeIn();
+  }
   $('.report__link').on('click', function (e) {
     e.preventDefault();
     const pdfUrl = $(this).attr('href');
@@ -650,12 +690,19 @@ $(document).ready(function () {
       'title',
       `《${pdfName}》 Greenpeace 綠色和平 ｜香港辦公室`
     );
-    $('.popup').fadeIn();
+    popup('pdfBox');
   });
   $('.popup__cover, .popup__close').on('click', function (e) {
     e.preventDefault();
     $('.popup').fadeOut(function () {
       $('.popup iframe').attr('src', '');
+    });
+  });
+  $('.popup__link').on('click', function(e){
+    e.preventDefault();
+    const goto = $($(this).attr('href')).offset().top + $('#main').scrollTop() - 60;
+    $('.popup').fadeOut(function(){
+      $('#main').animate({ scrollTop: goto }, 500);
     });
   });
   /* #endregion */

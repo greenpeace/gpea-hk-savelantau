@@ -31,11 +31,11 @@ function reinitScene() {
   controller.createElement({
     el: document.querySelector('.kv-sub__content'),
     props: {
-      translateY: [20, 0],
-      opacity: [0, 1],
+      translateY: [50, 0],
+      opacity: [0, 1, "easeIn"],
       // targetElement: $('#kv')[0]
       startScroll: 0,
-      endScroll: $('#kv2').offset().top - $(window).height() * 0.3,
+      endScroll: $('#kv2').offset().top,
     },
   });
 
@@ -51,7 +51,6 @@ function reinitScene() {
       speed: 20,
     },
   });
-
   controller.createElement({
     el: $('.intro__content-block')[0],
     props: {
@@ -427,6 +426,11 @@ function reinitScene() {
   
 
   // open/close report pdf popup
+  function popup(id){
+    $('.popup__body').hide();
+    $('.popup #'+id).show();
+    $('.popup').fadeIn();
+  }
   $('.report__link').on('click', function (e) {
     e.preventDefault();
     const pdfUrl = $(this).attr('href');
@@ -436,7 +440,7 @@ function reinitScene() {
       'title',
       `《${pdfName}》 Greenpeace 綠色和平 ｜香港辦公室`
     );
-    $('.popup').fadeIn();
+    popup('pdfBox');
   });
 
   $('.popup__cover, .popup__close').on('click', function (e) {
@@ -445,10 +449,16 @@ function reinitScene() {
       $('.popup iframe').attr('src', '');
     });
   });
+
+  
 }
 
 $(window).on('resize', function () {
   reinitScene();
+});
+
+$(window).on('beforeunload', function() {
+  $(window).scrollTop(0);
 });
 
 $(document).ready(function () {
@@ -458,6 +468,14 @@ $(document).ready(function () {
     e.preventDefault();
     const goto = $($(this).attr('href')).offset().top - 80;
     $('html, body').animate({ scrollTop: goto }, 500);
+  });
+  $('.popup__link').on('click', function(e){
+    e.preventDefault();
+    const goto = $($(this).attr('href')).offset().top - 80;
+    
+    $('.popup').fadeOut(function(){
+      $('html, body').animate({ scrollTop: goto }, 500);
+    });
   });
 });
 
@@ -492,13 +510,13 @@ for (var y = 0; y < optionYear.length; y++) {
 let sprite = new AnimateSprite($('.anibox')[0],{
   width: $('.anibox').width(), /* required */
   height: $('.anibox').height(), /* required */
-  frames: 120, /* required */
-  cols: 11,
-  fps: 24,
+  frames: 60, /* required */
+  cols: 5,
+  fps: 10,
   loop: true,
   draggable: false
 })
-var frameCount = 120;
+var frameCount = 60;
 const html = document.documentElement;
 window.addEventListener('scroll', () => {  
   

@@ -5,7 +5,7 @@ html
     meta(charset="utf-8")
     meta(name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no")
     meta(name="format-detection" content="telephone=no")
-    title 堅持發聲 本身就是意義—堅守大嶼專題網站 - Greenpeace 綠色和平 | 香港
+    title 堅守大嶼 本身就是意義—堅守大嶼專題網站 - Greenpeace 綠色和平 | 香港
     meta(property='og:title' content='堅持發聲 本身就是意義—堅守大嶼專題網站 - Greenpeace 綠色和平 | 香港')
     meta(name='description' content='無止境地摘去鮮花，種出大廈，真的能為香港帶來宜居生活嗎？自政府2018年研究在郊野公園建屋以及公佈明日大嶼計劃至今，民間反對聲音一直堅定。綠色和平亦謹守崗位，把握每個關鍵時刻，為環境發聲。')
     meta(property='og:description' content='無止境地摘去鮮花，種出大廈，真的能為香港帶來宜居生活嗎？自政府2018年研究在郊野公園建屋以及公佈明日大嶼計劃至今，民間反對聲音一直堅定。綠色和平亦謹守崗位，把握每個關鍵時刻，為環境發聲。')
@@ -16,6 +16,7 @@ html
     meta(property='og:url' content='')
     link(rel="shortcut icon" type="image/png" href="https://www.greenpeace.org/static/planet4-hongkong-stateless/2021/09/01aca3df-favicon-96x96-1.png")
     link(link rel="canonical" href="")
+    link(rel="preload" href="assets/images/sprite-sheet-60frames-1280.png" as="image")
     link(rel="preconnect" href="https://fonts.googleapis.com")
     link(rel="preconnect" href="https://fonts.gstatic.com" crossorigin)
     link(href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet")
@@ -39,7 +40,7 @@ html
           window.location.href = desktopURL;
         }
       }
-      window.onload = redirectBasedOnDevice;
+      redirectBasedOnDevice()
     script.
       //- !function(e,t,a,n,g){e[n]=e[n]||[],e[n].push({"gtm.start":(new Date).getTime(),event:"gtm.js"});var m=t.getElementsByTagName(a)[0],r=t.createElement(a);r.async=!0,r.src="      https://www.googletagmanager.com/gtm.js?id=GTM-WRM6WK6",m.parentNode.insertBefore(r,m)}(window,document,"script","dataLayer")
     script. 
@@ -50,6 +51,50 @@ html
         f.parentNode.insertBefore(j,f);
       })(window,document,'script','dataLayer',"GTM-M6LZL75");
   body#main
+    -
+      function LeadingZero(dataLength, code){
+        var str = Array(10).join('0') + code;
+        return str.slice(0 - dataLength)
+      };
+      var pdfAry = [
+        "_greenpeace_4a4e31525c0353",
+        "final_2023",
+        "_3457e70f4d0b51",
+        "_a21e21fdbf8323",
+        "_2cf6fa0d075f4e",
+        "_07fe1984dd1708",
+        "_2022_",
+        "_2d2a6327b292c7",
+        "_2018-2021_",
+        "_--_2021_",
+        "_2021",
+        "lantau_public_finance_impact_chi",
+        "________________",
+        "_eea22cb308f683",
+        "_1a6e5bc5e8250d",
+        "_7254d9f4589d48",
+        "_9ac23fcfe485e3"
+        
+      ];
+      var pdfNameAry = [
+        "力保北濕",
+        "明日大嶼民意調查2023",
+        "明日大嶼對香港的公共財政危機",
+        "明日大嶼廿質問",
+        "問題島途",
+        "快熟棕地",
+        "北能棕止？",
+        "逢島必輸",
+        "始棕要還",
+        "此亂棕起",
+        "失棕罪",
+        "明日大嶼對香港財政的影響分析",
+        "首個棕土政策 —— 成形還是走樣？",
+        "環團生態調查初步觀察",
+        "棕地對比明日大嶼造地成本估算",
+        "市民對置業態度意見調查",
+        "公眾對郊野公園的觀感及發展郊野公園以增加土地供應的意見調查報告"
+      ];
     block yield
     
     

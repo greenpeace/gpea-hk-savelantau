@@ -228,7 +228,7 @@ html {
   }
   &__text {
     @apply ~"relative z-20 mt-8";
-    padding: 0 (30 * @reVWmob);
+    padding: 0 (28 * @reVWmob);
     p {
       @apply ~"text-sm text-center text-white";
       .atSM({
@@ -618,6 +618,18 @@ html {
   .gif {
     @apply~ "mt-[10%] relative";
   }
+  .ani{
+    @apply ~"relative block w-full mx-auto";
+    height: 500vh;
+    .anibox{
+      @apply ~"sticky top-[40vh] left-0";
+      &:before{
+        content: "";
+        display: block;
+        padding-bottom: (percentage(9/16));
+      }
+    }
+  }
 }
 
 .crisis {
@@ -640,9 +652,9 @@ html {
     });
   }
   &__text {
-    @apply~ "mx-auto w-[230px] text-text-big-m text-white";
+    @apply~ "mx-auto w-[240px] text-text-big-m text-white";
     .atSM({
-      width:(230 * @reVWpad);
+      width:(240 * @reVWpad);
       font-size: (15 * @reVWpad);
       line-height: (25 * @reVWpad);
     });

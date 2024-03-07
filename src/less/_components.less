@@ -129,11 +129,21 @@
   }
   &__body {
     @apply ~"relative z-10 block w-4/5 h-[90%]";
+    &--sm{
+      @apply ~"max-w-[860px] mx-auto h-auto";
+    }
   }
   &__container {
     @apply ~"block w-full h-full";
+    
     iframe {
       @apply ~"block w-full h-full";
+    }
+  }
+  &__link {
+    @apply ~"block w-full ";
+    img{
+      @apply ~"block";
     }
   }
   &__close {
@@ -153,6 +163,10 @@
         content: '';
         @apply ~"w-7 h-1";
       }
+    }
+    &--in{
+      opacity: 0;
+      @apply ~"w-[10%] h-[20%] top-0 right-0 translate-x-0";
     }
   }
 }

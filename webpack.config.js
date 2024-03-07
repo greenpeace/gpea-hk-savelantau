@@ -28,7 +28,7 @@ let config = {
   },
   resolve: {
     alias: {
-      '~': path.resolve('src'), //將 ~ 當作 src 這個目錄的代號，可用於開發中的各種路徑
+      '@': path.resolve(__dirname, 'src'), //將 @ 當作 src 這個目錄的代號，可用於開發中的各種路徑
     },
   },
   module: {
@@ -97,7 +97,7 @@ let config = {
         exclude: [
           //不經過 loader 的目錄
           path.resolve(__dirname, 'node_modules'),
-          // path.resolve(__dirname, 'static'),
+          path.resolve(__dirname, 'static'),
         ],
       },
     ],
@@ -130,10 +130,11 @@ let config = {
 };
 
 if (!DEV_MODE) {
-  //copy assets to deployed folder & delete old assets
+  
   config.optimization = {
     minimizer: [
       new ImageMinimizerPlugin({
+        exclude: /sprite/,
         minimizer: {
           implementation: ImageMinimizerPlugin.squooshMinify,
           options: {
@@ -156,25 +157,26 @@ if (!DEV_MODE) {
       }),
     ],
   };
+  //copy assets to deployed folder & delete old assets
   config.plugins.push(
     new CleanWebpackPlugin({
       verbose: true,
-    }),
-    new FileManagerPlugin({
-      events: {
-        onStart: {
-          delete: [
-            {
-              source: '../../assets/{images,css,js}',
-              options: { force: true },
-            },
-          ],
-        },
-        onEnd: {
-          copy: [{ source: '../build/assets', destination: '../../assets' }],
-        },
-      },
     })
+    // new FileManagerPlugin({
+    //   events: {
+    //     onStart: {
+    //       delete: [
+    //         {
+    //           source: '../../assets/{images,css,js}',
+    //           options: { force: true },
+    //         },
+    //       ],
+    //     },
+    //     onEnd: {
+    //       copy: [{ source: '../build/assets', destination: '../../assets' }],
+    //     },
+    //   },
+    // })
   );
 }
 
