@@ -80,6 +80,7 @@ let config = {
               data: {
                 //可設定給 pug 用的變數
                 assetsPath: './assets',
+                publicUrl: 'https://cloud.greenhk.greenpeace.org/'
               },
             },
           },

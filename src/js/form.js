@@ -17,8 +17,8 @@ $.fn.serializeObject = function () {
 };
 
 const websignURL =
-  'https://cors-anywhere.small-service.gpeastasia.org/https://cloud.greentw.greenpeace.org/websign-dummy';
-const campaignID = '7012u000000IKgzAAG';
+  'https://cloud.greentw.greenpeace.org/websign';
+const campaignID = '7012u000000Otu3AAC';
 
 $(document).ready(function () {
   function submitSign() {
