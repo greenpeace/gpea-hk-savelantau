@@ -304,7 +304,7 @@ block yield
                   p 雖然曙光乍現，但我們絕不能掉以輕心。由於政府仍然強調力爭於 2027 年 6 月前開展填海工程，今年內會啟動環評程序及詳細工程設計，恐令人工島死灰復燃，為生態帶來不可逆轉的破壞。自然環境及生態與住屋需求並不對立，香港有充足且具發展潛力的土地可用。現已有近 20 萬名市民聯署表態一起堅守大嶼！請你與綠色和平並肩同行，為生態發聲，展示民心所向。<br><br>
                   p <strong>見證明日大嶼成為歷史。</strong>
               .sign__donation#donationModule
-                |<div data-gpea-module="gpea-donation-module" data-gpea-market="HK" data-gpea-language="zh_HK" data-gpea-env="test" data-gpea-campaign="elm" data-gpea-formdata="{&quot;FirstName&quot;:&quot;試君&quot;,&quot;LastName&quot;:&quot;TEST&quot;,&quot;Email&quot;:&quot;test@greenpeace.org&quot;,&quot;MobilePhone&quot;:&quot;0912345678&quot;,&quot;MobileCountryCode&quot;:&quot;886&quot;,&quot;Birthdate&quot;:&quot;1917-01-01&quot;}"></div>
+                |<div data-gpea-module="gpea-donation-module" data-gpea-market="HK" data-gpea-language="zh_HK" data-gpea-env="production" data-gpea-campaign="elm" data-gpea-formdata=""></div>
               form.sign__form.form#signupForm
                 #loading
                   .loader__block
@@ -371,13 +371,13 @@ block yield
             p.footer__copy © Greenpeace 2024
 
 
-  .popup(style="display:flex;")
+  .popup(style="display:none;")
     .popup__cover
-    .popup__body#pdfBox(style="display:none;")
+    .popup__body#pdfBox
       a.popup__close(href="#")
       .popup__container
         iframe(src="https://e.issuu.com/embed.html?d=final_2023&pageLayout=singlePage&u=greenpeace_eastasia" allowfullscreen="allowfullscreen" title="《明日大嶼民意調查2023》 Greenpeace 綠色和平 ｜香港辦公室")
-    .popup__body.popup__body--sm#new
+    //- .popup__body.popup__body--sm#new
       a.popup__close.popup__close--in(href="#")
       .popup__container
         a.popup__link(href="#report", title="最新發布 問題島途報告全文")
