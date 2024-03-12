@@ -79,17 +79,17 @@ $(document).ready(function () {
     function (value, element) {
       const phoneReg6 = new RegExp(/^[4-9]{1}[0-9]{7}$/i).test(value);
       const phoneReg7 = new RegExp(/^[6]{1}[0-9]{7}$/i).test(value);
-      console.log($('[name="mobileCountryCode"]').val());
+      console.log($('[name="MobileCountryCode"]').val());
 
       return (
         this.optional(element) ||
-        ($('[name="mobileCountryCode"]').val() == '+852'
+        ($('[name="MobileCountryCode"]').val() == '852'
           ? phoneReg6
           : phoneReg7)
       );
     },
     function () {
-      return $('[name="mobileCountryCode"]').val() === '+852'
+      return $('[name="MobileCountryCode"]').val() === '852'
         ? '手提號碼應為8位數字,首位數字應為 4 - 9'
         : '手提號碼應為8位數字,首位數字應為 6';
     }

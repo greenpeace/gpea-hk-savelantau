@@ -79,6 +79,7 @@ let config = {
               esModule: false,
               data: {
                 //可設定給 pug 用的變數
+                deployDate: Date.now(),
                 assetsPath: './assets',
                 publicUrl: 'https://cloud.greenhk.greenpeace.org/'
               },
@@ -98,7 +99,7 @@ let config = {
         exclude: [
           //不經過 loader 的目錄
           path.resolve(__dirname, 'node_modules'),
-          path.resolve(__dirname, 'static'),
+          // path.resolve(__dirname, 'static'),
         ],
       },
     ],
@@ -132,32 +133,32 @@ let config = {
 
 if (!DEV_MODE) {
   
-  config.optimization = {
-    minimizer: [
-      new ImageMinimizerPlugin({
-        exclude: /sprite/,
-        minimizer: {
-          implementation: ImageMinimizerPlugin.squooshMinify,
-          options: {
-            encodeOptions: {
-              mozjpeg: {
-                // That setting might be close to lossless, but it’s not guaranteed
-                // https://github.com/GoogleChromeLabs/squoosh/issues/85
-                quality: 100,
-              },
-              webp: {
-                lossless: 1,
-              },
-              avif: {
-                // https://github.com/GoogleChromeLabs/squoosh/blob/dev/codecs/avif/enc/README.md
-                cqLevel: 0,
-              },
-            },
-          },
-        },
-      }),
-    ],
-  };
+  // config.optimization = {
+  //   minimizer: [
+  //     new ImageMinimizerPlugin({
+  //       exclude: /sprite/,
+  //       minimizer: {
+  //         implementation: ImageMinimizerPlugin.squooshMinify,
+  //         options: {
+  //           encodeOptions: {
+  //             mozjpeg: {
+  //               // That setting might be close to lossless, but it’s not guaranteed
+  //               // https://github.com/GoogleChromeLabs/squoosh/issues/85
+  //               quality: 100,
+  //             },
+  //             webp: {
+  //               lossless: 1,
+  //             },
+  //             avif: {
+  //               // https://github.com/GoogleChromeLabs/squoosh/blob/dev/codecs/avif/enc/README.md
+  //               cqLevel: 0,
+  //             },
+  //           },
+  //         },
+  //       },
+  //     }),
+  //   ],
+  // };
   //copy assets to deployed folder & delete old assets
   config.plugins.push(
     new CleanWebpackPlugin({

@@ -313,9 +313,9 @@ block yield
                   .form__item
                     input.form__input.email#Email(type="email" name="Email" placeholder="電郵地址" required)
                   .form__item.form__item--phone-region
-                    select.form__input.form__input--select#phoneRegion(name="mobileCountryCode" required)
-                      option(selected) +852
-                      option +853
+                    select.form__input.form__input--select#phoneRegion(name="MobileCountryCode" required)
+                      option(value="852" selected) +852
+                      option(value="853") +853
                   .form__item.form__item--phone-number 
                     input.form__input.hk-phone#MobilePhone(type="tel" placeholder="手機號碼" name="MobilePhone" required)
                   .form__item
