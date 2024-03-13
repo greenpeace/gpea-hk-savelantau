@@ -17,7 +17,7 @@ $.fn.serializeObject = function () {
 };
 
 const websignURL =
-  'https://cloud.greentw.greenpeace.org/websign';
+  'https://cloud.greenhk.greenpeace.org/websign';
 const campaignID = '7012u000000Otu3AAC';
 
 $(document).ready(function () {
