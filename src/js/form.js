@@ -20,19 +20,43 @@ const websignURL =
   'https://cloud.greenhk.greenpeace.org/websign';
 const campaignID = '7012u000000Otu3AAC';
 
+var loadJS = function(url, implementationCode, location){
+  //url is URL of external file, implementationCode is the code
+  //to be called from the file, location is the location to 
+  //insert the <script> element
+
+  var scriptTag = document.createElement('script');
+  scriptTag.src = url;
+
+  scriptTag.onload = implementationCode;
+  scriptTag.onreadystatechange = implementationCode;
+
+  location.appendChild(scriptTag);
+};
+
+
 $(document).ready(function () {
   function submitSign() {
     let formData = new FormData($('#signupForm')[0]);
     let formDataJson = JSON.stringify($('#signupForm').serializeObject());
-    $('#donationModule [data-gpea-module="gpea-donation-module"]').attr(
+    let donationModule = $(`<div data-gpea-module="gpea-donation-module" data-gpea-market="HK" data-gpea-language="zh_HK" data-gpea-env="production" data-gpea-campaign="elm" data-gpea-formdata=""></div>`);
+    donationModule.attr(
       'data-gpea-formdata',
       formDataJson
     );
+    if(!window.location.search.includes('utm_source=dd')) {
+      $('#donationModule').append(donationModule);
+      loadJS('https://api.greenpeace.org.hk/app/donation-module-hkmp/main.js', function(){
+        
+        if (window.__greenpeace__) {
+          window.__greenpeace__.renderDonationModule();
+        }
+      }, document.body);
+      
+    }
     $('#signupForm').hide();
     $('#donationModule').fadeIn(function () {
-      if (window.__greenpeace__) {
-        window.__greenpeace__.renderDonationModule();
-      }
+      
     });
     console.log(formDataJson);
   }

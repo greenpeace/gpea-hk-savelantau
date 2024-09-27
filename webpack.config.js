@@ -21,7 +21,7 @@ let config = {
   },
   // 設定輸出點
   output: {
-    publicPath: 'auto',
+    publicPath: DEV_MODE ? 'auto' : 'https://api.greenpeace.org.hk/page/savelantau/',
     path: path.resolve(__dirname, 'build'), //編譯輸出資料夾
     filename: 'assets/js/[name].js?[hash:8]', //entry 的 js 檔名與在輸出資料夾中的路徑
     assetModuleFilename: 'assets/images/[name][ext]?[hash]', //其他資源資料夾路徑
@@ -44,7 +44,7 @@ let config = {
 
         use: [
           {
-            //loader 順序從後到前，依序為解讀 less 格式為 css 、 經過 posrcss 處理、解讀 css 後編譯
+            //loader 順序從後到前，依序為解讀 less 格式為 css 、 經過 postcss 處理、解讀 css 後編譯
             loader: MiniCssExtractPlugin.loader,
           },
           {
@@ -66,7 +66,7 @@ let config = {
             options: {
               attrs: ['img:src'],
             },
-          },
+          }
         ],
       },
       {
@@ -80,7 +80,7 @@ let config = {
               data: {
                 //可設定給 pug 用的變數
                 deployDate: Date.now(),
-                assetsPath: './assets',
+                assetsPath: DEV_MODE ? 'assets/' : 'https://api.greenpeace.org.hk/page/savelantau/assets/',
                 publicUrl: 'https://cloud.greenhk.greenpeace.org/'
               },
             },
@@ -114,7 +114,7 @@ let config = {
       ],
     }),
     new MiniCssExtractPlugin({
-      filename: './assets/css/style.[name].css?[hash:8]', //設定 css 編譯路徑
+      filename: 'assets/css/style.[name].css?[hash:8]', //設定 css 編譯路徑
     }),
   ],
   devServer: {
@@ -159,6 +159,7 @@ if (!DEV_MODE) {
   //     }),
   //   ],
   // };
+
   //copy assets to deployed folder & delete old assets
   config.plugins.push(
     new CleanWebpackPlugin({
