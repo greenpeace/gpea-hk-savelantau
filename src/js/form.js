@@ -103,19 +103,20 @@ $(document).ready(function () {
     function (value, element) {
       const phoneReg6 = new RegExp(/^[4-9]{1}[0-9]{7}$/i).test(value);
       const phoneReg7 = new RegExp(/^[6]{1}[0-9]{7}$/i).test(value);
+      const phoneReg8 = new RegExp(/^[1]{1}[0-9]{10}$/i).test(value);
       console.log($('[name="MobileCountryCode"]').val());
 
       return (
         this.optional(element) ||
         ($('[name="MobileCountryCode"]').val() == '852'
           ? phoneReg6
-          : phoneReg7)
+          : $('[name="MobileCountryCode"]').val() == '853' ? phoneReg7 : phoneReg8)
       );
     },
     function () {
       return $('[name="MobileCountryCode"]').val() === '852'
         ? '手提號碼應為8位數字,首位數字應為 4 - 9'
-        : '手提號碼應為8位數字,首位數字應為 6';
+        : $('[name="MobileCountryCode"]').val() == '853' ? '手提號碼應為8位數字,首位數字應為 6' : '手提號碼應為11位數字,首位數字應為 1';
     }
   );
 

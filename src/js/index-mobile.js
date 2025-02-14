@@ -726,7 +726,7 @@ $(document).ready(function () {
   /* #region generate birthYear options */
   let optionYear = [];
   const minYear = 18;
-  const maxYear = 110;
+  const maxYear = 90;
   let nowYear = new Date().getFullYear();
   let targetYear = nowYear - maxYear;
   for (var i = nowYear - minYear; i >= targetYear; i--) {
