@@ -8,3 +8,7 @@
 1. 新增頁面(pug)時需要先 `ctrl + c` 結束開發模式，無法即時新增
 1. 手機與桌機頁面當成不同的兩頁製作，只是放在一起編譯跟管理，`tailwind.congig.js` 也是共用，請小心
 1. 手機版頁面名稱為 `index-mobile` js 寫在 `/src/js/index-mobile.js`, less 在 `/src/less/style-mb.less`
+
+# 上線相關
+1. 上傳到香港 SFTP 的這個路徑 `/web/api.greenpeace.org.hk/htdocs/page/savelantau/`
+1. SFMC (cloud page) 上的 page name 為 `zh-hk.2024.oceans.savelantau.signup`，mobile 版是 `zh-hk.2024.oceans.savelantau.signup.mobile` 
