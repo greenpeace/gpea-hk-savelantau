@@ -184,15 +184,14 @@ if (!DEV_MODE) {
 }
 
 // 透過 glob 找出所有 pug 檔後用 for 迴圈寫入 plugins 裡面
-glob.sync('./src/pug/*.pug').forEach((path) => {
-  const start = path.indexOf('/pug/') + 5;
-  const end = path.length - 4;
-  const name = path.slice(start, end);
+glob.sync('./src/pug/*.pug').forEach((filepath) => {
+
+  const name = path.basename(filepath, '.pug');
   let JSchunks = [name];
   if (name === 'index') JSchunks.push('main');
   config.plugins.push(
     new HtmlWebpackPlugin({
-      template: './pug/' + name + '.pug',
+      template: path.join('pug', `${name}.pug`),
       filename: name + '.html',
       inject: true,
       chunks: JSchunks, //設定要放進頁面的 js
